@@ -91,7 +91,7 @@ def sheets_step(job, with_fit=False):
     from . import sheets as H
     from .geometry import umbilicus
 
-    U = umbilicus(job.umbilicus)
+    U = umbilicus(job.umbilicus, job.level)
     f = job.path("sheets.npz")
     if not f.exists():
         solve_step(job)
@@ -116,7 +116,7 @@ def snap_step(job, with_fit=False):
     from .geometry import load_rays, ray_turns, umbilicus
 
     sheets_step(job, with_fit)
-    U = umbilicus(job.umbilicus)
+    U = umbilicus(job.umbilicus, job.level)
     todo = [
         (a, b)
         for a, b in (("sheets.npz", "snapped.npz"), ("sheets_fit.npz", "snapped_fit.npz"))
@@ -164,7 +164,12 @@ def main():
         job = Job(a[1])
         sup = opt("--support")
         segments.write(
-            umbilicus(job.umbilicus), H.load(a[2], False), a[3], job.info, support=H.load(sup) if sup else None
+            umbilicus(job.umbilicus, job.level),
+            H.load(a[2], False),
+            a[3],
+            job.info,
+            support=H.load(sup) if sup else None,
+            level=job.level,
         )
     else:
         job = Job(a[1])
@@ -182,11 +187,12 @@ def main():
 
             snap_step(job, fit)
             segments.write(
-                umbilicus(job.umbilicus),
+                umbilicus(job.umbilicus, job.level),
                 H.load(job.path("snapped.npz"), False),
                 str(job.path("segments")),
                 job.info,
                 support=H.load(job.path("sheets.npz")),
+                level=job.level,
             )
             say("done")
 

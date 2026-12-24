@@ -1,7 +1,8 @@
 # The inputs of a job
 
 A job file names what one window of a scroll needs. Paths are relative to the job file. Heights are in **fit voxels**, the voxels villa's
-spiral fit works in (level 2 of a 2.4 um scan, 9.6 um). Points in files are in level-0 voxels unless said otherwise.
+spiral fit works in (level 2 of a 2.4 um scan, 9.6 um; level 0 of a 9 um scan, see `fit_volume_level`). Points in files are in level-0
+voxels unless said otherwise.
 
 | key | what it is |
 |---|---|
@@ -14,7 +15,8 @@ spiral fit works in (level 2 of a 2.4 um scan, 9.6 um). Points in files are in l
 | `rays` | the winding-inference store the fit reads (sheet crossings along rays) |
 | `tracks` | output of villa's `extract_surface_tracks.py` |
 | `fibres` | optional: output of `python -m spiralrepair.fibres` |
-| `ct` | level 2 of the CT zarr, a folder or the public URL |
+| `ct` | level 2 of the CT zarr (level 0 of a 9 um scan), a folder or the public URL |
+| `fit_volume_level` | optional: the same value as in the fit; 2 (default) for a 2.4 um scan, 0 for a 9 um scan |
 | `rmax` | radius in fit voxels that holds the whole scroll (2060 on PHerc1451, 3300 on PHerc0139) |
 | `work` | folder for everything this job writes |
 | `neighbour`, `borrowed_rays` | for a scroll in several windows, see below |
@@ -36,6 +38,10 @@ wound the same way seen from their top, and PHerc1451 winds the other way round 
 - **Fit.** villa's `fit_spiral.py` with the settings in `jobs/fit_config_*.json`: rays, tracks and outer shell, 10,000 steps on PHerc1451 and
   20,000 on PHerc0139. The number of windings is counted **at a fixed angle** around the umbilicus: for each angle, the crossings per
   voxel of radius are summed from the umbilicus to the outer shell, and the median over the angles is taken (75 and 111).
+- **Check the normals after every fit start.** villa packs the lasagna normals once per dataset and keeps using that pack when you
+  download more rows for the next window. Nothing warns you; only the log shows it: `lasagna normals: resident pool X/Y bricks`. On our
+  windows X was 60 to 90 % of Y when all was well and under 1 % when the pack was old. Rebuild it with
+  `pack_resident_pools.py MANIFEST --cache CACHE --what normals --force`.
 - **Fibre traces.** `python -m spiralrepair.fibres` on the fibre predictions of 1 August 2026, whose model was trained on Scroll 1 only.
   The newer predictions of 15 September were trained on the hand-traced fibres of these two scrolls, so we did not use them.
 

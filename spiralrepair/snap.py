@@ -283,7 +283,7 @@ class _Unroll:  # one set of sheets on its way through the layers of the CT
 
 def sheet_profile(job, X, normal, fetch=48):
     """mean CT profile across the sheet (offsets -14 .. 14 voxels, outwards) at the crossings of one CT layer in the middle of the window"""
-    ct = CT(job.ct)
+    ct = CT(job.ct, job.site)
     a = int(np.mean(job.z)) // CH
     g = (X[:, 2] > a * CH + 22) & (X[:, 2] < a * CH + CH - 22)
     X, n = X[g], normal[g]
@@ -309,7 +309,7 @@ def sheet_profile(job, X, normal, fetch=48):
 
 def papyrus_threshold(job, U, radius, blocks=150):
     """grey value between air and papyrus: the valley of the CT histogram in random blocks of the window (only used to report how much of a sheet lies on papyrus)"""
-    ct = CT(job.ct)
+    ct = CT(job.ct, job.site)
     rng = np.random.default_rng(0)
     K = set()
     while len(K) < blocks:
@@ -335,7 +335,7 @@ def papyrus_threshold(job, U, radius, blocks=150):
 
 def snap(job, U, profile, threshold, sheets, threads=6, fetch=48):
     """sheets: list of (sheets dict, output file)"""
-    ct = CT(job.ct)
+    ct = CT(job.ct, job.site)
     assert ct.n == CH, "expected chunks of 128"
     t = np.asarray(profile, float)[6:21]
     h = t - t.mean()

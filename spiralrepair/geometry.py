@@ -1,7 +1,7 @@
 """Geometry shared by all steps.
 
-Points are x, y, z in FIT VOXELS (level 2 of a 2.4 um scan = 9.6 um), the frame in which villa's spiral fit works. The umbilicus is
-kept in LEVEL-0 voxels (4 x finer), as in villa's umbilicus.json, so every function that takes level-0 points gets `4 * points`.
+Points are x, y, z in FIT VOXELS (level 2 of a 2.4 um scan or level 0 of a 9 um scan), the frame in which villa's spiral fit works. The
+umbilicus is kept in QUARTER fit voxels (the level-0 voxels of a 2.4 um scan), so every function that works around it gets `4 * points`.
 
 Winding numbers: every winding ("wrap") is cut at the scroll angle -pi / +pi seen from the umbilicus. Going once around, wrap k at +pi
 continues as wrap k + sense at -pi; `sense` is +1 or -1 and belongs to the scroll."""
@@ -14,13 +14,15 @@ from scipy.spatial import cKDTree
 TW = 2 * np.pi
 
 
-def umbilicus(path):
-    """control points of a villa umbilicus.json as rows z, y, x (level-0 voxels), sorted by height"""
-    return np.array(sorted([(p["z"], p["y"], p["x"]) for p in json.load(open(path))["control_points"]]), float)
+def umbilicus(path, level=2):
+    """control points of a villa umbilicus.json (level-0 voxels of the scan) as rows z, y, x in quarter fit voxels, sorted by height;
+    level = zarr level of the scan at which the fit works"""
+    p = json.load(open(path))["control_points"]
+    return np.array(sorted([(q["z"], q["y"], q["x"]) for q in p]), float) * 2.0 ** (2 - level)
 
 
 def angle(U, p):
-    """scroll angle of level-0 points x, y, z around the umbilicus"""
+    """scroll angle of points x, y, z (quarter fit voxels) around the umbilicus"""
     return np.arctan2(p[:, 1] - np.interp(p[:, 2], U[:, 0], U[:, 1]), p[:, 0] - np.interp(p[:, 2], U[:, 0], U[:, 2]))
 
 

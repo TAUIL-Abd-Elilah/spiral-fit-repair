@@ -21,6 +21,7 @@ class Job:
         s.site = p(d.get("site"))
         s.fibres = p(d.get("fibres"))
         s.ct = p(d["ct"])
+        s.level = int(d.get("fit_volume_level", 2))  # as in the fit: 2 for a 2.4 um scan, 0 for a 9 um scan
         s.work = Path(p(d["work"]))
         s.work.mkdir(parents=True, exist_ok=True)
         s.rmax = float(d.get("rmax", 2060))

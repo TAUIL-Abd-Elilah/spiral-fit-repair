@@ -24,7 +24,7 @@ class Problem:
     def __init__(s, job):
         """job: see job.py. Everything slow is kept in the work folder."""
         s.job, s.sense, s.w = job, job.sense, {**WEIGHTS, **job.weights}
-        s.U = umbilicus(job.umbilicus)
+        s.U = umbilicus(job.umbilicus, job.level)
         s.st = st = load_rays(job.rays)
         s.r, s.X, s.th, s.m, _ = ray_turns(st, s.U, s.sense)
         s.normal = st["s"]

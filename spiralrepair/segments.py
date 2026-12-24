@@ -83,8 +83,9 @@ def flats(U, sheets, sm, ks, end, group=8):
             yield k, m
 
 
-def write(U, sheets, out, info=None, step=20, sm=1.0, ks=None, support=None):
-    """step: grid spacing in level-0 voxels, in height and along the winding. info: name of the scroll and volume, voxel size in um.
+def write(U, sheets, out, info=None, step=20, sm=1.0, ks=None, support=None, level=2):
+    """step: grid spacing in quarter fit voxels (2.4 um), in height and along the winding. level: zarr level of the scan at which the fit works.
+    info: name of the scroll and volume, voxel size in um.
     support: corrected sheets before snapping (they hold the votes); then only windings with evidence are written, and they are cut where
     the papyrus ends
     """
@@ -96,6 +97,7 @@ def write(U, sheets, out, info=None, step=20, sm=1.0, ks=None, support=None):
         **(info or {}),
     }
     end = None
+    fine = 2.0**level  # level-0 voxels per fit voxel
     if support is not None and "sup" in support:
         ks = ks or with_evidence(support)
         end = papyrus_end(sheets, support)
@@ -110,13 +112,13 @@ def write(U, sheets, out, info=None, step=20, sm=1.0, ks=None, support=None):
         n = max(2, int(round(len(th) / (step / 4))))
         t = np.interp((np.arange(n) + 0.5) * len(th) / n - 0.5, np.arange(len(th)), th)
         P, _ = m.points(k, zz, t)
-        G = P * 4.0
+        G = P * fine
         ok = np.isfinite(G).all(-1)
         if not ok.any():
             continue
-        G = np.where(ok[..., None], np.round(G * 8) / 8, -1.0).astype(np.float32)[
+        G = np.where(ok[..., None], np.round(G * 32 / fine) * fine / 32, -1.0).astype(np.float32)[
             lay
-        ]  # 1/8 voxel = 0.3 um: smaller files
+        ]  # steps of 0.3 um: smaller files
         ok = ok[lay]
         name = f"w{k:03d}"
         d = f"{out}/{name}"
@@ -135,7 +137,7 @@ def write(U, sheets, out, info=None, step=20, sm=1.0, ks=None, support=None):
         cm2 = A * info["voxel_um"] ** 2 / 1e8
         json.dump(
             {
-                "scale": [1 / step, 1 / step],
+                "scale": [4 / fine / step, 4 / fine / step],
                 "bbox": [v.min(0).tolist(), v.max(0).tolist()],
                 "area_vx2": int(A),
                 "area_cm2": cm2,

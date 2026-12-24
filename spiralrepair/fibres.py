@@ -1,12 +1,15 @@
 """Fibre traces in bulk, on the CPU: thousands of horizontal and vertical fibres followed through published fibre predictions.
 
 python -m spiralrepair.fibres PREFIX Z0 Z1 OUT.npz [--horizontal 626] [--vertical 501] [--level 3] [--threads 6]
+                                 [--shell FOLDER --umbilicus JSON]
 
 PREFIX is the common start of three uint8 zarrs, PREFIX_presence.ome.zarr, PREFIX_nx.ome.zarr and PREFIX_ny.ome.zarr (fibre presence and direction,
 128 = 0; level 3 = 19.2 um), as the Vesuvius Challenge publishes them on its public bucket. Z0 and Z1 are the heights of the window in fit voxels (9.6 um).
 --horizontal / --vertical: seeds per layer of 128 fit voxels.
 The predictions are streamed in layers, five of them in memory, one sweep up and one sweep down. A trace steps 1 fit voxel at a time along the mean
 direction of the predicted fibres around it, is pulled to their centre, and ends after 40 steps without support or at 30 mm per way.
+--shell / --umbilicus: outer shell of the scroll (tifxyz) and its umbilicus.json; traces then start inside the shell only. Use it when a holder or
+another object is still in the scan, because the fibre model also fires there.
 """
 
 import argparse
@@ -15,19 +18,51 @@ import re
 import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 import numba as nb
 import numcodecs
 import numpy as np
+import tifffile
 import urllib3
+from scipy import ndimage
+from .geometry import axis, umbilicus
 
 CH = 64
 SETTINGS = dict(sig=1.3, cmin=0.8, keep=0.7, pull=0.5, pmin=0.12, gap=40)
 
 
+class Shell:
+    """outer shell of the scroll as radius around the umbilicus, on slabs of 20 fit voxels and 720 angles"""
+
+    def __init__(s, folder, umbilicus_json):
+        x, y, z = (tifffile.imread(Path(folder) / f"{c}.tif").astype(float) for c in "xyz")
+        ok = x > 0
+        s.U = umbilicus(umbilicus_json)
+        i, j, r = s._cell(np.stack([z[ok], y[ok], x[ok]], 1) / 4)
+        s.first = i.min()
+        R = np.zeros((i.max() - s.first + 1, 720))
+        np.maximum.at(R, (i - s.first, j), r)
+        T = np.tile(R, (1, 3))  # cells without a point take the nearest one that has
+        k = ndimage.distance_transform_edt(T == 0, return_distances=False, return_indices=True)
+        s.R = T[tuple(k)][:, 720:1440]
+
+    def _cell(s, p):
+        ax, ay = axis(s.U, p[:, 0])
+        dx, dy = p[:, 2] - ax, p[:, 1] - ay
+        j = np.floor((np.arctan2(dy, dx) / (2 * np.pi) + 0.5) * 720).astype(int) % 720
+        return np.floor(p[:, 0] / 20).astype(int), j, np.hypot(dx, dy)
+
+    def inside(s, p, margin=0.0):
+        """p: z, y, x in fit voxels"""
+        i, j, r = s._cell(p)
+        return r <= s.R[np.clip(i - s.first, 0, len(s.R) - 1), j] + margin
+
+
 class Layers:
     """chunks of the three predictions, whole layers at a time"""
 
-    def __init__(s, prefix, level, slots):
+    def __init__(s, prefix, level, slots, shell=None):
+        s.shell = shell
         s.host, s.prefix = re.match(r"(https?://[^/]+/)(.*)", prefix).groups()
         s.level = level
         s.pool = urllib3.PoolManager(maxsize=64, timeout=urllib3.Timeout(connect=15, read=60), retries=3)
@@ -64,8 +99,14 @@ class Layers:
             o += [tuple(int(v) for v in k.split("/")[-3:]) for k in re.findall(r"<Key>([^<]+)</Key>", r)]
             m = re.search(r"<NextContinuationToken>([^<]+)<", r)
             if not m:
-                return o
+                break
             tok = m.group(1)
+        if s.shell is None or not o:
+            return o
+        g = np.stack(np.meshgrid(*[np.linspace(0, 2 * CH, 5)] * 3, indexing="ij"), -1).reshape(-1, 3)
+        p = np.array(o)[:, None] * 2.0 * CH + g
+        ok = s.shell.inside(p.reshape(-1, 3), 16.0).reshape(len(o), -1).any(1)
+        return [k for k, v in zip(o, ok) if v]
 
     def load(s, z):
         if z in s.have or z < 0 or z >= s.tab.shape[0]:
@@ -234,6 +275,9 @@ def _seeds(L, z, nh, nv, g, pthr=150, hz=0.35, vz=0.85):
         w = np.sqrt(np.clip(1 - x * x - y * y, 0, 1))
         p = np.stack([i // CH**2 + z * CH, i // CH % CH + ky * CH, i % CH + kx * CH], 1)
         d = np.stack([w, y, x], 1)
+        if L.shell is not None:
+            ok = L.shell.inside(p * 2.0)
+            p, d, w = p[ok], d[ok], w[ok]
         for f, m in (("H", w < hz), ("V", w > vz)):
             o[f].append(np.c_[p[m], d[m]])
     r = {}
@@ -243,7 +287,7 @@ def _seeds(L, z, nh, nv, g, pthr=150, hz=0.35, vz=0.85):
     return r
 
 
-def trace(prefix, window, out, horizontal=626, vertical=501, level=3, length_mm=30.0, seed=0, every=8):
+def trace(prefix, window, out, horizontal=626, vertical=501, level=3, length_mm=30.0, seed=0, every=8, shell=None):
     w0, w1 = window
     a, b = w0 // 2 // CH, (w1 // 2 - 1) // CH + 1
     w0, w1 = max(w0, a * 2 * CH), min(w1, b * 2 * CH)
@@ -251,7 +295,7 @@ def trace(prefix, window, out, horizontal=626, vertical=501, level=3, length_mm=
     p = SETTINGS
     g = np.random.default_rng(seed)
     t0 = time.time()
-    L = Layers(prefix, level, 1)
+    L = Layers(prefix, level, 1, shell)
     cn = [len(L.keys(z)) if 0 <= z < L.tab.shape[0] else 0 for z in range(a - 2, b + 3)]
     slots = max(sum(cn[i : i + 5]) for i in range(len(cn) - 4)) + 8
     L.vol = np.zeros((slots, CH, CH, CH, 3), np.uint8)
@@ -343,6 +387,18 @@ if __name__ == "__main__":
     a.add_argument("--vertical", type=int, default=501)
     a.add_argument("--level", type=int, default=3)
     a.add_argument("--threads", type=int, default=6)
+    a.add_argument("--shell", help="outer shell of the scroll, tifxyz folder; traces start inside it only")
+    a.add_argument("--umbilicus", help="umbilicus.json, needed with --shell")
     x = a.parse_args()
+    if bool(x.shell) != bool(x.umbilicus):
+        a.error("--shell and --umbilicus go together")
     nb.set_num_threads(x.threads)
-    trace(x.prefix, (x.z0, x.z1), x.out, x.horizontal, x.vertical, x.level)
+    trace(
+        x.prefix,
+        (x.z0, x.z1),
+        x.out,
+        x.horizontal,
+        x.vertical,
+        x.level,
+        shell=Shell(x.shell, x.umbilicus) if x.shell else None,
+    )
