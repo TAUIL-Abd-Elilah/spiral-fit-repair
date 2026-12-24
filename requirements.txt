@@ -1,0 +1,8 @@
+numpy
+scipy
+numba
+ortools
+numcodecs
+urllib3
+tifffile
+imagecodecs

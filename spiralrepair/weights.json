@@ -1,0 +1,9 @@
+{
+  "comment": "Chosen on PHerc1451 (heights 9000-12000) with automatic fibre traces only, then used unchanged everywhere. No hand-traced fibre was used to set them.",
+  "maxlen": 4, "gcut": 0, "chain": 0.35,
+  "rr": 6, "rmin": 2.5, "ray": 0.202, "rpow": 0.544,
+  "hit": 2.48, "hitcap": 6.0, "hop": 26.0, "hopa": 1.5, "meet": 0.6, "slab": 1.0, "tta": 1.5,
+  "hitbH": 2.5, "hopbH": 10.0, "trkbH": 1.0, "hitbV": 1.5, "hopbV": 15.0, "hopsbV": 0.5,
+  "fit": 0.4, "pin": 3.0, "merge": 2,
+  "pair_model": [3.1411942944166875, 0.4773597279122132, -0.25156747059558393, 0.5850436998254587, 0.28347935323129897, -1.3204350280437105, -0.3806473348225852, -0.256781671972207, -0.2657881825499435]
+}

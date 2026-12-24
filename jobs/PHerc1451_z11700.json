@@ -1,0 +1,27 @@
+{
+ "name": "PHerc1451_z11700",
+ "z": [
+  11700,
+  14970
+ ],
+ "sense": 1,
+ "umbilicus": "../data/PHerc1451_inputs/umbilicus.json",
+ "rays": "../data/PHerc1451_inputs/z11700/rays",
+ "tracks": "../data/PHerc1451_inputs/z11700/tracks.dbm",
+ "fibres": "../data/PHerc1451_inputs/z11700/fibres.npz",
+ "checkpoint": "../data/PHerc1451_inputs/z11700/fit.ckpt",
+ "ct": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1451/volumes/20260319101107-2.399um-0.2m-78keV-masked.zarr/2",
+ "sheet_profile": "../data/PHerc1451_inputs/sheet_profile.npy",
+ "rmax": 2060,
+ "villa": "../villa",
+ "work": "../work/PHerc1451_z11700",
+ "volume": {
+  "scroll": "PHerc1451",
+  "volume": "20260319101107-2.399um-0.2m-78keV-masked",
+  "voxel_um": 2.399,
+  "z_top_to_bottom": false
+ },
+ "papyrus_threshold": 68,
+ "neighbour": "PHerc1451_z09000.json",
+ "borrowed_rays": "../data/PHerc1451_inputs/z11700/borrowed_rays.npy"
+}

@@ -1,0 +1,195 @@
+"""python -m spiralrepair COMMAND ...
+
+run JOB.json                 solve, build the corrected sheets, snap them onto the papyrus, write tifxyz segments
+    --only solve|sheets|snap|export     one step (each step also starts by itself when its input is missing)
+    --with-fit               also make the sheets of the fit as it is (for comparison)
+join OUT.npz A.npz B.npz ..  one unroll from overlapping windows
+export JOB.json SHEETS.npz OUT_DIR [--support CORRECTED.npz]
+test                         self-test of the exact solver"""
+
+import json
+import pickle
+import sys
+import time
+import numpy as np
+from .job import Job
+
+t0 = time.time()
+say = lambda *a: print(time.strftime("%H:%M:%S"), *a, f"({time.time() - t0:.0f} s)", flush=True)
+
+
+def solve_step(job):
+    from .problem import Problem
+    from .spiral import volume, winding
+
+    f = job.path("solution.pkl")
+    if f.exists():
+        return
+    p = Problem(job)
+    say("links ready")
+    F = winding(job, p.X)
+    say("fit read at the crossings")
+    vol = volume(job, p.U)
+    shift = 0
+    if job.neighbour:
+        shift = tie_to_neighbour(job, p, F)
+        F = F + shift
+        vol["V"] = (vol["V"] + shift).astype(np.float32)
+    np.savez(job.path("fit_volume.npz"), **vol, shift=shift)
+    p.add_fit(F)
+    S = p.run()
+    pts = p.points(S)
+    d = dict(x=S["x"][: p.nr], comp=S["comp"][: p.nr], big=S["big"], m=p.m, pid=p.pid, X=p.X, U=p.U)
+    np.savez(
+        job.path("points.npz"),
+        X=pts[0].astype(np.float32),
+        th=pts[1],
+        k=pts[2],
+        conf=pts[3].astype(np.float32),
+        kind=pts[4],
+    )
+    pickle.dump(d, open(f, "wb"), protocol=4)
+    x = np.round(p.fit)
+    ok = S["comp"][: p.nr] == S["big"]
+    e = (S["x"][: p.nr] - x)[ok]
+    e -= np.median(e)
+    say(
+        f"solved: {np.mean(ok):.1%} of the ray pieces are connected, {np.mean(np.abs(e) >= 1):.1%} get another winding than in the fit"
+    )
+
+
+def tie_to_neighbour(job, p, F):
+    """the rays of the overlap were taken from the neighbouring window: they keep the numbers found there"""
+    from .geometry import TW, load_rays
+
+    n = Job(job.neighbour)
+    S = pickle.load(open(n.path("solution.pkl"), "rb"))
+    off = load_rays(n.rays)["off"]
+    bor = np.load(job.borrowed)
+    src = np.concatenate([np.arange(off[b], off[b + 1]) for b in bor])
+    g = np.flatnonzero(p.r >= len(p.st["o"]) - len(bor))
+    assert (
+        len(src) == len(g) and np.abs(S["X"][src] - p.X[g]).max() < 1e-3
+    ), "borrowed rays do not match the neighbour's"
+    k = np.where(S["comp"][S["pid"]] == S["big"], S["x"][S["pid"]] + S["m"], np.nan)
+    K = np.full(len(p.X), np.nan)
+    K[g] = k[src]
+    c = np.angle(np.exp(2j * np.pi * F).mean()) / TW
+    d = K - (F - c)
+    shift = int(np.round(np.median(d[np.isfinite(d)])))
+    lab = K - p.m
+    ok = np.isfinite(lab)
+    s = np.bincount(p.pid[ok], minlength=p.nr)
+    m = np.bincount(p.pid[ok], lab[ok], p.nr) / np.maximum(s, 1)
+    pin = (s > 0) & (np.abs(m - np.round(m)) < 1e-6)
+    p.pins = (np.where(pin, np.round(m), 0).astype(np.int64), pin.astype(float))
+    say(f"{pin.sum()} of {p.nr} ray pieces tied to {n.name}")
+    return shift
+
+
+def sheets_step(job, with_fit=False):
+    from . import sheets as H
+    from .geometry import umbilicus
+
+    U = umbilicus(job.umbilicus)
+    f = job.path("sheets.npz")
+    if not f.exists():
+        solve_step(job)
+        z = np.load(job.path("points.npz"))
+        m = H.corrected(
+            job,
+            U,
+            [z["X"].astype(float), z["th"], z["k"], z["conf"], z["kind"]],
+            dict(np.load(job.path("fit_volume.npz"))),
+        )
+        np.savez(f, **m)
+        say("corrected sheets")
+    f = job.path("sheets_fit.npz")
+    if with_fit and not f.exists():
+        X = pickle.load(open(job.path("solution.pkl"), "rb"))["X"]
+        np.savez(f, **H.of_fit(job, U, X, dict(np.load(job.path("fit_volume.npz")))))
+        say("sheets of the fit as it is")
+
+
+def snap_step(job, with_fit=False):
+    from . import sheets as H, snap as P
+    from .geometry import load_rays, ray_turns, umbilicus
+
+    sheets_step(job, with_fit)
+    U = umbilicus(job.umbilicus)
+    todo = [
+        (a, b)
+        for a, b in (("sheets.npz", "snapped.npz"), ("sheets_fit.npz", "snapped_fit.npz"))
+        if job.path(a).exists() and not job.path(b).exists()
+    ]
+    if not todo:
+        return
+    g = job.path("sheet_profile.npy")
+    if job.profile:
+        prof = np.load(job.profile)
+    elif g.exists():
+        prof = np.load(g)
+    else:
+        st = load_rays(job.rays)
+        r, X, *_ = ray_turns(st, U, job.sense)
+        prof = P.sheet_profile(job, X, st["s"][r])
+        np.save(g, prof)
+    T = job.papyrus or P.papyrus_threshold(job, U, 0.75 * job.rmax)
+    say("papyrus above grey value", T)
+    res = P.snap(job, U, prof, T, [(H.load(job.path(a)), job.path(b)) for a, b in todo])
+    json.dump(dict(zip((b for _, b in todo), res)), open(job.path("snap.json"), "w"), indent=1)
+    say("snapped")
+
+
+def main():
+    a = sys.argv[1:]
+    opt = lambda k: a[a.index(k) + 1] if k in a else None
+    if not a or a[0] not in ("run", "join", "export", "test"):
+        print(__doc__)
+        return
+    if a[0] == "test":
+        from .solver import self_test
+
+        self_test()
+    elif a[0] == "join":
+        from .join import join
+
+        o, _ = join(a[2:])
+        np.savez(a[1], **o)
+        say("joined", a[1])
+    elif a[0] == "export":
+        from . import sheets as H, segments
+        from .geometry import umbilicus
+
+        job = Job(a[1])
+        sup = opt("--support")
+        segments.write(
+            umbilicus(job.umbilicus), H.load(a[2], False), a[3], job.info, support=H.load(sup) if sup else None
+        )
+    else:
+        job = Job(a[1])
+        step = opt("--only")
+        fit = "--with-fit" in a
+        if step == "solve":
+            solve_step(job)
+        elif step == "sheets":
+            sheets_step(job, fit)
+        elif step == "snap":
+            snap_step(job, fit)
+        else:
+            from . import sheets as H, segments
+            from .geometry import umbilicus
+
+            snap_step(job, fit)
+            segments.write(
+                umbilicus(job.umbilicus),
+                H.load(job.path("snapped.npz"), False),
+                str(job.path("segments")),
+                job.info,
+                support=H.load(job.path("sheets.npz")),
+            )
+            say("done")
+
+
+if __name__ == "__main__":
+    main()
