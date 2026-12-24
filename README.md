@@ -114,8 +114,8 @@ The repair made the fit worse: 47.5 % of the fibre length instead of 51.8 % (-4.
 The reason: the winding count we gave the fit (41) was too low for such a flat scroll. The fit ended with 47 windings at its outer edge, the
 solve finds 50. So towards the outside the sheets of the fit were up to five windings off, and version 1.0 could move a sheet by two at most.
 
-Version 1.1 lets a sheet move by six windings when more than 10 % of the solved points ask for more than two. On PHerc1451 and PHerc0139
-it stays at two, so all their numbers are the same in both versions. On the same part of PHercMANB version 1.1 keeps 54.7 %. We knew
+Version 1.1 lets a sheet move by six windings when more than 10 % of the solved points ask for more than two. In all windows of
+PHerc1451 and PHerc0139 in the tables above it stays at two, so their numbers are the same in both versions. On the same part of PHercMANB version 1.1 keeps 54.7 %. We knew
 these fibres by then, so this shows that the reason was right; it is not a test.
 
 A real test on another part of this scroll, which we have not opened yet, is running. Its result will stand here, whatever it is.
