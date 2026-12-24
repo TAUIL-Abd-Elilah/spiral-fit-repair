@@ -1,5 +1,7 @@
 """python -m spiralrepair COMMAND ...
 
+init CHECKPOINT TRACKS VILLA JOB.json     write the job file of a finished villa fit
+    --ct URL_OR_FOLDER --scroll NAME --fibres FIBRES.npz     when they cannot be read from the fit
 run JOB.json                 solve, build the corrected sheets, snap them onto the papyrus, write tifxyz segments
     --only solve|sheets|snap|export     one step (each step also starts by itself when its input is missing)
     --with-fit               also make the sheets of the fit as it is (for comparison)
@@ -101,6 +103,7 @@ def sheets_step(job, with_fit=False):
             U,
             [z["X"].astype(float), z["th"], z["k"], z["conf"], z["kind"]],
             dict(np.load(job.path("fit_volume.npz"))),
+            range=job.largest,
         )
         np.savez(f, **m)
         say("corrected sheets")
@@ -144,13 +147,22 @@ def snap_step(job, with_fit=False):
 def main():
     a = sys.argv[1:]
     opt = lambda k: a[a.index(k) + 1] if k in a else None
-    if not a or a[0] not in ("run", "join", "export", "test"):
+    if not a or a[0] not in ("init", "run", "join", "export", "test"):
         print(__doc__)
         return
     if a[0] == "test":
-        from .solver import self_test
+        from . import problem, sheets, solver
 
-        self_test()
+        solver.self_test()
+        problem.self_test()
+        sheets.self_test()
+    elif a[0] == "init":
+        from .init import job_of_fit
+
+        j = job_of_fit(*a[1:4], ct=opt("--ct"), scroll=opt("--scroll"), fibres=opt("--fibres"))
+        json.dump(j, open(a[4], "w"), indent=1)
+        print(json.dumps(j, indent=1))
+        print(f"next: python -m spiralrepair run {a[4]}")
     elif a[0] == "join":
         from .join import join
 

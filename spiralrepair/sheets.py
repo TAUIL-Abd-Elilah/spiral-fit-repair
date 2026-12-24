@@ -15,9 +15,9 @@ from scipy.ndimage import gaussian_filter
 from .geometry import TW, axis
 from .spiral import winding
 
-RES, RNG = 8, 2  # corrections in steps of 1/8 winding, from -2 to 2
-L = 2 * RNG * RES + 1
+RES = 8  # corrections in steps of 1/8 winding
 SETTINGS = dict(
+    range=0,  # largest correction in windings; 0 = 2, or FAR when more than FAR_SHARE of the points want more than 2
     nt=1080,
     dz=6,
     kern=6.0,
@@ -188,6 +188,26 @@ def _pick(S, V, res, rng):
     return o, v
 
 
+FAR, FAR_SHARE = 6, 0.10
+
+
+def largest_correction(d):
+    """2 windings are enough for a fit that is mostly right; a fit with too few windings is further off than that"""
+    far = float(np.mean(np.abs(d) > 2))
+    return (FAR if far > FAR_SHARE else 2), far
+
+
+def edge_windings(th, z, rad, w):
+    """winding number at the outer edge of the scroll: the outermost 5 % of the points in each of 24 x 8 cells (angle, height), median of all"""
+    a = np.minimum((th + np.pi) / TW * 24, 23).astype(int)
+    b = np.minimum((z - z.min()) / (np.ptp(z) + 1e-6) * 8, 7).astype(int)
+    q = a * 8 + b
+    o = np.lexsort((rad, q))
+    e = np.cumsum(np.bincount(q, minlength=192))
+    n = np.diff(e, prepend=0)
+    return float(np.median([np.median(w[o[j - max(m // 20, 1) : j]]) for j, m in zip(e, n) if m]))
+
+
 def corrected(job, U, points, vol, threads=5, **settings):
     """the sheets of the fit, corrected by the solved winding numbers. points: from Problem.points, vol: from spiral.volume"""
     p = {**SETTINGS, **settings}
@@ -216,6 +236,11 @@ def corrected(job, U, points, vol, threads=5, **settings):
         f"   {len(k)} labelled points, windings {kmin}..{kmax}, solved minus fitted winding p5 50 95 {np.percentile(d, [5, 50, 95]).round(2)}",
         flush=True,
     )
+    rng, far = largest_correction(d)
+    rng = int(p["range"]) or rng
+    print(f"   {far:.1%} of the points want a correction of more than 2 windings: corrections up to {rng}", flush=True)
+    a, b = edge_windings(th, z, rad, k - d), edge_windings(th, z, rad, k)
+    print(f"   windings at the outer edge: the fit has {a:.0f}, the solve finds {b:.0f}", flush=True)
     nt, dz = int(p["nt"]), int(p["dz"])
     M = 40
     dt = TW / nt
@@ -237,7 +262,7 @@ def corrected(job, U, points, vol, threads=5, **settings):
     e = np.searchsorted(k, np.arange(kmin - 2, kmax + 5))
     C = np.zeros((len(K), nz, nt), np.float32)
     B = np.zeros((len(K), nz, nt), np.float32)
-    prior = (p["prior"] * np.abs(np.arange(L) - RNG * RES)).astype(np.float32)
+    prior = (p["prior"] * np.abs(np.arange(2 * rng * RES + 1) - rng * RES)).astype(np.float32)
 
     def one(i):
         S = _votes(
@@ -262,10 +287,10 @@ def corrected(job, U, points, vol, threads=5, **settings):
             p["reach"],
             p["width"],
             RES,
-            RNG,
+            rng,
         )
         q = prior - np.clip(S / p["sat"], -1, 1)
-        c, v = _pick(_match(q, p["P1"], p["P2"]), S, RES, RNG)
+        c, v = _pick(_match(q, p["P1"], p["P2"]), S, RES, rng)
         C[i], B[i] = c[:, M:-M], v[:, M:-M]
 
     with ThreadPoolExecutor(threads) as ex:
@@ -452,3 +477,31 @@ class Flat:
         n = np.cross(du, dv)
         l = np.linalg.norm(n, axis=-1, keepdims=True)
         return P.astype(np.float32), (n / np.where(l > 1e-6, l, 1.0)).astype(np.float32)
+
+
+def self_test():
+    """a fit that is right inside and has five windings too few outside: the solved points must bring every sheet back to its place"""
+    from types import SimpleNamespace
+
+    pitch, n, sense = 28.0, 45, 1
+    job = SimpleNamespace(sense=sense, z=(0, 60), rmax=pitch * n + 100)
+    U = np.array([[0.0, 6000.0, 6000.0], [400.0, 6000.0, 6000.0]])
+    fitted = lambda u: np.where(u < 20, u, 20 + 0.8 * (u - 20))  # u = radius in windings
+    rr, t = np.arange(8.0, job.rmax, 3.0), -np.pi + (np.arange(720) + 0.5) * TW / 720
+    V = np.repeat((fitted(rr / pitch)[:, None] - sense * t / TW)[:, None], 6, 1).astype(np.float32)
+    vol = dict(V=V, r0=rr[0], dr=3.0, z0=0.0, dz=12.0)
+    P = []
+    for k in range(1, n):
+        a = np.linspace(-np.pi, np.pi, int(TW * pitch * k / 10) + 1)[:-1]
+        for h in range(0, 61, 12):
+            P.append(np.stack([pitch * (k + sense * a / TW), a, np.full(len(a), h), np.full(len(a), k)], 1))
+    r, a, h, k = np.concatenate(P).T
+    pts = [np.stack([1500 + r * np.cos(a), 1500 + r * np.sin(a), h], 1), a, k, np.ones(len(k)), np.zeros(len(k), int)]
+    m = corrected(job, U, pts, vol)
+    ta = -np.pi + (np.arange(m["nt"]) + 0.5) * TW / m["nt"]
+    want = pitch * (np.arange(len(m["r"])) + m["kmin"])[:, None, None] + pitch * sense * ta / TW
+    e = np.abs(m["r"] - want)[2 - m["kmin"] : n - 1 - m["kmin"]]
+    assert (
+        np.nanmax(e) < 0.15 * pitch and np.isfinite(e).all()
+    ), f"sheets are up to {np.nanmax(e) / pitch:.2f} windings off"
+    print("sheet self-test: a fit with too few windings is brought back to the right sheets")

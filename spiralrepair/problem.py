@@ -177,6 +177,8 @@ class Problem:
         q[ids] = np.arange(len(ids))
         x = np.full(n, np.nan)
         x[ids] = solve(q[a], q[b], lo, up, wu, wl, len(ids), merge=s.w["merge"])
+        if s.fit is not None or s.pins is not None:
+            x -= x[n - 1]  # the solver starts counting anywhere; winding 0 is where the common node of these ties lies
         comp = np.full(n, -1)
         comp[ids] = connected_components(
             sp.csr_matrix((np.ones(len(a)), (q[a], q[b])), (len(ids),) * 2), directed=False
@@ -213,3 +215,14 @@ class Problem:
         g, tp, k = g[near], tp[near], k[near]
         out.append((P[g].astype(float), tp, k, c[q[g]], np.ones(len(g), np.int8)))
         return [np.concatenate([o[i] for o in out]) for i in range(5)]
+
+
+def self_test():
+    """winding 0 of the solution is winding 0 of the fit, also when some pieces lie below it"""
+    p = Problem.__new__(Problem)
+    p.w, p.pins, p.fit = dict(merge=0), None, np.array([-3.0, 0.0, 2.0])
+    f, one = p.fit.astype(int), np.ones(3)
+    p.links = lambda: (np.arange(3), np.full(3, 3), f, f, one, one, np.full(3, 20), 4)
+    x = p.run()["x"]
+    assert (x == [-3, 0, 2, 0]).all(), x
+    print("numbering self-test: the solution keeps the winding numbers of the fit")

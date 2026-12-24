@@ -1,6 +1,7 @@
 # The inputs of a job
 
-A job file names what one window of a scroll needs. Paths are relative to the job file. Heights are in **fit voxels**, the voxels villa's
+A job file names what one window of a scroll needs. `python -m spiralrepair init` writes it from the checkpoint of your fit. Paths are
+relative to the job file. Heights are in **fit voxels**, the voxels villa's
 spiral fit works in (level 2 of a 2.4 um scan, 9.6 um; level 0 of a 9 um scan, see `fit_volume_level`). Points in files are in level-0
 voxels unless said otherwise.
 
@@ -21,6 +22,7 @@ voxels unless said otherwise.
 | `work` | folder for everything this job writes |
 | `neighbour`, `borrowed_rays` | for a scroll in several windows, see below |
 | `papyrus_threshold`, `sheet_profile` | optional: measured from the CT when missing |
+| `largest_correction` | optional: how many windings a sheet may move. When missing it is 2, or 6 when more than 10 % of the solved points ask for more than 2 |
 | `weights` | optional: other link weights than `spiralrepair/weights.json` |
 | `volume` | optional: `scroll`, `volume` and `voxel_um` for the tifxyz segments, and `z_top_to_bottom` (true or false): does z run from the top of the scroll to its bottom? |
 
@@ -37,12 +39,15 @@ wound the same way seen from their top, and PHerc1451 winds the other way round 
 - **Tracks.** `extract_surface_tracks.py` with its default settings on the published surface predictions at 9.6 um.
 - **Fit.** villa's `fit_spiral.py` with the settings in `jobs/fit_config_*.json`: rays, tracks and outer shell, 10,000 steps on PHerc1451 and
   20,000 on PHerc0139. The number of windings is counted **at a fixed angle** around the umbilicus: for each angle, the crossings per
-  voxel of radius are summed from the umbilicus to the outer shell, and the median over the angles is taken (75 and 111).
+  voxel of radius are summed from the umbilicus to the outer shell, and the median over the angles is taken (75 and 111). On a scroll that is
+  pressed very flat this count is too low: on PHercMANB it gave 41, and the solve finds 50. The tool prints both numbers
+  (`windings at the outer edge`); if they differ by several windings, try a new fit with the higher number (we have not tested yet how much that helps).
 - **Check the normals after every fit start.** villa packs the lasagna normals once per dataset and keeps using that pack when you
   download more rows for the next window. Nothing warns you; only the log shows it: `lasagna normals: resident pool X/Y bricks`. On our
   windows X was 60 to 90 % of Y when all was well and under 1 % when the pack was old. Rebuild it with
   `pack_resident_pools.py MANIFEST --cache CACHE --what normals --force`.
-- **Fibre traces.** `python -m spiralrepair.fibres` on the fibre predictions of 1 August 2026, whose model was trained on Scroll 1 only.
+- **Fibre traces (optional).** Without them a little more than half of the gain is left. `python -m spiralrepair.fibres` on the fibre
+  predictions of 1 August 2026, whose model was trained on Scroll 1 only.
   The newer predictions of 15 September were trained on the hand-traced fibres of these two scrolls, so we did not use them.
 
 ## A scroll in several windows

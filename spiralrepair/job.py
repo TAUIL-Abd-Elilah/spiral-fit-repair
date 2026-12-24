@@ -30,6 +30,7 @@ class Job:
         s.borrowed = p(d.get("borrowed_rays"))
         s.papyrus = d.get("papyrus_threshold")
         s.profile = p(d.get("sheet_profile"))
+        s.largest = int(d.get("largest_correction", 0))  # windings; 0 = 2, or 6 when the fit is far off
         s.gpu = float(d.get("gpu_memory_fraction", 0.25))
         s.info = d.get("volume", {})
         assert s.sense in (1, -1)

@@ -37,11 +37,13 @@ def load_rays(folder):
     """
     d = Path(folder)
     m = json.loads((d / "manifest.json").read_text())
-    assert len(m["shards"]) == 1, "expected a store with one shard"
-    a = {
-        k: np.load(d / m["shards"][0]["name"] / f"{k}.npy")
-        for k in ("ray_origin_zyx", "ray_step_zyx", "crossing_offsets", "crossing_t", "crossing_level")
-    }
+    K = ("ray_origin_zyx", "ray_step_zyx", "crossing_t", "crossing_level")
+    A = [{k: np.load(d / h["name"] / f"{k}.npy") for k in K + ("crossing_offsets",)} for h in m["shards"]]
+    a = A[0]
+    if len(A) > 1:
+        n = np.concatenate([np.diff(q["crossing_offsets"]) for q in A])
+        a = {k: np.concatenate([q[k] for q in A]) for k in K}
+        a["crossing_offsets"] = np.concatenate([[0], np.cumsum(n)])
     return dict(
         o=a["ray_origin_zyx"][:, ::-1].astype(float),
         s=a["ray_step_zyx"][:, ::-1].astype(float),

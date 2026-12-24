@@ -9,7 +9,8 @@ within a quarter of a winding of the fibre's median. Where an unroll has no shee
 were set aside at random before the first fit ([PHerc1451](../results/heldout_PHerc1451.json), 85 fibres, 3.0 m;
 [PHerc0139](../results/heldout_PHerc0139.json), 101 fibres, 3.6 m). They were scored once, for all rows of the table together. We
 looked at the other hand fibres in the window while we worked, but tuned nothing on them: all settings come from automatic fibre
-traces. For the whole-scroll test of PHerc1451 every hand fibre outside slices 9000–12000 was used, also once (687 pieces, 27 m).
+traces. For the rest of PHerc1451 every hand fibre outside slices 9000–12000 was used (687 pieces, 27 m), for PHerc0139 at slices
+5320–7980 every hand fibre there. These two parts were scored twice; the reason and both results are below.
 
 **The rule, written down before the test.** Three fits per scroll, same inputs, different seeds. The repair counts as better on a scroll
 only if all three repaired unrolls are better than all three fits (1 in 20 by luck). The whole-scroll claim holds only if our
@@ -43,22 +44,109 @@ Share of the held-out length within 0.1, 0.25, 0.5 and 1 winding, and the share 
 | **fit + repair** | 25.1 / 24.0 / 24.0 | 47.3 / 45.7 / 45.7 | 65.5 / 64.1 / 64.3 | 80.3 / 79.5 / 79.5 | 91.5 / 91.4 / 91.3 |
 | ufsm, public | 7.5 | 17.5 | 31.5 | 53.0 | 93.2 |
 
-> **Correction, 24 December.** The fits of PHerc1451 outside slices 9000–12000 ran with only 0 to 18 % of the sheet normals they should
-> have had. villa packs the normals once per dataset and keeps using that pack when more rows are downloaded later; the log shows it as
-> `resident pool X/Y bricks`. So for the rest of PHerc1451 "the fit as it is" is weaker than the full recipe, and the segments in the
-> release were repaired from those fits. The two main windows above are not affected. We are fitting these windows again and will replace the numbers
-> and the segments, whatever comes out.
-
 **The rest of PHerc1451** (687 fibre pieces, 27.0 m; seed 1, five windows joined)
 
 | % of the length within ... winding | 0.1 | 0.25 | 0.5 | 1 | coverage |
 |---|---|---|---|---|---|
-| fit as it is | 14.4 | 33.2 | 55.2 | 74.7 | 91.0 |
-| fit + snapping | 15.9 | 33.7 | 54.2 | 74.6 | 91.3 |
-| fit + solved windings | 16.2 | 36.4 | 57.6 | 74.8 | 89.4 |
-| **fit + repair** | 17.7 | 36.4 | 56.1 | 74.5 | 89.5 |
+| fit as it is | 14.2 | 33.1 | 55.3 | 74.9 | 90.8 |
+| fit + snapping | 15.9 | 33.6 | 54.2 | 74.8 | 91.2 |
+| fit + solved windings | 16.2 | 36.3 | 57.4 | 74.8 | 89.3 |
+| **fit + repair** | 17.8 | 36.3 | 56.1 | 74.5 | 89.4 |
 | GreenTomato5, public | 12.0 | 27.6 | 46.3 | 66.8 | 82.5 |
 | ufsm, public | 7.3 | 17.3 | 31.0 | 51.8 | 90.3 |
+
+**PHerc0139, slices 5320–7980** (270 fibre pieces, 8.6 m; seed 1)
+
+| % of the length within ... winding | 0.1 | 0.25 | 0.5 | 1 | coverage |
+|---|---|---|---|---|---|
+| fit as it is | 16.7 | 37.6 | 60.3 | 79.0 | 92.3 |
+| fit + snapping | 19.6 | 39.9 | 58.6 | 78.1 | 91.7 |
+| fit + solved windings | 20.8 | 44.1 | 65.2 | 81.2 | 89.8 |
+| **fit + repair** | 24.4 | 44.8 | 62.8 | 79.4 | 89.1 |
+| AndreasHad04, public | 23.9 | 46.3 | 61.4 | 71.8 | 77.1 |
+| ufsm, public | 7.2 | 16.7 | 29.2 | 48.2 | 90.0 |
+
+**PHercMANB, slices 7300–10300** (177 fibres, 5.4 m; seed 1): a third scroll. The package ran with its default weights; the window, the settings and the rule (the repair helps only if the 95 % range of its gain at a quarter winding lies above zero) were written down before the fit. The winding surface model v3 that makes the rays was trained with automatic fibre traces of this scroll. This is version 1.0 of the package. It failed; the README says why.
+
+| % of the length within ... winding | 0.1 | 0.25 | 0.5 | 1 | coverage |
+|---|---|---|---|---|---|
+| fit as it is | 24.2 | 51.8 | 73.6 | 82.4 | 86.9 |
+| fit + snapping | 26.4 | 51.7 | 71.9 | 82.5 | 87.3 |
+| fit + repair without fibre traces | 24.6 | 47.1 | 64.0 | 73.2 | 79.2 |
+| fit + solved windings | 22.9 | 47.9 | 66.1 | 73.8 | 79.7 |
+| **fit + repair** | 24.9 | 47.5 | 64.5 | 73.6 | 79.8 |
+
+Gain of the repair over the fit, in points (95 % range): +0.7 (-0.8 to 2.1) within 0.1, -4.3 (-6.4 to -2.6) within 0.25, -9.1 (-11.8 to -6.7) within 0.5, -8.8 (-11.8 to -6.2) within 1 winding.
+
+The same part with version 1.1, after we had seen these fibres (so this is not a test):
+
+| % of the length within ... winding | 0.1 | 0.25 | 0.5 | 1 | coverage |
+|---|---|---|---|---|---|
+| fit + solved windings | 25.2 | 54.4 | 77.1 | 86.1 | 91.2 |
+| fit + repair | 28.0 | 54.7 | 74.9 | 85.7 | 91.1 |
+
+### New hand fibres
+
+The team's hosted store of 23 December holds fibres that were not in the one of November: 41 on PHerc1451 and 31 on PHerc0139 inside our windows. Before we downloaded it, all settings were fixed and the rule was written down: the repair helps only if the 95 % range of its gain over the fit, from resampling whole fibres, lies above zero. Each set was scored once. For the two main windows the row is the mean of the three seeds.
+
+**PHerc1451, new fibres** (41 fibres, 2.2 m)
+
+| % of the length within ... winding | 0.1 | 0.25 | 0.5 | 1 |
+|---|---|---|---|---|
+| fit as it is | 17.2 | 40.9 | 69.0 | 90.1 |
+| fit + snapping | 17.4 | 40.0 | 67.7 | 89.7 |
+| fit + solved windings | 20.2 | 46.6 | 73.3 | 89.9 |
+| **fit + repair** | 20.5 | 46.7 | 72.2 | 89.5 |
+| GreenTomato5, public | 17.9 | 40.8 | 65.4 | 87.5 |
+| ufsm, public | 9.3 | 22.1 | 39.5 | 64.1 |
+
+**PHerc0139, new fibres** (31 fibres, 1.8 m)
+
+| % of the length within ... winding | 0.1 | 0.25 | 0.5 | 1 |
+|---|---|---|---|---|
+| fit as it is | 15.3 | 35.3 | 58.4 | 80.7 |
+| fit + snapping | 19.1 | 37.1 | 56.8 | 80.3 |
+| fit + solved windings | 22.2 | 48.5 | 69.7 | 86.9 |
+| **fit + repair** | 26.6 | 49.2 | 67.3 | 85.8 |
+| AndreasHad04, public | 22.9 | 42.8 | 56.9 | 69.8 |
+| ufsm, public | 8.1 | 18.8 | 33.4 | 52.0 |
+
+Gain of the repair over the fit on all of them together, in points (95 % range): +6.9 (4.0 to 9.7) within 0.1, +9.5 (5.1 to 13.6) within 0.25, +5.8 (2.0 to 9.6) within 0.5, +1.9 (-0.3 to 4.3) within 1 winding.
+
+### A mistake in our first fits
+
+The first fits of PHerc1451 outside slices 9000–12000 and of PHerc0139 at slices 5300–8300 ran with only 0 to 18 % of the sheet normals they should have had. villa packs the normals once per dataset and keeps using that pack when more rows are downloaded later; only the log shows it (`resident pool X/Y bricks`). We noticed this after these fits had been scored. We fitted the windows again with the same settings and the same seed, changed nothing else, and scored them a second time. The tables above show the second scoring. This was the first:
+
+| % of the length within ... winding | 0.1 | 0.25 | 0.5 | 1 | coverage |
+|---|---|---|---|---|---|
+| PHerc1451, fit as it is | 14.4 | 33.2 | 55.2 | 74.7 | 91.0 |
+| PHerc1451, fit + snapping | 15.9 | 33.7 | 54.2 | 74.6 | 91.3 |
+| PHerc1451, fit + solved windings | 16.2 | 36.4 | 57.6 | 74.8 | 89.4 |
+| PHerc1451, fit + repair | 17.7 | 36.4 | 56.1 | 74.5 | 89.5 |
+| PHerc0139, fit as it is | 17.2 | 38.4 | 61.0 | 79.2 | 92.2 |
+| PHerc0139, fit + snapping | 20.3 | 40.9 | 59.5 | 78.2 | 91.5 |
+| PHerc0139, fit + solved windings | 20.7 | 44.3 | 65.1 | 81.0 | 89.6 |
+| PHerc0139, fit + repair | 24.4 | 44.9 | 62.9 | 79.3 | 88.8 |
+
+## The team's winding segments
+
+The team has published 37 segments of PHerc0139 that hold one winding each (w023–w059, slices 5300–7500). They have known faults
+([villa #3076](https://github.com/ScrollPrize/villa/issues/3076)): w042 lies on w041 and w046 on w045, and the sheet between w046 and w047
+is missing. We left out w042 and w046 and let the numbers skip the missing sheet. Smaller faults were not corrected, so this is what
+these segments reach, not the best that is possible.
+
+Of all hand fibres at slices 5320–7480 we took the samples that lie between two of these segments, in pieces of at least 1.5 mm
+(51 pieces, 1.41 m). Every unroll is read on exactly these samples; where it has no sheet on both sides, the sample counts as not
+kept. The segments start at different angles, so their turn is taken from each mesh itself.
+
+| % of the length within ... winding | 0.1 | 0.25 | 0.5 | 1 | coverage |
+|---|---|---|---|---|---|
+| the team's segments | 23.7 | 49.9 | 73.6 | 90.0 | 100.0 |
+| fit as it is | 20.7 | 45.7 | 72.1 | 92.0 | 95.9 |
+| fit + snapping | 23.9 | 49.5 | 70.3 | 90.6 | 95.2 |
+| **fit + repair** | 34.0 | 60.9 | 78.9 | 92.4 | 94.4 |
+| AndreasHad04, public | 26.9 | 53.8 | 74.9 | 85.2 | 87.3 |
+| ufsm, public | 8.4 | 19.3 | 33.5 | 51.9 | 98.9 |
 
 ## Same places on four unrolls
 
