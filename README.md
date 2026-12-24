@@ -37,6 +37,12 @@ On both scrolls every repaired unroll is better than every fit it came from.
 On the rest of PHerc1451 (all hand fibres outside slices 9000–12000, 27 m) our unroll keeps 36.4 %, the fit as it is 33.2 %, GreenTomato5 27.6 %, ufsm 17.3 %. It is the best unroll of the whole scroll we know of, measured on hand fibres.
 The gain is an average, not a promise for every place: on PHerc0139 63 of the 101 fibre pieces got better and 36 worse, on the rest of PHerc1451 365 of 687 better and 307 worse.
 
+> **Correction, 24 December.** The fits of PHerc1451 outside slices 9000–12000 ran with only 0 to 18 % of the sheet normals they should
+> have had. villa packs the normals once per dataset and keeps using that pack when more rows are downloaded later; the log shows it as
+> `resident pool X/Y bricks`. So for the rest of PHerc1451 "the fit as it is" is weaker than the full recipe, and the segments in the
+> release were repaired from those fits. The table above is not affected. We are fitting these windows again and will replace the numbers
+> and the segments, whatever comes out.
+
 - "Fit as it is" is the team's own recipe on the same inputs: rays of the winding surface model v3, surface tracks and the outer
   shell. So the difference between the first two rows is what the repair adds.
 - The held-out fibres were put aside before any fit, and scored once. All settings were chosen on PHerc1451 between slices 9000 and

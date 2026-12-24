@@ -43,6 +43,12 @@ Share of the held-out length within 0.1, 0.25, 0.5 and 1 winding, and the share 
 | **fit + repair** | 25.1 / 24.0 / 24.0 | 47.3 / 45.7 / 45.7 | 65.5 / 64.1 / 64.3 | 80.3 / 79.5 / 79.5 | 91.5 / 91.4 / 91.3 |
 | ufsm, public | 7.5 | 17.5 | 31.5 | 53.0 | 93.2 |
 
+> **Correction, 24 December.** The fits of PHerc1451 outside slices 9000–12000 ran with only 0 to 18 % of the sheet normals they should
+> have had. villa packs the normals once per dataset and keeps using that pack when more rows are downloaded later; the log shows it as
+> `resident pool X/Y bricks`. So for the rest of PHerc1451 "the fit as it is" is weaker than the full recipe, and the segments in the
+> release were repaired from those fits. The two main windows above are not affected. We are fitting these windows again and will replace the numbers
+> and the segments, whatever comes out.
+
 **The rest of PHerc1451** (687 fibre pieces, 27.0 m; seed 1, five windows joined)
 
 | % of the length within ... winding | 0.1 | 0.25 | 0.5 | 1 | coverage |
