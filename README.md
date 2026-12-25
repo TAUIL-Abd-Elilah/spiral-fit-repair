@@ -3,7 +3,7 @@
 > **Correction, 25 December.** Up to version 1.1 this tool misread the spiral fit of scrolls that are wound the other way round
 > (`z_direction_is_top_to_bottom: true` in the team's catalogue). Of the scrolls on this page that is only PHerc0139: half of its fit was
 > read one winding off, so the fit looked worse than it is and our gain on it (36 → 46 %) came out **too large**. The code is fixed. All
-> PHerc0139 numbers, pictures and segments below are being made again; please do not use them until this note is gone. PHerc1451 and
+> PHerc0139 numbers and pictures below are being made again; please do not use them until this note is gone. PHerc1451 and
 > PHercMANB are not affected: the fixed code reads those fits exactly as before.
 
 **Use this after a villa spiral fit.** It finds where the fit runs on the wrong winding, corrects it, moves the sheets onto the
