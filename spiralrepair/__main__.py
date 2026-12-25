@@ -22,7 +22,7 @@ say = lambda *a: print(time.strftime("%H:%M:%S"), *a, f"({time.time() - t0:.0f} 
 
 def solve_step(job):
     from .problem import Problem
-    from .spiral import volume, winding
+    from .spiral import check_reading, villa_nodes, volume, winding
 
     f = job.path("solution.pkl")
     if f.exists():
@@ -31,6 +31,15 @@ def solve_step(job):
     say("links ready")
     F = winding(job, p.X)
     say("fit read at the crossings")
+    Q, k = villa_nodes(job)
+    if len(k):
+        d, ok = check_reading(p.U, Q, k, winding(job, Q))
+        assert (
+            ok
+        ), f"the winding read from the fit does not follow villa's own meshes; difference by angle: {np.round(d, 2)}. Please open an issue."
+        say(f"reading of the fit agrees with villa's own meshes ({len(k)} nodes)")
+    else:
+        say("no meshes of villa beside the checkpoint: the reading of the fit was not checked")
     vol = volume(job, p.U)
     shift = 0
     if job.neighbour:

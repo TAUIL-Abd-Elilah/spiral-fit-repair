@@ -1,11 +1,12 @@
 """The spiral fit as a winding field."""
 
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 import numpy as np
-from .geometry import TW, axis
+from .geometry import TW, angle, axis
 
 
 def winding(job, X):
@@ -55,3 +56,34 @@ def volume(job, U, nt=720, dz=12, dr=3.0):
         ).reshape(-1, 3)
         V[a : a + n] = winding(job, X).reshape(len(r), len(z), nt)
     return dict(V=V, r0=rr[0], dr=dr, z0=z[0], dz=float(dz))
+
+
+def villa_nodes(job, windings=60, each=2000):
+    """nodes of the meshes villa writes beside the checkpoint at the end of a fit: points (fit voxels) and villa's own winding numbers"""
+    import tifffile
+
+    D = sorted(
+        d
+        for d in Path(job.checkpoint).parent.glob("meshes/*/w*")
+        if re.match(r"w\d+", d.name) and "spliced" not in d.name
+    )
+    P, K = [np.empty((0, 3))], [np.empty(0, int)]
+    for d in [D[i] for i in np.unique(np.linspace(0, len(D) - 1, windings).astype(int))] if D else []:
+        q = np.stack([tifffile.imread(d / f"{c}.tif").ravel() for c in "xyz"], 1) / 2.0**job.level
+        q = q[(q[:, 0] > 0) & (q[:, 2] > job.z[0]) & (q[:, 2] < job.z[1])]
+        q = q[:: max(1, len(q) // each)]
+        P.append(q)
+        K.append(np.full(len(q), int(re.match(r"w(\d+)", d.name)[1])))
+    return np.concatenate(P), np.concatenate(K)
+
+
+def check_reading(U, X, k, w, sectors=36):
+    """Is the winding we read (w) at the nodes X of villa's own meshes the winding villa gives them (k)?
+    Villa starts its next winding at its own seam, we do at scroll angle -pi / +pi: on the way round the difference may change once, by one.
+    Anything else means that this fit was not read correctly. Returns the difference per sector and the verdict."""
+    b = np.minimum(((angle(U, 4 * X) + np.pi) / TW * sectors).astype(int), sectors - 1)
+    d = np.array([np.median((w - k)[b == i]) if (b == i).sum() >= 50 else np.nan for i in range(sectors)])
+    d = d[np.isfinite(d)]
+    s = np.diff(d)
+    big = np.abs(s) > 0.3
+    return d, bool(big.sum() <= 1 and np.all(np.abs(np.abs(s[big]) - 1) < 0.3))
