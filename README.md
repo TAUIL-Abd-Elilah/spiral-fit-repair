@@ -69,7 +69,7 @@ All fibres together, as the share of their length that stays within a quarter of
 Slices 9000–12000 and 8000–11000: mean of three fits with different seeds; the other rows: one fit. –: no public mesh there. New fibres: traced by the team between 16 and 23 December, first opened when all settings were fixed.
 
 On PHerc1451 and PHerc0139 every repaired unroll is better than every fit it came from (the rows with three fits).
-On the rest of PHerc1451 (all hand fibres outside slices 9000–12000, 27 m) our unroll keeps 36.3 %, the fit as it is 33.1 %, GreenTomato5 27.6 %, ufsm 17.3 %. The repair adds 3.3 points (95 % range 1.9 to 4.7). It is the best unroll of the whole scroll we know of, measured on hand fibres.
+On the rest of PHerc1451 (all hand fibres outside slices 9000–12000, 27 m) our unroll keeps 36.3 %, the fit as it is 33.1 %, GreenTomato5 27.6 %, ufsm 17.3 %. The repair adds 3.3 points (95 % range 1.9 to 4.7). [sheetwalk](https://github.com/musicowololo-source/sheetwalk), published on the evening of the same day as this version, keeps 37.1 % on the same fibres; the distance to ours can be chance (95 % range of ours minus theirs: -2.0 to +0.5 points).
 PHerc0139 has another good public unroll, [AndreasHad04's](https://github.com/AndreasHad04/pherc139-unrolled): on slices 5320–7980 it keeps 46.3 % of the length and ours 44.8 %, a difference that can be chance (95 % range -5.3 to 1.9 points). It has a sheet on 77 % of that length, ours on 89 %; where it has one, it is the more exact of the two. The repair adds 7.2 points (95 % range 4.0 to 10.2) to the fit there.
 PHercMANB is a third scroll on which nothing was tuned (5.4 m of hand fibres, scored once): there version 1.0 made the fit worse (-4.3 points, 95 % range -6.4 to -2.6). [What went wrong and what we changed](#a-third-scroll-version-10-failed-there).
 On the new fibres together (72 fibres, 4.0 m) the repair adds 9.5 points (95 % range 5.1 to 13.6).
@@ -215,6 +215,10 @@ numbers exactly before us: from the surface tracks alone, without a fit, and it 
 continuous winding field to sheets instead of fitting a spiral, and AndreasHad04 numbers the tiles of the winding model with minimum
 cuts. What is different here: the solve uses winding-model rays, tracks, fibre traces and the fit together, with
 weights measured from the data; it corrects a villa fit, so every winding stays one whole sheet; and it is tested on hand-traced fibres.
+
+[sheetwalk](https://github.com/musicowololo-source/sheetwalk) (24 December) works without a fit: it cuts a winding field out of the
+team's surface and density maps with exact minimum cuts, on 19 scrolls, and gives a confidence with it. [sheet-guard](https://github.com/archie-fox/sheet-guard)
+(22 December) repairs single tifxyz segments.
 
 Related work, different place in the pipeline: [vesuvius-windsync](https://github.com/mevlanayalcin/vesuvius-windsync) turns
 rays into a smooth winding field that is given **to** the fit; [cohomowind](https://github.com/ScrollPrize/villa/issues/3098) solves
