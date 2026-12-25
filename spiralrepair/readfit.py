@@ -63,7 +63,9 @@ f = (th[g] % tw) / tw
 s = (
     1 if np.abs(d - f).mean() < np.abs(d + f).mean() else -1
 )  # does the radius grow or shrink with the angle of the straightened spiral?
-D = (th - a + np.pi) % tw - np.pi
+# villa mirrors the scroll when its windings run the other way (sense -1): the angle of the straightened spiral then falls while the scroll angle grows
+o = 1 if np.abs(np.exp(1j * (th - a)).mean()) >= np.abs(np.exp(1j * (th + a)).mean()) else -1
+D = (th - o * a + np.pi) % tw - np.pi
 med = np.angle(np.exp(1j * D).mean())
-thu = a + med + ((th - a - med + np.pi) % tw - np.pi)
+thu = o * a + med + ((th - o * a - med + np.pi) % tw - np.pi)
 np.save(fo, (P[:, 1] - s * thu / tw).astype(np.float32))
