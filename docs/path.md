@@ -48,9 +48,12 @@ Not sure, or another scroll? Ours, on the CPU, before any fit:
 python -m spiralrepair direction my_job.json
 ```
 
-It solves 300 slices without the evidence that crosses the angle where all windings are cut, then asks this evidence which way the numbers go. That took 1 to 4 minutes. It named the right direction on all 15 windows we have of four scrolls.
-On most of them 50 to 90 % of this evidence agreed with the right direction and under 5 % with the wrong one. In crushed parts both numbers are small, and on PHerc0125 (0.8 against 0.4 %) the command says that it cannot tell.
+It solves 300 slices without the evidence that crosses the angle where all windings are cut, then asks this evidence which way the numbers go. That took 1 to 4 minutes. On all 15 windows we have of four scrolls more of this evidence
+agreed with the right direction, on nine of them 50 to 92 % against under 5 %. In crushed parts both numbers are small, and on PHerc0125 (0.8 against 0.4 %) the command says that it cannot tell.
 The job file needs only `name`, `z`, `sense` (your guess), `umbilicus`, `rays`, `tracks` and `work` ([docs/inputs.md](inputs.md)).
+
+The direction was read before a fit by others first: `winding_sense` in [wsm-v3-bridge](https://github.com/ToukoUrsin/wsm-v3-bridge) by ToukoUrsin (22 December) follows the winding model around the umbilicus and lets the loops vote. It needs only the
+model, no tracks, and its page gives a vote for PHerc0125 too.
 
 **Optional, ours: correct the numbers before the fit.** `rays` solves the winding numbers of these crossings and writes them back in the same format, together with the settings that go with them. villa's fit
 then starts with better input ([what it gains](../README.md#better-input-for-villas-own-fit)). 10 minutes on the CPU.

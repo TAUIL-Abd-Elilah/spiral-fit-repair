@@ -1,15 +1,19 @@
 # spiral-fit-repair
 
-**The step between villa's spiral fit and flat segments you can open in VC3D.** Where the sheets of a scroll are pressed together, the fit loses windings. This tool
-finds most of them again, moves the sheets onto the papyrus and writes one segment per winding. It works on the inputs your fit already has:
-no training, no labels, no hand work. [The whole path](#the-whole-path), from the scan to the ink, is below: which parts are ours, which are not, and what to run.
+**Repairs the villa spiral fit you already have.** Where the sheets of a scroll are pressed together, the fit loses windings. This tool finds most of
+them again, moves the sheets onto the papyrus and writes one flat segment per winding for VC3D. It works on the inputs your fit already has: no training,
+no labels, no hand work.
+
+- **[Repair your own fit](#two-ways-to-use-it):** two commands. Or [try it first](#try-it-in-5-minutes), in 5 minutes.
+- **Two whole scrolls, ready to open in VC3D:** PHerc1451 (69 windings, 12.6 cm tall, 4,893 cm²) **and all of PHerc0139** (116 windings, 17.6 cm tall, 15,269 cm²).
+  [Look at them in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/) · [download the segments and flat images](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) · [how to open them](#open-a-whole-scroll-in-vc3d)
+- **[Score any unroll](#two-ways-to-use-it),** made with any tool, on hand-traced fibres. Two other projects publish numbers from this scorer:
+  [AndreasHad04](https://github.com/AndreasHad04/voluta-pherc1451) and [sheetwalk](https://github.com/musicowololo-source/sheetwalk#how-right-is-it).
 
 | PHerc0139, slices 900–16250: 116 windings, 9.9 m | PHerc1451: 69 windings, 3.7 m |
 |---|---|
 | ![PHerc0139 unrolled, windings side by side, outermost first](images/PHerc0139_whole.jpg) | ![PHerc1451 unrolled, windings side by side, outermost first](images/PHerc1451_whole.jpg) |
 
-**Two whole scrolls, ready to open in VC3D:** PHerc1451 (69 windings, 12.6 cm tall, 4,893 cm²) **and all of PHerc0139** (116 windings, 17.6 cm tall, 15,269 cm²).
-[Look at them in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/) · [download the segments and flat images](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) · [how to open them](#open-a-whole-scroll-in-vc3d)
 
 **Ink map of slices 900–10752 of PHerc0139:** [open it in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=113900&y=430&z=0.9&ink=1) and press *Ink map* to switch it on and off. The ink model is not ours ([Argus V3](https://huggingface.co/ruiconte/argus-v3) by ruiconte) and it was trained on parts of this scroll, so this is not a new reading. It shows where the model sees ink on the repaired sheets; cracks and torn edges can turn dark too. Below are windings 60 to 65, the first six outside the segments that the team has published:
 
@@ -19,6 +23,8 @@ no training, no labels, no hand work. [The whole path](#the-whole-path), from th
 > (villa's fit: 21, 28 and 46). The sheets themselves are there and can be opened, but do not rely on their numbers. Slices 16250–19200 are a separate set with numbers of their own.
 
 ## The whole path
+
+From the scan to the ink: which parts are ours, which are not, and what to run.
 
 | | Step | Whose | Command |
 |---|---|---|---|
@@ -31,8 +37,8 @@ no training, no labels, no hand work. [The whole path](#the-whole-path), from th
 | 6 | **VC3D** | villa | `vc_object_ingest --db SCROLL.vcobj --surface SEGMENTS …` |
 | 7 | **Ink** | sampling **ours**; then villa's code, ink models of the team and others | `python -m spiralrepair layers …`, then `python -m vesuvius.ink_detection.inference.infer …` |
 
-Every command in full, what goes in, what comes out and how long it takes: [docs/path.md](docs/path.md). Between 2 and 3 our command `rays` can correct the
-winding numbers first, so that villa's own fit starts with [better input](#better-input-for-villas-own-fit).
+Every command in full, what goes in, what comes out and how long it takes: [docs/path.md](docs/path.md). Between 2 and 3 two commands of ours can help: `direction` says
+[which way the scroll is wound](docs/path.md#2-evidence-for-the-fit), and `rays` corrects the winding numbers, so that villa's own fit starts with [better input](#better-input-for-villas-own-fit).
 
 ## How it compares
 
@@ -216,6 +222,12 @@ So expect about half of the lost windings back (here 40 to 70 %), and do not cou
 For segments, take the repaired unroll. On slices 5300–8300 it needs no second fit and keeps 48 % (58 % within 42 µm), and 91 % of the lines from w023 to w059 have the right number of windings, 35; with our rays villa's fit gets 11 % of them right.
 
 `refit` also writes winding lines. With them on top villa's fit has the right number on 73 % of the lines, but the strong pull costs exactness (27 % of the fibres kept). Take them only where the number of windings is what you need.
+
+**Others do this too, and with patches it goes further.** [scrollturns](https://github.com/NikhilGogu/scrollturns) by Nikhil Gogu (25 December) counts the turns of a whole scroll without a fit
+and writes rays, patches and turn numbers for villa's fitter. On PHerc0332 he measures 68.2 and 68.4 % of the points on hand-traced test lines within a quarter turn when his
+rays and patches are added to the team's inputs, against 60.0 % for the team's best published fit. His rays alone gave no gain on these lines, the patches did. That fits what we
+see above: corrected rays bring windings back, but do little for where the sheets lie. [sheetwalk](https://github.com/musicowololo-source/sheetwalk) and
+[turncount](https://github.com/YKZidan/turncount) write input for villa's fit as well.
 
 ## What you get
 

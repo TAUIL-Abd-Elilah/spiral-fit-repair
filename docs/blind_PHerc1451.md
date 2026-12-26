@@ -30,7 +30,7 @@ fd4fbd0cea0048602a62f007da593cfebc2307fc69808d1dec0edd90f0dce35b
 ## What will be counted
 
 For every person who answers: at how many places our unroll kept the sheet, at how many his did, and how many were left open. All 20 places are published with the key and all answers, whoever is right.
-We say that one of the two is ahead only if a two-sided sign test on the decided places gives p < 0.05. A second row leaves out the places that one of the two unrolls marks as doubtful itself.
+We say that one of the two is ahead only if a two-sided sign test on the decided places gives p < 0.05. A second row leaves out the places that one of the two unrolls marks as doubtful itself: our `support.tif` is 0 at one of the marks (no evidence, 26 % of our area), or his `mark.tif` is 2, 3 or 4 (17 % of his area).
 Nothing is tuned on these places.
 
 ## Results
