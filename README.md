@@ -74,6 +74,7 @@ AndreasHad04 used the hand fibres of PHerc0139 to choose between settings, as he
 **It is not the best unroll of these scrolls.** The other two build a new unroll. This tool takes the villa fit you have and gives it back with more of its windings right, ready for villa's tools.
 
 **Where AndreasHad04's unroll of PHerc1451 and ours disagree,** his is right more often. A rule picked 20 such places. He looked at all of them in the scan: his unroll stays on the sheet at 10 places, ours at 1, 9 are open.
+At all 1,195 such places we also asked a third unroll, sheetwalk's: it goes his way at 559, ours at 291, and can't tell at 345.
 [The pictures](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/), [all answers](docs/places_PHerc1451.md#results), and [all other places where the two differ](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/), for both scrolls.
 
 ## Try it in 7 minutes

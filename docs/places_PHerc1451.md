@@ -81,6 +81,17 @@ At 4 of them (6, 12, 16, 20) villa's fit had the jump before and the repair kept
 Over all 1,195 places of PHerc1451, where nobody has checked yet who is right: the fit already went the way of our unroll at 349, the way of his at 230, and at 616 it is not clear which sheet the fit follows.
 (Clear means: the fit passes within 48 µm of P and of one mark, and at least twice as far from the other.)
 
+**What a third unroll says at all places.** sheetwalk's unroll is by another author and made in another way. At every place of both full lists we asked its mesh which of the two marks lies on the winding of P, by the same rule as for the 20 places:
+
+| | places | his stays | ours stays | can't tell |
+|---|---|---|---|---|
+| PHerc1451 | 1,195 | 559 | 291 | 345 |
+| PHerc0139, slices 900–10700 | 4,443 | 2,208 | 1,066 | 1,169 |
+| PHerc0139, slices 10700–19200, where our winding numbers are known to be wrong | 5,368 | 2,894 | 975 | 1,499 |
+
+sheetwalk can be wrong too, and places next to each other are not independent, so there is no error range here. The [page with all places](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/) shows this answer at each place and can filter by it.
+As files: [PHerc1451](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/PHerc1451_all_places_sheetwalk.csv), [PHerc0139](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/PHerc0139_all_places_sheetwalk.csv).
+
 Place by place, whose unroll stays on the sheet of P (– = could not tell; the number is how sure he is, from 0 to 1). The notes are his, in his own words:
 
 | Place | AndreasHad04 | sheetwalk | Claude | AndreasHad04's note |
