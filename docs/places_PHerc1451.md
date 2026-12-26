@@ -96,6 +96,17 @@ Over all 1,195 places of PHerc1451, where nobody has checked yet who is right: t
 sheetwalk can be wrong too, and places next to each other are not independent, so there is no error range here. The [page with all places](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/) shows this answer at each place and can filter by it.
 As files: [PHerc1451](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/PHerc1451_all_places_sheetwalk.csv), [PHerc0139](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/PHerc0139_all_places_sheetwalk.csv).
 
+**What hand-traced fibres say.** A fibre lies in one sheet. So where a fibre that people traced runs from P to one of the marks, that mark is on the sheet of P. In the team's fibre stores of 24 December this happens at 94 places of the two lists (none of the 20 above):
+
+| | places decided | fibre goes with his | fibre goes with ours |
+|---|---|---|---|
+| PHerc1451 | 21 | 11 | 10 |
+| PHerc0139 | 73 | 40 | 33 |
+
+So here it is about even, while his eye, OneSheet and sheetwalk go his way more often. The rule: the fibre passes P within 40 µm across and 0.3 mm along the sheet and one mark within 28 µm and 0.22 mm, and it stays at least 66 µm away from the other mark. With other
+limits at P (28 and 220 µm, 80 and 300 µm, 60 and 500 µm) it is 11 : 4, 16 : 13 and 18 : 19 on PHerc1451, and 22 : 22, 50 : 47 and 63 : 64 on PHerc0139, his first. People trace fibres where they can see them, so these are not the hardest places. AndreasHad04 used the fibres of PHerc0139 to choose between settings, as he writes; we used a small part of them.
+[The 94 places with the names of the fibres](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/places_fibres_through_P.csv): a small test set with known answers for any tool that follows sheets. praysimanjuntak had the idea to let fibres decide on this list first, in [OneSheet](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#a-referee-between-two-unrollings).
+
 Place by place, whose unroll stays on the sheet of P (– = could not tell; the number is how sure he is, from 0 to 1). The notes are his, in his own words:
 
 | Place | AndreasHad04 | sheetwalk | OneSheet | Claude | AndreasHad04's note |
