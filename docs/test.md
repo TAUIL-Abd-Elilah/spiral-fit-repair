@@ -586,11 +586,13 @@ letters that a public ink map shows stand upright ([picture](../images/PHerc1451
   takes half a minute instead of 17.
 - Giving the surface tracks less weight when the sheets are built. On a small part of PHerc1451 it added 0.9 points within a quarter winding and 1.2 points within 42 µm; our rule asked for
   1.5 points at both.
-- Repairing a villa fit that never used the winding model (PHerc1451, slices 9000–12000, one fit, spacing from the density field instead; the rays were made separately and given to the repair).
-  The gain in length is like that on the usual fit: 29.8 → 35.1 % within a quarter winding (+5.3 points, range +1.1 to +8.9) and 34.5 → 43.3 % within 42 µm (+8.8, +5.1 to +11.6).
-  But this fit is 12 windings short at the outside, the repair allowed corrections of only 6 there, and the outermost windings were cut away. Our rule asked for the full count too, so
-  `init` still refuses such fits. The limit was the cause: with `largest_correction` set to 12 by hand, the same solve has all windings again (1.2 behind sheetwalk at the outermost one; after the repair
-  of the usual fit it is 1.4). We saw that only after the reading, so it is not a passed test.
+- Repairing a villa fit that never used the winding model (spacing from the density field instead; the rays were made separately and given to the repair). One fit on each of two scrolls. Both times the length
+  gain is there, but the outermost windings are cut away. Our rule asked for the full count too, so `init` still refuses such fits.
+  - PHerc1451, slices 9000–12000: 29.8 → 35.1 % within a quarter winding (+5.3 points, range +1.1 to +8.9) and 34.5 → 43.3 % within 42 µm (+8.8, +5.1 to +11.6). The fit is 12 windings short at the outside, and the repair
+    allowed corrections of only 6. With `largest_correction` set to 12 by hand the same solve has all windings again (1.2 behind sheetwalk at the outermost one; after the repair of the usual fit it is 1.4). We saw that only
+    after the reading, so it is not a passed test.
+  - PHerc0139, slices 8000–11000, with the limit at 12 from the start: 37.5 → 50.2 % within a quarter winding (+12.8 points, range +5.9 to +18.5) and 44.9 → 60.1 % within 42 µm (+15.1, +8.5 to +20.9), close to the repair
+    of the usual fit (51.3 and 61.8 %). But this fit is 24 windings short at the outside, twice the limit. The repaired sheets end at sheetwalk's winding 110, those from the usual fit at 120.
 - Extra evidence from the CT step across a sheet, refitting in small patches, and fitting again with only the higher winding count, without the solved rays (PHercMANB).
 
 ## Score your own unroll
