@@ -570,6 +570,46 @@ The team's catalogue does not
 say which end of PHerc1451 is up. We take high z: then the papyrus sheets overlap left over right at their joins, as on PHerc0139, and the few
 letters that a public ink map shows stand upright ([picture](../images/PHerc1451_which_way_up.png)).
 
+## Which count is right
+
+Added on 26 December. That afternoon an outside project, [jury](https://github.com/RaduGoga/jury) by RaduGoga, joined four published counts of PHerc0139 into one (sheetwalk, [turncount](https://github.com/YKZidan/turncount), AndreasHad04's and ours)
+and published how many turns each count is off. Until then this page compared winding numbers with sheetwalk's count only. We wrote this check down before running it, and no setting depends on it.
+
+The measure is that of the picture in the README: at every twelfth pair of crossings of the winding model's rays, the winding number of an unroll minus that of the other count, median per winding, with the innermost eight windings set to zero.
+The table gives the outermost three windings with at least 200 places; − means too few. The yardstick is AndreasHad04's count (version 1.1 on PHerc0139, 1.0 on PHerc1451), in the last three rows jury's joined count.
+
+| Slices | villa's fit | fit + repair | repair, largest on the way | sheetwalk |
+|---|---|---|---|---|
+| **PHerc1451** | | | | |
+| 1800–3900 | −7.0 | −2.6 | −2.6 | +0.5 |
+| 3600–6600 | −9.0 | −3.0 | −3.1 | −0.1 |
+| 6300–9300 | −7.6 | −2.2 | −2.2 | +0.2 |
+| 9000–12000 | −5.8 | −0.5 | −1.0 | 0.0 |
+| 11700–14970 | −6.8 | −1.0 | −1.1 | 0.0 |
+| **PHerc0139** | | | | |
+| 900–2900 | −20.5 | +1.1 | +1.9 | +1.6 |
+| 2600–5600 | −19.7 | +0.7 | +3.0 | +3.8 |
+| 5300–8300 | −13.4 | +0.6 | +2.9 | +3.8 |
+| 8000–11000 | −11.1 | +4.5 | +4.7 | +2.9 |
+| 10700–13700 | −19.3 | −2.2 | −3.8 | +2.9 |
+| 13400–16400 | −22.8 | −3.6 | −5.8 | +2.9 |
+| 16100–19200 | −32.3 | −8.9 | −9.1 | −0.2 |
+| **PHerc0139 against jury's joined count** | | | | |
+| 900–2900 | −23.0 | +0.3 | +1.6 | +2.0 |
+| 2600–5600 | −19.3 | +0.8 | +3.0 | +4.0 |
+| 5300–8300 | −13.3 | +0.7 | +3.0 | +4.0 |
+
+- **villa's fit loses 6 to 9 windings on PHerc1451 and 11 to 32 on PHerc0139,** against sheetwalk's count 6 to 11 and 15 to 46.
+- **The repaired fit** is 1 to 3 behind on PHerc1451. On slices 900–11000 of PHerc0139 it has the same numbers up to our winding 72 and then runs up to 5 too high; on slices 10700–19200 it is 2 to 9 behind.
+- **On PHerc1451 the two other counts agree** (at most one winding apart at 93 to 97 % of the places), although one uses the winding model and the other does not. So what we are missing there is most likely our mistake.
+- **On PHerc0139 they do not.** From about our winding 73 on, sheetwalk's numbers and ours are both higher than AndreasHad04's, first by one, further out by up to 5. jury leaves 96 % of his numbers as they are. As far as we know nobody has counted these windings by hand: the team's published segments end at our winding 67.
+- His unrolls use the same winding model as ours, so they are no independent witness for mistakes of that model.
+
+**jury's own check** uses pairs of points on the segments that the team has finished, and counts a pair without an answer as wrong. Right number of windings between points side by side: ours 63.8 %, sheetwalk 64.8 %, AndreasHad04 66.2 %, turncount 45.5 %, the four joined 67.1 %.
+On ten windings corrected with [layerslip](https://github.com/cwklurks/layerslip): 77.0, 77.7, 80.1, 68.9 and 80.8 %. Ours is third of the four.
+
+**Numbering.** Our winding numbers on PHerc0139 are 8 higher than the names of the team's segments (w059 is our w067), sheetwalk's are the same as the team's, AndreasHad04's turns are one lower. Read on the segments w023 to w059, slices 5320–7480.
+
 ## What did not help
 
 - Feeding the automatic traces to the fit on top of the winding model's rays.

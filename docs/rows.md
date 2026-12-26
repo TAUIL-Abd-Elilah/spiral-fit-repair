@@ -1,32 +1,35 @@
-# Rows of writing outside the published segments of PHerc0139
+# Rows of writing in the outer half of PHerc0139
 
-The team's published segments of PHerc0139 end at winding 59. Our repaired sheets go on to winding 126, and the [ink map in the viewer](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=113900&y=430&z=0.9&ink=1) covers
-all of them. This page shows the ten places from winding 60 outward where that map has the clearest rows, picked by a rule and not by eye, with every check, whether it passed or not.
+> **Correction (26 December, evening).** Until today this page said that all ten places lie outside the team's published segments. **Two of them do not.** Our winding numbers are 8 higher than the names of the team's segments, and we had compared the two
+> without noticing: the team's last segment, w059, is our winding 67. Our windings 66 and 67 lie on the team's w058 and w059 (85 % and 90 % of the two places). The other eight places are outside every published segment. The rule, the places, the scores and the checks are as they were.
+
+The team's published segments of PHerc0139 end at w059, our winding 67. Our repaired sheets go on to winding 126, and the [ink map in the viewer](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=113900&y=430&z=0.9&ink=1) covers
+all of them. This page shows the ten places from our winding 60 outward where that map has the clearest rows, picked by a rule and not by eye, with every check, whether it passed or not. Winding numbers here are ours.
 
 **What this is not.** It is not a new reading, and we were not the first to show ink here. AndreasHad04 published [ink pictures of the whole scroll](https://github.com/AndreasHad04/pherc139-unrolled) on 23 December, on an unroll
 of his own, and [scrollread](https://github.com/phantom755/scrollread) by phantom755 read the ink on all of sheetwalk's windings (25 December). His pictures show the same marks at all ten places. As far as we know nobody has read these rows. We say *rows of writing* and not *letters*,
 because an ink model can also turn fibres and dirt into marks.
 
-**Six of the ten places passed all checks that have a limit (1, 3 and 4):** w092, w071, w067, w090, w070, w075.
+**Six of the ten places passed all checks that have a limit (1, 3 and 4):** w092, w071, w067, w090, w070, w075. Five of these six lie outside the published segments; w067 lies on the team's w059.
 
 ## The ten places
 
-| | Winding | Slices | Score | Line spacing | Second model (chance) | His sheet | His ink (shifted) | Fibres, cracks | Passed |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | [w092](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=63142&y=473&z=1.6&ink=1) | 3120–6248 | 0.35 | 4.2 mm | 0.051 (0.022) | 79 % | 0.63 (0.37) | 0.942, 0.937 | yes |
-| 2 | [w071](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=89815&y=408&z=1.6&ink=1) | 2600–5728 | 0.33 | 4.5 mm | 0.029 (0.022) | 82 % | 0.66 (0.29) | 0.917, 0.930 | yes |
-| 3 | [w067](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=94203&y=343&z=1.6&ink=1) | 2080–5208 | 0.30 | 4.6 mm | 0.034 (0.015) | 92 % | 0.60 (0.34) | 0.966, 0.969 | yes |
-| 4 | [w066](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=95121&y=343&z=1.6&ink=1) | 2080–5208 | 0.28 | 4.5 mm | 0.037 (0.025) | 88 % | 0.61 (0.34) | 0.982, 0.988 | **no** |
-| 5 | [w090](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=65914&y=343&z=1.6&ink=1) | 2080–5208 | 0.25 | 4.7 mm | 0.017 (0.008) | 82 % | 0.62 (0.26) | 0.886, 0.891 | yes |
-| 6 | [w074](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=86377&y=538&z=1.6&ink=1) | 3640–6768 | 0.22 | 4.3 mm | 0.015 (0.007) | 60 % | 0.50 (0.33) | 0.988, 1.007 | **no** |
-| 7 | [w094](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=60172&y=473&z=1.6&ink=1) | 3120–6248 | 0.21 | 4.5 mm | 0.012 (0.009) | 67 % | 0.59 (0.30) | 0.977, 0.966 | **no** |
-| 8 | [w070](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=90802&y=603&z=1.6&ink=1) | 4160–7288 | 0.21 | 4.5 mm | 0.026 (0.006) | 87 % | 0.61 (0.40) | 0.971, 0.971 | yes |
-| 9 | [w075](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=85462&y=343&z=1.6&ink=1) | 2080–5208 | 0.21 | 4.6 mm | 0.025 (0.007) | 48 % | 0.46 (0.26) | 0.958, 0.957 | yes |
-| 10 | [w089](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=67344&y=408&z=1.6&ink=1) | 2600–5728 | 0.20 | 4.5 mm | 0.005 (0.006) | 86 % | 0.57 (0.32) | 0.932, 0.948 | **no** |
+| | Winding | Slices | Score | Line spacing | Second model (chance) | His sheet | His ink (shifted) | Fibres, cracks | Team's segment | Passed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | [w092](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=63142&y=473&z=1.6&ink=1) | 3120–6248 | 0.35 | 4.2 mm | 0.051 (0.022) | 79 % | 0.63 (0.37) | 0.942, 0.937 | none | yes |
+| 2 | [w071](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=89815&y=408&z=1.6&ink=1) | 2600–5728 | 0.33 | 4.5 mm | 0.029 (0.022) | 82 % | 0.66 (0.29) | 0.917, 0.930 | none | yes |
+| 3 | [w067](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=94203&y=343&z=1.6&ink=1) | 2080–5208 | 0.30 | 4.6 mm | 0.034 (0.015) | 92 % | 0.60 (0.34) | 0.966, 0.969 | w059 (90 %) | yes |
+| 4 | [w066](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=95121&y=343&z=1.6&ink=1) | 2080–5208 | 0.28 | 4.5 mm | 0.037 (0.025) | 88 % | 0.61 (0.34) | 0.982, 0.988 | w058 (85 %) | **no** |
+| 5 | [w090](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=65914&y=343&z=1.6&ink=1) | 2080–5208 | 0.25 | 4.7 mm | 0.017 (0.008) | 82 % | 0.62 (0.26) | 0.886, 0.891 | none | yes |
+| 6 | [w074](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=86377&y=538&z=1.6&ink=1) | 3640–6768 | 0.22 | 4.3 mm | 0.015 (0.007) | 60 % | 0.50 (0.33) | 0.988, 1.007 | none | **no** |
+| 7 | [w094](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=60172&y=473&z=1.6&ink=1) | 3120–6248 | 0.21 | 4.5 mm | 0.012 (0.009) | 67 % | 0.59 (0.30) | 0.977, 0.966 | none | **no** |
+| 8 | [w070](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=90802&y=603&z=1.6&ink=1) | 4160–7288 | 0.21 | 4.5 mm | 0.026 (0.006) | 87 % | 0.61 (0.40) | 0.971, 0.971 | none | yes |
+| 9 | [w075](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=85462&y=343&z=1.6&ink=1) | 2080–5208 | 0.21 | 4.6 mm | 0.025 (0.007) | 48 % | 0.46 (0.26) | 0.958, 0.957 | none | yes |
+| 10 | [w089](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=67344&y=408&z=1.6&ink=1) | 2600–5728 | 0.20 | 4.5 mm | 0.005 (0.006) | 86 % | 0.57 (0.32) | 0.932, 0.948 | none | **no** |
 
-"Score" says how clearly the marks stand in rows (0 = no rows; the ten best places on the known windings 23 to 59 reach 0.18 to 0.29). "Second model": the same measure for an ink model that has never seen this scroll,
+"Score" says how clearly the marks stand in rows (0 = no rows; the ten best places on our windings 23 to 59, all on published segments, reach 0.18 to 0.29). "Second model": the same measure for an ink model that has never seen this scroll,
 and how much of it chance reaches. "His sheet": share of the place where AndreasHad04's sheet lies within 42 µm of ours. "His ink": how alike his picture and ours are (1 = the same), and the most alike of 200 shifted pictures.
-"Fibres, cracks": marks on bright fibres and on dark cracks, 1 = as often as shifted marks.
+"Fibres, cracks": marks on bright fibres and on dark cracks, 1 = as often as shifted marks. "Team's segment": the published segment that most of the place lies on, and the share of the place within 42 µm of any published segment.
 
 **1. Winding 92, slices 3120–6248** (passed)
 
@@ -70,11 +73,11 @@ and how much of it chance reaches. "His sheet": share of the place where Andreas
 
 ## How the places were picked
 
-Written down before the ink map of these windings was finished, and tried out on the known windings 23 to 59 only.
+Written down before the ink map of these windings was finished, and tried out on our windings 23 to 59 only.
 
-1. The ink map is made by [Argus V3](https://huggingface.co/ruiconte/argus-v3) (by ruiconte, MIT) on our flat sheets. It was trained on parts of this scroll. For these windings the team has
-   published no segments and no ink labels, so as far as we know the model never saw them.
-2. A window is 40 mm wide and 30 mm high. The sheet has to be there on 95 % of it and rest on papyrus on 80 %. That leaves 4,908 windows on windings 60 to 122.
+1. The ink map is made by [Argus V3](https://huggingface.co/ruiconte/argus-v3) (by ruiconte, MIT) on our flat sheets. It was trained on parts of this scroll. For the eight places outside, the team has
+   published no segments and no ink labels, so as far as we know the model never saw them. The places on windings 66 and 67 may have been part of its training.
+2. A window is 40 mm wide and 30 mm high. The sheet has to be there on 95 % of it and rest on papyrus on 80 %. That leaves 4,908 windows on our windings 60 to 122.
 3. For a line spacing between 4.0 and 5.6 mm, a position and a small tilt, one half of every period is "row", the other half "gap". The score is ink in the rows minus ink in the gaps, in four columns of 10 mm; the second lowest of
    the four counts. So the rows have to show in at least three of the four columns, and one stain or crack is not enough.
 4. The ten highest scores are taken, at most two per winding, none overlapping. Nobody dropped a place by eye.
@@ -93,6 +96,6 @@ Written down before the ink map of these windings was finished, and tried out on
 
 What the checks cannot tell: whether the marks are letters, and which ones. That needs somebody who reads Greek papyri.
 
-The ten known places (windings 39, 42, 44, 48, 49, 50, 51, 52, 53, 55) went through the same steps and set the limits.
+The ten known places (our windings 39, 42, 44, 48, 49, 50, 51, 52, 53, 55, on the team's w031 to w047) went through the same steps and set the limits.
 
 Scan and published segments: Vesuvius Challenge, CC BY-NC 4.0. AndreasHad04's pictures: CC BY-NC 4.0. Generated with help of [Claude Code](https://claude.com/claude-code) under my direction.

@@ -32,10 +32,17 @@ without letting it cross itself, the same kind of step as our last one.
 [REFINA](https://github.com/abrahambohorquez/refina-vesuvius) by Abraham Bohorquez (26 December) solves that step exactly, as one minimum cut, and tested it on two scrolls we have never worked on: the share of ATLAS-15k points within 2 voxels of the surface
 goes from 40.4 to 57.5 % on PHerc1203 and from 37.8 to 55.0 % on PHerc1218. It leaves the winding numbers as they are, takes any tifxyz and could therefore also run on repaired sheets; we have not tried that.
 
+**Several counts joined into one.** [jury](https://github.com/RaduGoga/jury) by RaduGoga (26 December) lets published winding counts vote on the steps between neighbouring points: four counts of Scroll 1, and four of PHerc0139, **where our unroll is one of them**. On five slabs of Scroll 1 that had no part in its settings
+the joined count is right on 87.9 % of the pairs in rows that people counted and on 92.1 % on verified patches, each better than the best single count (85.3 and 85.4 %). On PHerc0139 the gain is less than a point. It also publishes how many turns to add at every point of our sheets, and
+[that says where our numbers run too high](test.md#which-count-is-right).
+
 **Patches for the fit that nobody had to check by hand.** [OneSheet](https://github.com/praysimanjuntak/onesheet) by praysimanjuntak grows patches from the team's surface tracks, leaves out those that lie
 on two sheets and numbers the windings between the others with lattice-unroll. On three windows of Scroll 1 villa's fit then has 66 to 80 % of the points that people marked on the right winding, against 56 to 75 % with
 patches checked by people. [sheetvote](https://github.com/samvsnvsn/sheetvote) by samvsnvsn traces every place several times, cuts the traces where they disagree, and reports 68 % on the first of these windows. Both work before the
 fit, ours after it. We have not tried them together. Its `follow_sheet.py` follows one sheet from a point; the author [ran it on our 20 places](places_PHerc1451.md#results), where it mostly goes with AndreasHad04's unroll and not with ours. OneSheet also found that villa's fit throws away the surface tracks near every patch unless `track_exclusion_radius` is set to 0.
+
+**Better settings and patches for villa's own fit.** [protonjls](https://github.com/protonjls/villa/tree/pherc0332-flow-resolution/wsm_v3/patch_snap) (26 December) fits PHerc0332 with a finer flow lattice (16 instead of 32) and moves the patches by at most 5 voxels onto the ridges of the winding model before the fit: 57 → 64 % of the points
+on 51 lines that people traced lie within a quarter winding, with two seeds. On a window of Scroll 1 the patch step brought no clear gain in winding accuracy, as the author says.
 
 Related work, different place in the pipeline: [vesuvius-windsync](https://github.com/mevlanayalcin/vesuvius-windsync) turns
 rays into a smooth winding field that is given **to** the fit; [cohomowind](https://github.com/ScrollPrize/villa/issues/3098) solves
