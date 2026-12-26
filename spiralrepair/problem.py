@@ -26,7 +26,7 @@ class Problem:
         """job: see job.py. Everything slow is kept in the work folder."""
         s.job, s.sense, s.w = job, job.sense, {**WEIGHTS, **job.weights}
         s.U = umbilicus(job.umbilicus, job.level)
-        s.st = st = load_rays(job.rays)
+        s.st = st = load_rays(job.rays, getattr(job, "band", None))
         s.r, s.X, s.th, s.m, _ = ray_turns(st, s.U, s.sense)
         s.normal = st["s"]
         s.pid = E.cut_rays(st["off"], st["t"].astype(float), st["l"].astype(np.int64), s.w["maxlen"], s.w["gcut"])
@@ -38,7 +38,7 @@ class Problem:
             flush=True,
         )
         if not job.path("track_hits.npz").exists() or not job.path("track_track.npz").exists():
-            h, t = E.track_links(s.U, *a, s.th, s.m, s.sense, job.tracks)
+            h, t = E.track_links(s.U, *a, s.th, s.m, s.sense, job.tracks, band=getattr(job, "band", None))
             job.cache("track_hits", lambda: h)
             job.cache("track_track", lambda: t)
         s.hit, s.tt = job.cache("track_hits"), job.cache("track_track")
@@ -185,9 +185,9 @@ class Problem:
             O[4], O[5] = O[4] * f, O[5] * f
         return (*O, n)
 
-    def run(s):
+    def run(s, links=None):
         """solution: x = winding number of every piece, comp / big = connected parts and the largest one, and the links with their costs"""
-        a, b, lo, up, wu, wl, kd, n = s.links()
+        a, b, lo, up, wu, wl, kd, n = links or s.links()
         used = np.zeros(n, bool)
         used[a] = used[b] = True
         ids = np.flatnonzero(used)

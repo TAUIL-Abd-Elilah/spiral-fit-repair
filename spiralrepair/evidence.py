@@ -183,12 +183,16 @@ def read_tracks(path, lmin=120.0):
     return np.concatenate(P), np.concatenate(I), np.array(F)
 
 
-def track_links(U, X, normal, ray, th, m, sense, tracks, lmin=120.0):
-    """Surface tracks as links with the rays and with each other."""
+def track_links(U, X, normal, ray, th, m, sense, tracks, lmin=120.0, band=None):
+    """Surface tracks as links with the rays and with each other. band = first and last slice: only the tracks whose middle lies there."""
     t = time.time()
     say = lambda *a: print("  ", *a, f"{time.time() - t:.0f} s", flush=True)
     nrm = normal[ray]
     P, I, F = read_tracks(tracks, lmin)
+    if band:
+        z = np.bincount(I, P[:, 2]) / np.bincount(I)
+        k = (z >= band[0]) & (z < band[1])
+        P, I, F = P[k[I]], (np.cumsum(k) - 1)[I[k[I]]].astype(np.int32), F[k]
     C = Curves(U, P, I, 104.0)
     # the track points name their grid cell by its corner: a constant shift per kind of cut, measured against the crossings and taken out
     g = np.random.default_rng(0)

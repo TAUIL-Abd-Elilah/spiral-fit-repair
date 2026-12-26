@@ -9,7 +9,7 @@ voxels unless said otherwise.
 | key | what it is |
 |---|---|
 | `name`, `z` | name and height range of the window, for example `[9000, 12000]` |
-| `sense` | +1 or -1: does the winding number go up or down when the sheet passes the scroll angle -pi / +pi? +1 on PHerc1451, -1 on PHerc0139. With the wrong sign the solve breaks far more links; try both on a new scroll and keep the lower `broken weight`. Versions before 25 December 2026 read fits with -1 wrongly |
+| `sense` | +1 or -1: does the winding number go up or down when the sheet passes the scroll angle -pi / +pi? +1 on PHerc1451, -1 on PHerc0139. `init` takes it from the fit. On a new scroll `python -m spiralrepair direction my_job.json` finds it from the rays and tracks ([how](path.md#2-evidence-for-the-fit)). Versions before 25 December 2026 read fits with -1 wrongly |
 | `umbilicus` | villa's `umbilicus.json` |
 | `checkpoint` | `checkpoint_fitted.ckpt` of the finished spiral fit |
 | `villa` | a villa checkout; the fit is read with its own `spiral-fitting` code (tested at commit 3f7e0de5) |

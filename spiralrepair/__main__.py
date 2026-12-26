@@ -9,6 +9,7 @@ join OUT.npz A.npz B.npz ..  one unroll from overlapping windows
 export JOB.json SHEETS.npz OUT_DIR [--support CORRECTED.npz]
 lines JOB.json OUT.json      the solved windings as winding annotations for VC3D and for villa's fit
     --height 150 --angle 6   one line every 150 fit voxels and 6 degrees
+direction JOB.json           which way the scroll is wound, CW or ACW, from rays and tracks alone: villa's fit has to be told (1 to 4 minutes)
 rays JOB.json OUT_DIR        before any fit: the winding-model rays with solved numbers and the settings to go with them, for villa's own fit
 refit JOB.json OUT_DIR       the same after a fit and its repair, and the solved windings as lines for the fit's object store
 layers SEGMENT OUT.zarr --ct URL_OR_FOLDER/LEVEL     the layers of the scan around a segment, for villa's ink programs
@@ -25,6 +26,7 @@ import time
 import numpy as np
 from .job import Job
 
+COMMANDS = "init run join export lines rays refit layers direction example test".split()
 t0 = time.time()
 say = lambda *a: print(time.strftime("%H:%M:%S"), *a, f"({time.time() - t0:.0f} s)", flush=True)
 
@@ -168,7 +170,7 @@ def snap_step(job, with_fit=False):
 def main():
     a = sys.argv[1:]
     opt = lambda k: a[a.index(k) + 1] if k in a else None
-    if not a or a[0] not in ("init", "run", "join", "export", "lines", "rays", "refit", "layers", "example", "test"):
+    if not a or a[0] not in COMMANDS:
         print(__doc__)
         return
     if a[0] == "test":
@@ -190,12 +192,19 @@ def main():
         part = tuple(int(v) for v in a[i + 1 : i + 5]) if i else None
         o = layers(a[1], a[2], opt("--ct"), int(opt("--layers") or 28), part, "--inward" in a)
         say(f"{o['shape'][0]} layers of {o['shape'][1]} x {o['shape'][2]} pixels written to {a[2]}")
+    elif a[0] == "direction":
+        from .direction import report
+
+        say(report(Job(a[1])))
     elif a[0] == "init":
         from .init import job_of_fit
 
         j = job_of_fit(*a[1:4], ct=opt("--ct"), scroll=opt("--scroll"), fibres=opt("--fibres"))
         json.dump(j, open(a[4], "w"), indent=1)
         print(json.dumps(j, indent=1))
+        print(
+            f"this fit winds the scroll {'CW' if j['sense'] == 1 else 'ACW'}; not sure? python -m spiralrepair direction {a[4]}"
+        )
         print(f"next: python -m spiralrepair run {a[4]}")
     elif a[0] == "join":
         from .join import join

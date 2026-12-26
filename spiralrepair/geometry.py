@@ -31,9 +31,10 @@ def axis(U, z):
     return np.interp(z * 4, U[:, 0], U[:, 2]) / 4, np.interp(z * 4, U[:, 0], U[:, 1]) / 4
 
 
-def load_rays(folder):
+def load_rays(folder, band=None):
     """The sheet crossings of the winding surface model, in the store format that villa's spiral fit reads (`winding_inference_crossings`).
-    A ray is a straight line through a few sheets; `t` are its crossings with sheets, `l` the sheet count along the ray (starting anywhere).
+    A ray is a straight line through a few sheets; `t` are its crossings with sheets, `l` the sheet count along the ray (starting anywhere). band = first
+    and last slice: only the rays that start there.
     """
     d = Path(folder)
     m = json.loads((d / "manifest.json").read_text())
@@ -44,6 +45,11 @@ def load_rays(folder):
         n = np.concatenate([np.diff(q["crossing_offsets"]) for q in A])
         a = {k: np.concatenate([q[k] for q in A]) for k in K}
         a["crossing_offsets"] = np.concatenate([[0], np.cumsum(n)])
+    if band:
+        z, n = a["ray_origin_zyx"][:, 0], np.diff(a["crossing_offsets"])
+        g = (z >= band[0]) & (z < band[1])
+        a = {k: a[k][g if k.startswith("ray") else np.repeat(g, n)] for k in K}
+        a["crossing_offsets"] = np.concatenate([[0], np.cumsum(n[g])])
     return dict(
         o=a["ray_origin_zyx"][:, ::-1].astype(float),
         s=a["ray_step_zyx"][:, ::-1].astype(float),

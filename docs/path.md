@@ -42,6 +42,16 @@ python -m kfit.winding PHerc1451 WORK --data DATA --villa-wsm path/to/villa
 **Which way the scroll is wound.** villa has to be told, in `inputs.json`: `spiral_outward_sense` is `CW` for PHerc1451 and `ACW` for PHerc0139 (there `z_direction_is_top_to_bottom: true` says the same). With the wrong word the fit still runs, but it is a mirror image and loses windings. The `inputs.json`
 that `kfit.data` writes says it. Until 26 December it had the wrong word for PHerc1451, so make that file again if yours is older.
 
+Not sure, or another scroll? Ours, on the CPU, before any fit:
+
+```
+python -m spiralrepair direction my_job.json
+```
+
+It solves 300 slices without the evidence that crosses the angle where all windings are cut, then asks this evidence which way the numbers go. That took 1 to 4 minutes. It named the right direction on all 15 windows we have of four scrolls.
+On most of them 50 to 90 % of this evidence agreed with the right direction and under 5 % with the wrong one. In crushed parts both numbers are small, and on PHerc0125 (0.8 against 0.4 %) the command says that it cannot tell.
+The job file needs only `name`, `z`, `sense` (your guess), `umbilicus`, `rays`, `tracks` and `work` ([docs/inputs.md](inputs.md)).
+
 **Optional, ours: correct the numbers before the fit.** `rays` solves the winding numbers of these crossings and writes them back in the same format, together with the settings that go with them. villa's fit
 then starts with better input ([what it gains](../README.md#better-input-for-villas-own-fit)). 10 minutes on the CPU.
 
