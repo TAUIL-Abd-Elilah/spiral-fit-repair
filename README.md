@@ -25,7 +25,7 @@ no training, no labels, no hand work. [The whole path](#the-whole-path), from th
 | 4 | **Repair:** find the lost windings, move the sheets onto the papyrus | **ours** | `python -m spiralrepair init checkpoint_fitted.ckpt NAME.dbm path/to/villa my_job.json`<br>`python -m spiralrepair run my_job.json` |
 | 5 | **Flat segments:** one per winding, for the whole scroll | **ours**, in villa's tifxyz format | written by `run`; windows put together with `python -m spiralrepair join` and `export` |
 | 6 | **VC3D** | villa | `vc_object_ingest --db SCROLL.vcobj --surface SEGMENTS …` |
-| 7 | **Ink** | villa's code, ink models of the team and others | `vc_render_tifxyz …`, then `python -m vesuvius.ink_detection.inference.infer …` |
+| 7 | **Ink** | sampling **ours**; then villa's code, ink models of the team and others | `python -m spiralrepair layers …`, then `python -m vesuvius.ink_detection.inference.infer …` |
 
 Every command in full, what goes in, what comes out and how long it takes: [docs/path.md](docs/path.md). Between 2 and 3 our command `rays` can correct the
 winding numbers first, so that villa's own fit starts with [better input](#better-input-for-villas-own-fit).

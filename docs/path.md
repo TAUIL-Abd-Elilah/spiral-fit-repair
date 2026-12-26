@@ -1,7 +1,7 @@
 # From the scan to the ink, step by step
 
 One window of 3,000 slices (2.9 cm) of PHerc1451 as the example. Times are from one PC (16 threads, 32 GB of RAM, one RTX 3090) that did other work at the same time.
-**Ours** are steps 4 and 5, the script in step 2 and the command `rays`. Everything else is villa, the code of the Vesuvius Challenge team, or somebody else's work as named.
+**Ours** are steps 4 and 5, the script in step 2 and the commands `rays` and `layers`. Everything else is villa, the code of the Vesuvius Challenge team, or somebody else's work as named.
 
 | Step | Whose | Time | Needs |
 |---|---|---|---|
@@ -11,7 +11,7 @@ One window of 3,000 slices (2.9 cm) of PHerc1451 as the example. Times are from 
 | [4 Repair](#4-repair) | **ours** | 20 min | CPU, 9 GB of RAM |
 | [5 Flat segments of the whole scroll](#5-flat-segments-of-the-whole-scroll) | **ours** | minutes | CPU |
 | [6 VC3D](#6-vc3d) | villa | 4 min | – |
-| [7 Ink](#7-ink) | villa, ink models of the team and others | hours | graphics card |
+| [7 Ink](#7-ink) | sampling ours, then villa's code with ink models of the team and others | about a minute per cm² | nothing special for a small part, a graphics card for whole windings |
 
 ## 1 Scan
 
@@ -92,14 +92,21 @@ vc_object_ingest --db PHerc1451.vcobj --author YOU --derive-uuids NAMESPACE --vo
 
 ## 7 Ink
 
-villa's two commands, for one segment: sample the layers of the scan around it, then run an ink model. The segments lie in full-resolution coordinates of the 2.4 µm scan. `--group-idx 2` reads it at 9.6 µm, which is what the 9 µm models expect.
+Two commands for one segment. `layers` is ours and has the geometry of villa's `vc_render_tifxyz`: one pixel per voxel of the scan level (here level 2 = 9.6 µm, which the 9 µm ink models expect), 28 layers one voxel apart, the
+sheet in the middle. The second command is villa's, started in its folder `vesuvius/`. One winding to try it with: [PHerc0139_w044.zip](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases/download/v1.2/PHerc0139_w044.zip) (22 MB).
 
 ```
-vc_render_tifxyz --volume s3://vesuvius-challenge-open-data/PHerc0139/volumes/20260102150214-2.399um-0.2m-78keV-masked.zarr/ \
-    --segmentation PHerc0139_segments_z00900-16250/w060 --zarr-output w060_9um.zarr --scale 1 --group-idx 2 --num-slices 28 \
-    --cache-gb 16 --voxel-size 2.399 --voxel-unit micrometer
-uv run --extra models python -m vesuvius.ink_detection.inference.infer w060_9um.zarr MODEL.pth w060_ink.tif --overlap 0.5 --blend-mode hann --direction both
+python -m spiralrepair layers PHerc0139_w044 w044_9um.zarr --part 5176 2484 1024 1280 \
+    --ct https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/volumes/20260102150214-2.399um-0.2m-78keV-masked.zarr/2
+uv run --extra models python -m vesuvius.ink_detection.inference.infer w044_9um.zarr argus-v3.pth w044_ink.tif --overlap 0.5 --blend-mode hann --direction both
 ```
 
-We have not run the first of these two commands ourselves: the options come from villa's [ink tutorial](https://scrollprize.org/tutorial5) and from the source of the tool. For our own pictures we used villa's inference code with
-our own sampling of the scan. The ink models are not ours. Models that were trained on a scroll see its known letters better than new ones, so say which model you used when you show a map.
+For this part (10 × 12 mm) the first command took us 40 seconds and the second 22 seconds per direction, on the processor (add `--device cpu` when there is no graphics card). Leave `--part` out for the whole winding: that is 70 times as
+much. `w044_ink_reverse.tif` then shows this:
+
+![The layers of the scan around a sheet of PHerc0139, and what an ink model sees in them](../images/path_ink.jpg)
+
+The model is [Argus V3](https://huggingface.co/ruiconte/argus-v3) by ruiconte (MIT), not ours. **It was trained on parts of this scroll, so this is known writing, not a new reading.** Which direction is right depends on the model: Argus V3
+wants the outer layer first (`reverse`), so look at both. When you show an ink map, say which model made it and whether it knew the scroll.
+
+villa's own tool for the first step is `vc_render_tifxyz` (`--group-idx 2 --scale 1 --num-slices 28`, see its [ink tutorial](https://scrollprize.org/tutorial5)). We have not run it.

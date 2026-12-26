@@ -11,6 +11,10 @@ lines JOB.json OUT.json      the solved windings as winding annotations for VC3D
     --height 150 --angle 6   one line every 150 fit voxels and 6 degrees
 rays JOB.json OUT_DIR        before any fit: the winding-model rays with solved numbers and the settings to go with them, for villa's own fit
 refit JOB.json OUT_DIR       the same after a fit and its repair, and the solved windings as lines for the fit's object store
+layers SEGMENT OUT.zarr --ct URL_OR_FOLDER/LEVEL     the layers of the scan around a segment, for villa's ink programs
+    --layers 28              number of layers, one voxel apart, the sheet in the middle
+    --part ROW COL ROWS COLS     only this part, in pixels (one pixel per voxel of that level)
+    --inward                 first layer outside, last layer inside (without it: the other way round)
 example [FOLDER]             the whole repair on a small piece of PHerc1451: one download, no villa, no graphics card
 test                         self-test of the exact solver"""
 
@@ -164,20 +168,28 @@ def snap_step(job, with_fit=False):
 def main():
     a = sys.argv[1:]
     opt = lambda k: a[a.index(k) + 1] if k in a else None
-    if not a or a[0] not in ("init", "run", "join", "export", "lines", "rays", "refit", "example", "test"):
+    if not a or a[0] not in ("init", "run", "join", "export", "lines", "rays", "refit", "layers", "example", "test"):
         print(__doc__)
         return
     if a[0] == "test":
-        from . import problem, refit, sheets, solver
+        from . import layers, problem, refit, sheets, solver
 
         solver.self_test()
         problem.self_test()
         sheets.self_test()
         refit.self_test()
+        layers.self_test()
     elif a[0] == "example":
         from .example import example
 
         example(a[1] if len(a) > 1 else "example")
+    elif a[0] == "layers":
+        from .layers import layers
+
+        i = a.index("--part") if "--part" in a else None
+        part = tuple(int(v) for v in a[i + 1 : i + 5]) if i else None
+        o = layers(a[1], a[2], opt("--ct"), int(opt("--layers") or 28), part, "--inward" in a)
+        say(f"{o['shape'][0]} layers of {o['shape'][1]} x {o['shape'][2]} pixels written to {a[2]}")
     elif a[0] == "init":
         from .init import job_of_fit
 
