@@ -15,7 +15,7 @@ no labels, no hand work.
 | ![PHerc0139 unrolled, windings side by side, outermost first](images/PHerc0139_whole.jpg) | ![PHerc1451 unrolled, windings side by side, outermost first](images/PHerc1451_whole.jpg) |
 
 
-**Ink map of slices 900–10752 of PHerc0139:** [open it in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=113900&y=430&z=0.9&ink=1) and press *Ink map* to switch it on and off. The ink model is not ours ([Argus V3](https://huggingface.co/ruiconte/argus-v3) by ruiconte) and it was trained on parts of this scroll, so this is not a new reading. It shows where the model sees ink on the repaired sheets; cracks and torn edges can turn dark too. Below are windings 60 to 65, the first six outside the segments that the team has published:
+**Ink map of all of PHerc0139:** [open it in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=113900&y=430&z=0.9&ink=1) and press *Ink map* to switch it on and off. The ink model is not ours ([Argus V3](https://huggingface.co/ruiconte/argus-v3) by ruiconte) and it was trained on parts of this scroll, so this is not a new reading. It shows where the model sees ink on the repaired sheets; cracks and torn edges can turn dark too. Below are windings 60 to 65, the first six outside the segments that the team has published:
 
 ![Ink map on windings 60 to 65 of PHerc0139, 45 cm of the unrolled scroll: rows of writing](images/ink_PHerc0139.jpg)
 
