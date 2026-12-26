@@ -69,7 +69,11 @@ Thank you for the work!
 | AndreasHad04, by eye in the scan | 10 | 1 | 9 | p = 0.012 |
 | the same without places 10 and 16, where he could guess the names (this row was not in the rule) | 8 | 1 | 11 | p = 0.039 |
 | sheetwalk's mesh, a program, key closed | 12 | 3 | 5 | p = 0.035 |
+| [OneSheet](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#a-referee-between-two-unrollings)'s `follow_sheet.py`, a program, run and published by its author | 12 | 1 | 7 | p = 0.003 |
 | Claude, by eye from the pictures, key closed | 12 | 5 | 3 | p = 0.14, no difference shown |
+
+**OneSheet** by praysimanjuntak follows the sheet from P and knows nothing of the two unrolls. Its author tried it on these places the same day and wrote the rule down before the run; AndreasHad04's answers were already public then.
+At the 11 places that AndreasHad04 decided it gives his answer at 9 and never the opposite. We took the answers from [its table](https://github.com/praysimanjuntak/onesheet/blob/main/results/follow-referee-PHerc1451.csv) (CC BY-NC 4.0) and did not run the program.
 
 At two of the open places (11 and 15) two programs of his say that his unroll is right. He could not decide them by looking and asked to keep them apart, so they count as open.
 Without the places that one of the two unrolls marks as doubtful itself, only 6 are left: his 5, ours 0 (AndreasHad04), 3 and 1 (sheetwalk), 4 and 2 (Claude). That is too few to say anything.
@@ -94,28 +98,28 @@ As files: [PHerc1451](https://tauil-abd-elilah.github.io/spiral-fit-repair/place
 
 Place by place, whose unroll stays on the sheet of P (– = could not tell; the number is how sure he is, from 0 to 1). The notes are his, in his own words:
 
-| Place | AndreasHad04 | sheetwalk | Claude | AndreasHad04's note |
-|---|---|---|---|---|
-| 1 | –, could guess the names | ours | ours | P lies on the border between two sheets |
-| 2 | – | – | his | the layers are too blurred here to follow one |
-| 3 | – | his | – | one line runs along the lower edge of the band of P, the other inside it |
-| 4 | his (0.65) | his | ours | the line of Abd Elilah crosses a gap on two of three planes, on the third a thin skin leads over |
-| 5 | his (0.70) | ours | his | the layer of P goes on with the line of AndreasHad04, the other one comes to a loose thin sheet |
-| 6 | his (0.88) | his | his | the sheet of P dips and rises again, the line of Abd Elilah goes on to the next one there |
-| 7 | – | his | – | the sheet is torn between P and the marks |
-| 8 | his (0.98) | his | his | the line of Abd Elilah crosses an open gap |
-| 9 | his (0.90) | his | his | the line of Abd Elilah crosses the gap on one side of the sheet |
-| 10 | his (0.90), could guess the names | – | his | all layers of P go through a narrow spot, the line of Abd Elilah stays outside of it |
-| 11 | – (two programs of his: his) | his | his | the sheet ends in two thin lines and both unrolls cross a gap, not decided by looking |
-| 12 | his (0.85) | – | his | the line of Abd Elilah changes to the neighbour where the two touch |
-| 13 | – | – | his | a loose piece lies between two sheets here |
-| 14 | his (0.95) | his | his | the line of Abd Elilah drops to the next sheet |
-| 15 | – (two programs of his: his) | his | his | P lies where a band splits in two, not decided by looking |
-| 16 | his (0.85), could guess the names | his | ours | the line of Abd Elilah climbs along a thin thread to the next sheet, on three planes |
-| 17 | – | his | – | too many layers in between, I lost the sheet |
-| 18 | ours (0.85) | ours | ours | the line of AndreasHad04 changes to the next sheet where the two touch |
-| 19 | – | his | his | sharp bend |
-| 20 | his (0.65) | – | ours | the sheet goes on between two gaps, the line of Abd Elilah sinks into a damaged piece |
+| Place | AndreasHad04 | sheetwalk | OneSheet | Claude | AndreasHad04's note |
+|---|---|---|---|---|---|
+| 1 | –, could guess the names | ours | – | ours | P lies on the border between two sheets |
+| 2 | – | – | his | his | the layers are too blurred here to follow one |
+| 3 | – | his | his | – | one line runs along the lower edge of the band of P, the other inside it |
+| 4 | his (0.65) | his | his | ours | the line of Abd Elilah crosses a gap on two of three planes, on the third a thin skin leads over |
+| 5 | his (0.70) | ours | – | his | the layer of P goes on with the line of AndreasHad04, the other one comes to a loose thin sheet |
+| 6 | his (0.88) | his | his | his | the sheet of P dips and rises again, the line of Abd Elilah goes on to the next one there |
+| 7 | – | his | – | – | the sheet is torn between P and the marks |
+| 8 | his (0.98) | his | his | his | the line of Abd Elilah crosses an open gap |
+| 9 | his (0.90) | his | his | his | the line of Abd Elilah crosses the gap on one side of the sheet |
+| 10 | his (0.90), could guess the names | – | – | his | all layers of P go through a narrow spot, the line of Abd Elilah stays outside of it |
+| 11 | – (two programs of his: his) | his | his | his | the sheet ends in two thin lines and both unrolls cross a gap, not decided by looking |
+| 12 | his (0.85) | – | his | his | the line of Abd Elilah changes to the neighbour where the two touch |
+| 13 | – | – | – | his | a loose piece lies between two sheets here |
+| 14 | his (0.95) | his | his | his | the line of Abd Elilah drops to the next sheet |
+| 15 | – (two programs of his: his) | his | his | his | P lies where a band splits in two, not decided by looking |
+| 16 | his (0.85), could guess the names | his | his | ours | the line of Abd Elilah climbs along a thin thread to the next sheet, on three planes |
+| 17 | – | his | – | – | too many layers in between, I lost the sheet |
+| 18 | ours (0.85) | ours | ours | ours | the line of AndreasHad04 changes to the next sheet where the two touch |
+| 19 | – | his | – | his | sharp bend |
+| 20 | his (0.65) | – | his | ours | the sheet goes on between two gaps, the line of Abd Elilah sinks into a damaged piece |
 
 As a file: [PHerc1451_20_answers.csv](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/PHerc1451_20_answers.csv). The two sets that were saved while the key was closed, as they were saved, with letters: [sheetwalk](places_PHerc1451_sheetwalk.json), [Claude](places_PHerc1451_claude.txt).
-Three people or programs have looked so far. More answers are welcome: [the pictures](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/) keep the answers hidden until you ask for them.
+Four people or programs have looked so far. More answers are welcome: [the pictures](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/) keep the answers hidden until you ask for them.

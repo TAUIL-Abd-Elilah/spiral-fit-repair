@@ -33,7 +33,7 @@ without letting it cross itself, the same kind of step as our last one.
 **Patches for the fit that nobody had to check by hand.** [OneSheet](https://github.com/praysimanjuntak/onesheet) by praysimanjuntak grows patches from the team's surface tracks, leaves out those that lie
 on two sheets and numbers the windings between the others with lattice-unroll. On three windows of Scroll 1 villa's fit then has 66 to 80 % of the points that people marked on the right winding, against 56 to 75 % with
 patches checked by people. [sheetvote](https://github.com/samvsnvsn/sheetvote) by samvsnvsn traces every place several times, cuts the traces where they disagree, and reports 68 % on the first of these windows. Both work before the
-fit, ours after it. We have not tried them together. OneSheet also found that villa's fit throws away the surface tracks near every patch unless `track_exclusion_radius` is set to 0.
+fit, ours after it. We have not tried them together. Its `follow_sheet.py` follows one sheet from a point; the author [ran it on our 20 places](places_PHerc1451.md#results), where it mostly goes with AndreasHad04's unroll and not with ours. OneSheet also found that villa's fit throws away the surface tracks near every patch unless `track_exclusion_radius` is set to 0.
 
 Related work, different place in the pipeline: [vesuvius-windsync](https://github.com/mevlanayalcin/vesuvius-windsync) turns
 rays into a smooth winding field that is given **to** the fit; [cohomowind](https://github.com/ScrollPrize/villa/issues/3098) solves

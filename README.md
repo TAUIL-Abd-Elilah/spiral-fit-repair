@@ -12,7 +12,7 @@ no labels, no hand work.
 - **[Score any unroll](#two-ways-to-use-it),** made with any tool, on hand-traced fibres. Two other projects publish numbers from this scorer:
   [AndreasHad04](https://github.com/AndreasHad04/voluta-pherc1451) and [sheetwalk](https://github.com/musicowololo-source/sheetwalk#how-right-is-it).
 - **[Places to test a tracer on](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/):** 11,006 places in the scans where two unrolls of a scroll go to different sheets.
-  [papyrus-ridge-tracer](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/production/transfer/divergence/ct_route) by AnonymousCat already uses both lists.
+  Two other projects test on them: [OneSheet](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#a-referee-between-two-unrollings) by praysimanjuntak and [papyrus-ridge-tracer](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/production/transfer/divergence/ct_route) by AnonymousCat.
 
 | PHerc0139, slices 900–16250: 116 windings, 9.9 m | PHerc1451: 69 windings, 3.7 m |
 |---|---|
@@ -275,6 +275,9 @@ vc_object_ingest --db my_project.vcobj --author YOU --derive-uuids NAMESPACE --v
 
 `NAMESPACE` is any UUID. For PHerc0139 take volume 20260102150214, the folder `PHerc0139_segments_z00900-16250` (both zips unpack into it) and
 `PHerc0139_winding_lines_z00900-16250.json`. The segments and the winding numbers then lie on the scan, and you can correct them there or go on tracing from them.
+
+All our segments lie in the 2.4 µm scans. They do not fit the 9.4 µm volumes of PHerc0139 as they are, neither the older ones nor the new one of 23 December. For the step from an older 9.4 µm
+volume to the new ones there is AndreasHad04's [HARMOS](https://github.com/AndreasHad04/vctomo-align); we have not tried it on ours.
 
 ## How it works
 
