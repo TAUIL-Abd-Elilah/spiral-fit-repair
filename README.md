@@ -35,7 +35,7 @@ winding numbers first, so that villa's own fit starts with [better input](#bette
 A small piece of PHerc1451 (600 slices, 5.8 mm). It needs Python and one download of 78 MB, no villa and no graphics card:
 
 ```
-git clone https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair
+git clone --depth 1 https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair
 cd spiral-fit-repair
 pip install -r requirements.txt
 python -m spiralrepair example
