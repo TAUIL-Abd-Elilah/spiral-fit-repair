@@ -261,4 +261,7 @@ LynnHenry's S4 (MIT) and OR-tools. Solving whole winding numbers exactly was don
 [lattice-unroll](https://github.com/mrwatts88/lattice-unroll). What is different here: it starts from the villa fit you have and gives it back repaired,
 it solves rays, tracks, fibre traces and the fit together, and it is tested on hand-traced fibres. [Related work, tool by tool](docs/related.md).
 
-MIT licence. Generated with help of [Claude Code](https://claude.com/claude-code) under my direction.
+MIT licence for the code. The segments, flat images and input files on the release page are made from the scans and data of the
+[Vesuvius Challenge](https://scrollprize.org/data) and stay under their licence, CC BY-NC 4.0.
+
+Generated with help of [Claude Code](https://claude.com/claude-code) under my direction.
