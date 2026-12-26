@@ -30,6 +30,29 @@ no training, no labels, no hand work. [The whole path](#the-whole-path), from th
 Every command in full, what goes in, what comes out and how long it takes: [docs/path.md](docs/path.md). Between 2 and 3 our command `rays` can correct the
 winding numbers first, so that villa's own fit starts with [better input](#better-input-for-villas-own-fit).
 
+## How it compares
+
+One program reads all four unrolls the same way. Higher is better.
+
+| | villa's fit | **villa's fit + repair** | sheetwalk | AndreasHad04 |
+|---|---|---|---|---|
+| **Is the number of windings right?** Lines with the right count | | | | |
+| PHerc0139, 17 windings between two of the team's segments ★ | 4.6 % | **95.5 %** | 92.5 % | – |
+| **Does a fibre stay on one winding?** Share of the length of hand-traced fibres within a quarter of a winding | | | | |
+| PHerc1451, most of the scroll (27.0 m) | 33.1 % | **38.4 %** | 37.1 % | 46.1 % |
+| PHerc1451, newest fibres (2.2 m) | 40.9 % | **49.7 %** | 42.2 % | 56.8 % |
+| PHerc0139, most of the scroll ★ (34.8 m) | 31.5 % | **39.6 %** | 46.1 % | 49.6 % |
+| PHerc0139, newest fibres (2.5 m) | 38.6 % | **50.1 %** | 50.5 % | 50.2 % |
+| PHercMANB, one window ★ (4.7 m) | 54.8 % | **55.6 %** | 58.4 % | – |
+
+★ Clean test: the rule was written down first, nobody had opened these fibres or segments, and they were read once. The other rows are second looks, because version 1.1 was
+scored on the same fibres before; nothing was tuned on them. [sheetwalk](https://github.com/musicowololo-source/sheetwalk) and AndreasHad04's unrolls
+([PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451), [PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled)) are public unrolls by other authors, made without a villa fit.
+AndreasHad04 used the hand fibres of PHerc0139 to choose between settings, as he writes. Two clean tests did not pass: on [PHercMANB](docs/test.md#a-third-scroll) (last row) and on
+[PHerc0125](#limits) the repair brought no gain. –: not measured. [All rows and all unrolls](docs/test.md#all-rows).
+
+**It is not the best unroll of these scrolls.** The other two build a new unroll. This tool takes the villa fit you have and gives it back with more of its windings right, ready for villa's tools.
+
 ## Try it in 5 minutes
 
 A small piece of PHerc1451 (600 slices, 5.8 mm). It needs Python and one download of 78 MB, no villa and no graphics card:
@@ -122,21 +145,11 @@ A papyrus fibre lies in one sheet, so a correct unroll keeps all of it on one wi
 ![Windings each unroll drifts away from the four longest held-out fibres of PHerc0139](images/fibres_PHerc0139.png)
 
 The four longest held-out fibres of PHerc0139, whatever they show ([the same for PHerc1451](images/fibres_PHerc1451.png)). A flat line in the grey band:
-the unroll stays on the fibre's sheet. A jump of one winding: it has changed to a neighbouring sheet. All fibres together, as the share
-of their length that stays within a quarter of a winding:
-
-| Hand fibres | length | fit as it is | **fit + repair** | sheetwalk | AndreasHad04 |
-|---|---|---|---|---|---|
-| PHerc0139, all slices outside our tuning windows ★ | 34.8 m | 31.5 % | **39.6 %** | 46.1 % | 49.6 % |
-| PHerc1451, all slices outside our tuning window | 27.0 m | 33.1 % | **38.4 %** | 37.1 % | 46.1 % |
-| PHercMANB, slices 4200–7200 ★ | 4.7 m | 54.8 % | **55.6 %** | 58.4 % | – |
-| Fibres traced after our settings were fixed, both scrolls | 4.7 m | 39.7 % | **49.9 %** | – | – |
-
-★ Clean test of version 1.2: nobody had opened these fibres before its settings were fixed, and they were scored once. The other two unrolls are public; AndreasHad04 used the hand fibres of PHerc0139 to choose between settings, as he writes. [All rows and all unrolls](docs/test.md#all-rows).
+the unroll stays on the fibre's sheet. A jump of one winding: it has changed to a neighbouring sheet. The share of the length that stays within a quarter
+of a winding is in [the table above](#how-it-compares).
 
 - **Against the fit it starts from**, the repair helps on both scrolls it was built on: PHerc0139 +8.0 points, 95 % range 6.5 to 9.6, PHerc1451 +5.3 points, 95 % range 3.9 to 6.8.
 - **On PHercMANB, which is pressed much flatter, it cannot be shown to help** at a quarter of a winding (+0.8 points, 95 % range -1.1 to 2.6). Within 42 µm of the fibre's own sheet it is 56.8 % against 51.5 %. Version 1.0 even made that scroll worse; [what went wrong and what we changed](docs/test.md#a-third-scroll).
-- **It is not the best unroll of these scrolls.** sheetwalk and AndreasHad04 are ahead where the table says so. They build a new unroll; this tool gives you back the villa fit you have, with the same windings, ready for villa's tools.
 - [Every number, and how it was measured](docs/test.md). One scorer reads all unrolls the same way (`python -m spiralrepair.score`).
 
 ![One place of PHerc0139 on the team's segment, on the spiral fit and on the repaired fit](images/letters_w045.jpg)

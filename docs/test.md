@@ -38,11 +38,11 @@ were first renumbered as a whole, by 5 and by 4.
 | PHerc1451, all other slices | 27.0 m | 33.1 % | **38.4 %** | 37.1 % | 46.1 % | 27.6 % | 17.3 % |
 | PHerc0139, slices 8000–11000 | 3.6 m | 37.8 % | **51.5 %** | 49.6 % | 50.5 % | – | 17.5 % |
 | PHerc0139, slices 5320–7980 | 8.6 m | 35.1 % | **48.4 %** | 50.8 % | 55.1 % | – | 16.7 % |
-| PHerc1451, new fibres | 2.2 m | 40.9 % | **49.7 %** | 42.2 % | – | 40.8 % | 22.1 % |
-| PHerc0139, new fibres | 2.5 m | 38.6 % | **50.1 %** | 50.5 % | 42.1 % | – | – |
+| PHerc1451, new fibres | 2.2 m | 40.9 % | **49.7 %** | 42.2 % | 56.8 % | 40.8 % | 22.1 % |
+| PHerc0139, new fibres | 2.5 m | 38.6 % | **50.1 %** | 50.5 % | 50.2 % | – | – |
 | PHercMANB, slices 7300–10300, version 1.0 | 5.4 m | 51.8 % | **47.5 %** | 52.8 % | – | – | – |
 
-Slices 9000–12000 and 8000–11000: mean of three fits with different seeds; the other rows: one fit. –: no public mesh there. ★: clean test of version 1.2. AndreasHad04: his unrolls of 25 December, scored after our clean tests; on PHerc0139 (his version 1.1) he used these hand fibres to choose between settings, as he writes; the new fibres are scored with his version 1.0 only. New fibres: traced by the team between 16 and 23 December, first opened when all settings were fixed.
+Slices 9000–12000 and 8000–11000: mean of three fits with different seeds; the other rows: one fit. –: no public mesh there. ★: clean test of version 1.2. AndreasHad04: his unrolls of 25 December, scored after our clean tests; on PHerc0139 (his version 1.1) he used these hand fibres to choose between settings, as he writes. New fibres: traced by the team between 16 and 23 December, first opened when all settings were fixed.
 
 - **Clean test on PHerc0139** (all hand fibres outside slices 5300–11000, 35 m): the repair helps (+8.0 points, 95 % range 6.5 to 9.6). sheetwalk is ahead of it there (-6.5 points, 95 % range -7.6 to -5.4).
 - **Clean test on PHercMANB** (slices 4200–7200, 4.7 m): we cannot say that the repair helps (+0.8 points, 95 % range -1.1 to 2.6). sheetwalk is ahead of it (-2.8 points, 95 % range -4.4 to -1.2).
@@ -89,6 +89,8 @@ What each step adds, on slices 9000–12000 of PHerc1451 and 8000–11000 of PHe
 
 Share of the held-out length within 0.1, 0.25, 0.5 and 1 winding, and the share that lies between two sheets at all (coverage).
 The public unrolls are read whole. AndreasHad04 marks 17 % of his PHerc1451 surface as doubtful himself (over a hole, stretched, or the number in doubt); these places are included.
+He reports 41.4 % and 45.0 % for the same two sets of PHerc1451 (41.8 % and 45.3 % with his second layers), read with the released program, and with that program we get his 41.4 % too.
+Our tables read his sheets on a finer grid, which closes small gaps between his nodes and gives him about one point more.
 
 **PHerc1451, slices 9000–12000** (85 held-out fibres, 3.0 m; three numbers = the three seeds)
 
@@ -217,6 +219,7 @@ The team's hosted store of 23 December holds fibres that were not in the one of 
 | **fit + repair** | 22.8 | 49.7 | 73.8 | 91.2 |
 | sheetwalk, public | 18.1 | 42.2 | 68.4 | 89.3 |
 | GreenTomato5, public | 17.9 | 40.8 | 65.4 | 87.5 |
+| AndreasHad04, 25 December | 25.9 | 56.8 | 80.7 | 89.2 |
 | ufsm, public | 9.3 | 22.1 | 39.5 | 64.1 |
 
 **PHerc0139, new fibres** (39 fibres, 2.5 m)
@@ -228,7 +231,7 @@ The team's hosted store of 23 December holds fibres that were not in the one of 
 | fit + solved windings | 23.0 | 48.2 | 69.1 | 87.3 |
 | **fit + repair** | 28.3 | 50.1 | 67.1 | 86.2 |
 | sheetwalk, public | 24.5 | 50.5 | 70.2 | 87.0 |
-| AndreasHad04, version 1.0 | 22.4 | 42.1 | 56.7 | 69.5 |
+| AndreasHad04, 25 December | 25.0 | 50.2 | 69.9 | 81.6 |
 
 Gain of the repair over the fit on all of them together, in points (95 % range): +8.4 (5.8 to 11.0) within 0.1, +10.2 (6.6 to 13.7) within 0.25, +6.0 (2.7 to 9.4) within 0.5, +3.8 (1.9 to 5.8) within 1 winding.
 
