@@ -42,7 +42,7 @@ were first renumbered as a whole, by 5 and by 4.
 | PHerc0139, new fibres | 2.5 m | 38.6 % | **50.1 %** | 50.5 % | 50.2 % | – | – |
 | PHercMANB, slices 7300–10300, version 1.0 | 5.4 m | 51.8 % | **47.5 %** | 52.8 % | – | – | – |
 
-Slices 9000–12000 and 8000–11000: mean of three fits with different seeds; the other rows: one fit. –: no public mesh there. ★: clean test of version 1.2. AndreasHad04: his unrolls of 25 December, scored after our clean tests; on PHerc0139 (his version 1.1) he used these hand fibres to choose between settings, as he writes. New fibres: traced by the team between 16 and 23 December, first opened when all settings were fixed.
+Slices 9000–12000 and 8000–11000: mean of three fits with different seeds; the other rows: one fit. –: no public mesh there. ★: clean test of version 1.2. AndreasHad04: his unrolls of 25 December, scored after our clean tests; on PHerc0139 (his version 1.1) he used these hand fibres to choose between settings, as he writes. New fibres: traced by the team between 16 and 23 December, first opened when the settings of our first version were fixed; for version 1.2 they are a second look, and no setting was chosen on them.
 
 - **Clean test on PHerc0139** (all hand fibres outside slices 5300–11000, 35 m): the repair helps (+8.0 points, 95 % range 6.5 to 9.6). sheetwalk is ahead of it there (-6.5 points, 95 % range -7.6 to -5.4).
 - **Clean test on PHercMANB** (slices 4200–7200, 4.7 m): we cannot say that the repair helps (+0.8 points, 95 % range -1.1 to 2.6). sheetwalk is ahead of it (-2.8 points, 95 % range -4.4 to -1.2).
@@ -218,7 +218,7 @@ Gain of the repair over the fit, in points (95 % range): +7.5 (5.0 to 9.9) withi
 
 ### New hand fibres
 
-The team's hosted store of 23 December holds fibres that were not in the one of November: 41 on PHerc1451 and 39 on PHerc0139 inside our windows. Before we downloaded it, all settings were fixed and the rule was written down: the repair helps only if the 95 % range of its gain over the fit, from resampling whole fibres, lies above zero. Each set was scored once. For the two main windows the row is the mean of the three seeds.
+The team's hosted store of 23 December holds fibres that were not in the one of November: 41 on PHerc1451 and 39 on PHerc0139 inside our windows. Before we downloaded it, all settings of our first version were fixed and the rule was written down: the repair helps only if the 95 % range of its gain over the fit, from resampling whole fibres, lies above zero. Each set is scored once for every version; no setting was chosen on them. For the two main windows the row is the mean of the three seeds.
 
 **PHerc1451, new fibres** (41 fibres, 2.2 m)
 
