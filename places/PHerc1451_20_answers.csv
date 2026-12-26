@@ -1,21 +1,21 @@
-place,AndreasHad04_says,how_sure,names_hidden_from_him,two_programs_of_his_say,sheetwalk_says,Claude_says,AndreasHad04_note
-1,can't tell,,no,,Abd Elilah,Abd Elilah,P lies on the border between two sheets
-2,can't tell,,yes,,can't tell,AndreasHad04,the layers are too blurred here to follow one
-3,can't tell,,yes,,AndreasHad04,can't tell,"one line runs along the lower edge of the band of P, the other inside it"
-4,AndreasHad04,0.65,yes,,AndreasHad04,Abd Elilah,"the line of Abd Elilah crosses a gap on two of three planes, on the third a thin skin leads over"
-5,AndreasHad04,0.7,yes,,Abd Elilah,AndreasHad04,"the layer of P goes on with the line of AndreasHad04, the other one comes to a loose thin sheet"
-6,AndreasHad04,0.88,yes,,AndreasHad04,AndreasHad04,"the sheet of P dips and rises again, the line of Abd Elilah goes on to the next one there"
-7,can't tell,,yes,,AndreasHad04,can't tell,the sheet is torn between P and the marks
-8,AndreasHad04,0.98,yes,,AndreasHad04,AndreasHad04,the line of Abd Elilah crosses an open gap
-9,AndreasHad04,0.9,yes,,AndreasHad04,AndreasHad04,the line of Abd Elilah crosses the gap on one side of the sheet
-10,AndreasHad04,0.9,no,,can't tell,AndreasHad04,"all layers of P go through a narrow spot, the line of Abd Elilah stays outside of it"
-11,can't tell,,yes,AndreasHad04,AndreasHad04,AndreasHad04,"the sheet ends in two thin lines and both unrolls cross a gap, not decided by looking"
-12,AndreasHad04,0.85,yes,,can't tell,AndreasHad04,the line of Abd Elilah changes to the neighbour where the two touch
-13,can't tell,,yes,,can't tell,AndreasHad04,a loose piece lies between two sheets here
-14,AndreasHad04,0.95,yes,,AndreasHad04,AndreasHad04,the line of Abd Elilah drops to the next sheet
-15,can't tell,,yes,AndreasHad04,AndreasHad04,AndreasHad04,"P lies where a band splits in two, not decided by looking"
-16,AndreasHad04,0.85,no,,AndreasHad04,Abd Elilah,"the line of Abd Elilah climbs along a thin thread to the next sheet, on three planes"
-17,can't tell,,yes,,AndreasHad04,can't tell,"too many layers in between, I lost the sheet"
-18,Abd Elilah,0.85,yes,,Abd Elilah,Abd Elilah,the line of AndreasHad04 changes to the next sheet where the two touch
-19,can't tell,,yes,,AndreasHad04,AndreasHad04,sharp bend
-20,AndreasHad04,0.65,yes,,can't tell,Abd Elilah,"the sheet goes on between two gaps, the line of Abd Elilah sinks into a damaged piece"
+place,AndreasHad04_says,how_sure,names_hidden_from_him,two_programs_of_his_say,sheetwalk_says,Claude_says,AndreasHad04_note,OneSheet_says
+1,can't tell,,no,,Abd Elilah,Abd Elilah,P lies on the border between two sheets,can't tell
+2,can't tell,,yes,,can't tell,AndreasHad04,the layers are too blurred here to follow one,AndreasHad04
+3,can't tell,,yes,,AndreasHad04,can't tell,"one line runs along the lower edge of the band of P, the other inside it",AndreasHad04
+4,AndreasHad04,0.65,yes,,AndreasHad04,Abd Elilah,"the line of Abd Elilah crosses a gap on two of three planes, on the third a thin skin leads over",AndreasHad04
+5,AndreasHad04,0.7,yes,,Abd Elilah,AndreasHad04,"the layer of P goes on with the line of AndreasHad04, the other one comes to a loose thin sheet",can't tell
+6,AndreasHad04,0.88,yes,,AndreasHad04,AndreasHad04,"the sheet of P dips and rises again, the line of Abd Elilah goes on to the next one there",AndreasHad04
+7,can't tell,,yes,,AndreasHad04,can't tell,the sheet is torn between P and the marks,can't tell
+8,AndreasHad04,0.98,yes,,AndreasHad04,AndreasHad04,the line of Abd Elilah crosses an open gap,AndreasHad04
+9,AndreasHad04,0.9,yes,,AndreasHad04,AndreasHad04,the line of Abd Elilah crosses the gap on one side of the sheet,AndreasHad04
+10,AndreasHad04,0.9,no,,can't tell,AndreasHad04,"all layers of P go through a narrow spot, the line of Abd Elilah stays outside of it",can't tell
+11,can't tell,,yes,AndreasHad04,AndreasHad04,AndreasHad04,"the sheet ends in two thin lines and both unrolls cross a gap, not decided by looking",AndreasHad04
+12,AndreasHad04,0.85,yes,,can't tell,AndreasHad04,the line of Abd Elilah changes to the neighbour where the two touch,AndreasHad04
+13,can't tell,,yes,,can't tell,AndreasHad04,a loose piece lies between two sheets here,can't tell
+14,AndreasHad04,0.95,yes,,AndreasHad04,AndreasHad04,the line of Abd Elilah drops to the next sheet,AndreasHad04
+15,can't tell,,yes,AndreasHad04,AndreasHad04,AndreasHad04,"P lies where a band splits in two, not decided by looking",AndreasHad04
+16,AndreasHad04,0.85,no,,AndreasHad04,Abd Elilah,"the line of Abd Elilah climbs along a thin thread to the next sheet, on three planes",AndreasHad04
+17,can't tell,,yes,,AndreasHad04,can't tell,"too many layers in between, I lost the sheet",can't tell
+18,Abd Elilah,0.85,yes,,Abd Elilah,Abd Elilah,the line of AndreasHad04 changes to the next sheet where the two touch,Abd Elilah
+19,can't tell,,yes,,AndreasHad04,AndreasHad04,sharp bend,can't tell
+20,AndreasHad04,0.65,yes,,can't tell,Abd Elilah,"the sheet goes on between two gaps, the line of Abd Elilah sinks into a damaged piece",AndreasHad04
