@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHerc1451: 20 places where two unrolls disagree</title>
+<style>
+:root { color-scheme: dark; --bg: #131416; --card: #1d1f22; --line: #34373c; --ink: #ecebe7; --dim: #a9a7a0; --p: #ffe13c; --his: #5ad7ff; --ours: #ff963c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 1010px; margin: 0 auto; padding: 32px 20px 160px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 14px; text-wrap: balance; }
+p { max-width: 68ch; margin: 0 0 12px; }
+b.p { color: var(--p); } b.his { color: var(--his); } b.ours { color: var(--ours); }
+a { color: #9cc7ff; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin: 28px 0; overflow: hidden; }
+section h2 { font-size: 18px; margin: 0; }
+.head, .foot { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 12px 16px; }
+.head span { color: var(--dim); font-size: 14px; font-variant-numeric: tabular-nums; }
+.pic { position: relative; background: #000; cursor: pointer; }
+.pic img { display: block; width: 100%; height: auto; }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+label { border: 1px solid var(--line); border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+label:has(input:checked) { background: #2f4a6b; border-color: #6ea3e0; }
+label:focus-within { outline: 2px solid #9cc7ff; outline-offset: 2px; }
+input { accent-color: #6ea3e0; margin: 0 6px 0 0; }
+button { font: inherit; color: var(--ink); background: #2b2e33; border: 1px solid var(--line); border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+button:hover { background: #363a40; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: #1d1f22f2; border-top: 1px solid var(--line); }
+.bar div { max-width: 1010px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bar output { flex: 1 1 320px; font-size: 14px; line-height: 1.4; max-height: 5.7em; overflow-y: auto; }
+</style>
+</head>
+<body>
+<main>
+<h1>PHerc1451: 20 places where two unrolls disagree</h1>
+<p>At <b class="p">P</b>, <a href="https://github.com/AndreasHad04/voluta-pherc1451">AndreasHad04's unroll</a> and <a href="https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair">Abd Elilah's</a> are on the same sheet. About 1 to 3 mm further along they are on different sheets: one goes to the mark <b class="his">AndreasHad04</b>, the other to the mark <b class="ours">Abd Elilah</b>.</p>
+<p>Follow the sheet that carries <b class="p">P</b>. Whose mark does it lead to, or can you not tell? Click a picture to hide or show the marks. All positions: <a href="PHerc1451_20_places.csv" download>CSV with z, y, x</a> in full voxels of the 2.4 µm scan.</p>
+<p>The places come from a fixed rule and a random list. Nobody picked them by eye, and all 20 stay in, whoever is right. <a href="https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/blob/main/docs/places_PHerc1451.md">The rule</a></p>
+<div id="list"></div>
+</main>
+<div class="bar"><div><output id="out">No answers yet</output><button id="copy">Copy my answers</button></div></div>
+<script>
+const S = {}, key = 'places1451', HIS = 'AndreasHad04', OURS = 'Abd Elilah';
+try { Object.assign(S, JSON.parse(localStorage.getItem(key) || '{}')); } catch (e) {}
+const show = n => { const k = Object.keys(S).map(Number).sort((a, b) => a - b); document.getElementById('out').textContent = k.length ? k.map(i => i + ' ' + S[i]).join(', ') + (k.length < n ? '   (' + k.length + ' of ' + n + ')' : '') : 'No answers yet'; try { localStorage.setItem(key, JSON.stringify(S)); } catch (e) {} };
+fetch('places.json').then(r => r.json()).then(J => {
+  const L = document.getElementById('list');
+  for (const p of J.places) {
+    const n = String(p.place).padStart(2, '0'), s = document.createElement('section');
+    s.innerHTML = `<div class="head"><h2>Place ${p.place}</h2><span>z ${p.z} · P ${p.P.join(', ')} · ${HIS} ${p[HIS].join(', ')} · ${OURS} ${p[OURS].join(', ')} (x, y in the 2.399 µm scan ${J.volume})</span></div>
+<div class="pic" role="button" tabindex="0" aria-label="hide or show the marks"><img src="${n}.jpg" width="1200" height="1240" loading="lazy" alt="Cut through the scan at place ${p.place} with the marks P, ${HIS} and ${OURS}"></div>
+<div class="foot"><fieldset aria-label="Place ${p.place}">${[HIS, OURS, "can't tell"].map(v => `<label><input type="radio" name="p${p.place}" value="${v}"${S[p.place] === v ? ' checked' : ''}>${v}</label>`).join('')}</fieldset></div>`;
+    const pic = s.querySelector('.pic'), img = pic.querySelector('img'), flip = () => { const raw = img.src.includes('_raw'); img.src = raw ? n + '.jpg' : n + '_raw.jpg'; img.height = raw ? 1240 : 1200; };
+    pic.onclick = flip; pic.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
+    s.querySelectorAll('input').forEach(i => i.onchange = () => { S[p.place] = i.value; show(J.places.length); });
+    L.append(s);
+  }
+  show(J.places.length);
+});
+document.getElementById('copy').onclick = async e => { const t = document.getElementById('out').textContent; try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } catch (x) { const r = document.createRange(); r.selectNodeContents(document.getElementById('out')); getSelection().removeAllRanges(); getSelection().addRange(r); e.target.textContent = 'Selected, press Ctrl+C'; } setTimeout(() => e.target.textContent = 'Copy my answers', 2000); };
+</script>
+</body>
+</html>
