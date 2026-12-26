@@ -15,7 +15,7 @@ no labels, no hand work.
 | ![PHerc0139 unrolled, windings side by side, outermost first](images/PHerc0139_whole.jpg) | ![PHerc1451 unrolled, windings side by side, outermost first](images/PHerc1451_whole.jpg) |
 
 
-**Ink map of all of PHerc0139:** [open it in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=113900&y=430&z=0.9&ink=1) and press *Ink map* to switch it on and off. The ink model is not ours ([Argus V3](https://huggingface.co/ruiconte/argus-v3) by ruiconte) and it was trained on parts of this scroll, so this is not a new reading. It shows where the model sees ink on the repaired sheets; cracks and torn edges can turn dark too. Below are windings 60 to 65, the first six outside the segments that the team has published:
+**Ink map of all of PHerc0139:** [open it in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=113900&y=430&z=0.9&ink=1) and press *Ink map* to switch it on and off, or [download it](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases), one picture per winding (`PHerc0139_ink.zip`). The ink model is not ours ([Argus V3](https://huggingface.co/ruiconte/argus-v3) by ruiconte) and it was trained on parts of this scroll, so this is not a new reading. It shows where the model sees ink on the repaired sheets; cracks and torn edges can turn dark too. Below are windings 60 to 65, the first six outside the segments that the team has published:
 
 ![Ink map on windings 60 to 65 of PHerc0139, 45 cm of the unrolled scroll: rows of writing](images/ink_PHerc0139.jpg)
 
@@ -68,6 +68,9 @@ AndreasHad04 used the hand fibres of PHerc0139 to choose between settings, as he
 [PHerc0125](#limits) the repair brought no gain. –: not measured. [All rows and all unrolls](docs/test.md#all-rows).
 
 **It is not the best unroll of these scrolls.** The other two build a new unroll. This tool takes the villa fit you have and gives it back with more of its windings right, ready for villa's tools.
+
+**Where AndreasHad04's unroll of PHerc1451 and ours disagree,** his is right more often. A rule picked 20 such places. He looked at all of them in the scan: his unroll stays on the sheet at 10 places, ours at 1, 9 are open.
+[The pictures](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/), [all answers](docs/places_PHerc1451.md#results), and [all other places where the two differ](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/), for both scrolls.
 
 ## Try it in 5 minutes
 

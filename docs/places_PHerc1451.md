@@ -26,7 +26,10 @@ The rule was written down before any picture was made, and it treats both unroll
 At first the marks carried the letters a and b, drawn by lot for every place, and the key was closed. [The page of that time](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/blob/8316980/docs/blind_PHerc1451.md) gives its SHA-256.
 
 **On 26 December 2026 the names were put on the pictures, before AndreasHad04 had answered.** Abd Elilah decided this. The reason: AndreasHad04 goes through the places in the scan and has his own unroll at hand,
-so he can look up his own mark at any time. A closed key would have hidden nothing from him. So his answers are not blind, and we do not call them blind. The 20 places are the same as before.
+so he can look up his own mark at any time. A closed key would have hidden nothing from him. So we do not call his answers blind. The 20 places are the same as before.
+
+**How he then looked,** as he wrote on the same day (07:20 and 08:04 UTC): a script shuffled the two marks for him, so that he did not see whose is whose while he looked, and he wrote his answers down before he
+opened the key. At places 1, 10 and 16 he could guess it.
 
 The key with its random salt is [here](places_PHerc1451_key.json). Its SHA-256 is still the one published before:
 
@@ -34,7 +37,7 @@ The key with its random salt is [here](places_PHerc1451_key.json). Its SHA-256 i
 fd4fbd0cea0048602a62f007da593cfebc2307fc69808d1dec0edd90f0dce35b
 ```
 
-Two sets of answers were saved while the key was closed. They are published together with AndreasHad04's, so that they do not lead him while he looks.
+Two sets of answers were saved while the key was closed. We held them back until AndreasHad04 had answered, so that they did not lead him.
 
 | Answers by | saved on 26 December | SHA-256 of the file |
 |---|---|---|
@@ -58,4 +61,45 @@ Nothing is tuned on these places.
 
 ## Results
 
-Open. AndreasHad04 is looking at the places.
+**AndreasHad04's unroll is ahead.** He went through all 20 places in the scan on 26 December. His unroll stays on the sheet of P at 10 places and ours at 1, place 18. He could not tell at the other 9.
+Thank you for the work!
+
+| Answers by | his stays on the sheet | ours stays | open | sign test |
+|---|---|---|---|---|
+| AndreasHad04, by eye in the scan | 10 | 1 | 9 | p = 0.012 |
+| the same without places 10 and 16, where he could guess the names (this row was not in the rule) | 8 | 1 | 11 | p = 0.039 |
+| sheetwalk's mesh, a program, key closed | 12 | 3 | 5 | p = 0.035 |
+| Claude, by eye from the pictures, key closed | 12 | 5 | 3 | p = 0.14, no difference shown |
+
+At two of the open places (11 and 15) two programs of his say that his unroll is right. He could not decide them by looking and asked to keep them apart, so they count as open.
+Without the places that one of the two unrolls marks as doubtful itself, only 6 are left: his 5, ours 0 (AndreasHad04), 3 and 1 (sheetwalk), 4 and 2 (Claude). That is too few to say anything.
+
+These are only places where the two unrolls differ. The count says who is right where they differ, not how much of either unroll is right.
+
+Place by place, whose unroll stays on the sheet of P (– = could not tell; the number is how sure he is, from 0 to 1):
+
+| Place | AndreasHad04 | sheetwalk | Claude |
+|---|---|---|---|
+| 1 | –, could guess the names | ours | ours |
+| 2 | – | – | his |
+| 3 | – | his | – |
+| 4 | his (0.65) | his | ours |
+| 5 | his (0.70) | ours | his |
+| 6 | his (0.88) | his | his |
+| 7 | – | his | – |
+| 8 | his (0.98) | his | his |
+| 9 | his (0.90) | his | his |
+| 10 | his (0.90), could guess the names | – | his |
+| 11 | – (two programs of his: his) | his | his |
+| 12 | his (0.85) | – | his |
+| 13 | – | – | his |
+| 14 | his (0.95) | his | his |
+| 15 | – (two programs of his: his) | his | his |
+| 16 | his (0.85), could guess the names | his | ours |
+| 17 | – | his | – |
+| 18 | ours (0.85) | ours | ours |
+| 19 | – | his | his |
+| 20 | his (0.65) | – | ours |
+
+As a file: [PHerc1451_20_answers.csv](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/PHerc1451_20_answers.csv). The two sets that were saved while the key was closed, as they were saved, with letters: [sheetwalk](places_PHerc1451_sheetwalk.json), [Claude](places_PHerc1451_claude.txt).
+Three people or programs have looked so far. More answers are welcome: [the pictures](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/) keep the answers hidden until you ask for them.

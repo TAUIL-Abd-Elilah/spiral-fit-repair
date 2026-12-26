@@ -2,3 +2,5 @@
 *.png binary
 *.jpg binary
 *.npz binary
+docs/places_*.json -text
+docs/places_*.txt -text
