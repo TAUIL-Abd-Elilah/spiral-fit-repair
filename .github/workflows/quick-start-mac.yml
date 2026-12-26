@@ -1,0 +1,32 @@
+# The quick start of the README on a clean Mac. Started by hand, because GitHub often has no free Mac.
+name: quick start on a Mac
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quick-start:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest]
+        python: ["3.13"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m spiralrepair test
+      - name: Example
+        run: |
+          set -o pipefail
+          python -m spiralrepair example | tee example.txt
+          grep -q "This is the expected result" example.txt

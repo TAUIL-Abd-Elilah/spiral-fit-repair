@@ -88,7 +88,7 @@ pip install -r requirements.txt
 python -m spiralrepair example
 ```
 
-We tested this in an empty folder with a fresh Python 3.13 on Windows: 25 seconds to clone, 113 to install, 267 for the example with its download, 2.4 GB of memory. GitHub runs the same lines on [Linux, Windows and Mac](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/workflows/quick-start.yml) whenever the code changes. This is what should come out:
+We tested this in an empty folder with a fresh Python 3.13 on Windows: 25 seconds to clone, 113 to install, 267 for the example with its download, 2.4 GB of memory. GitHub runs the same lines on [Linux and Windows](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/workflows/quick-start.yml) whenever the code changes. On [a Mac](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/runs/51935879623) they passed on 26 December. This is what should come out:
 
 ```
                   on one winding    within 42 um   sheets on the line of the picture
