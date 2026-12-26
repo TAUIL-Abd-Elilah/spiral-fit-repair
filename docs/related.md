@@ -16,9 +16,12 @@ fit. [turncount](https://github.com/YKZidan/turncount) by Youssef Zidan numbers 
 sure, and writes winding lines for the fit. [HerculeX](https://github.com/adambetka2/herculex) by Adam Betka solves whole winding numbers slab by slab, stitches them
 into one strip and reads the ink. [scrollturns](https://github.com/NikhilGogu/scrollturns) by Nikhil Gogu gives every place of a scroll one turn number, writes the surfaces of all
 turns (PHerc0332, PHerc1667 and five sixths of Scroll 1), and also rays, patches and turn numbers for villa's fit. With its rays and patches added, villa's fit of PHerc0332 brings 68.2 %
-of the points on hand-traced test lines within a quarter turn, against 60.0 % for the team's best published fit; its rays alone gave no gain there. Ours starts from the villa fit you have and gives it back repaired.
+of the points on hand-traced test lines within a quarter turn, against 60.0 % for the team's best published fit; its rays alone gave no gain there.
+[windvote](https://github.com/Polymindefinitivo/windvote) by Polymindefinitivo (26 December) gives every place a winding number by an exact vote of the winding maps and fibres, on two processor cores, lays the whole sheet of
+PHerc0332 and PHerc1667 flat, writes rays for villa's fit and lists the places where a mesh changes sheet. On the same lines of PHerc0332 it brings 65.3 % of the points within a quarter turn; its README says that part of it was tuned on them.
+Ours starts from the villa fit you have and gives it back repaired.
 Tools for single segments: [layercount](https://github.com/arandomhooman/layercount) numbers all sheets around one click and lays the clicked one flat, [layerslip](https://github.com/cwklurks/layerslip) finds and undoes sheet switches, [turnsplice](https://github.com/NunoPais04/turnsplice)
-puts the right piece of the neighbouring segment where one has changed sheets, [papyrus-ridge-tracer](https://github.com/waleed2247/papyrus-ridge-tracer) repairs GrowPatch patches just past a checked edge where two tracers disagree, [sheet-guard](https://github.com/archie-fox/sheet-guard)
+puts the right piece of the neighbouring segment where one has changed sheets, [herculaneum-first-pass-sheets](https://github.com/ArcheyChen/herculaneum-first-pass-sheets) has sheetwalk's windings of eight more scrolls and a tool to repair the places where such a sheet jumps, [papyrus-ridge-tracer](https://github.com/waleed2247/papyrus-ridge-tracer) repairs GrowPatch patches just past a checked edge where two tracers disagree, [sheet-guard](https://github.com/archie-fox/sheet-guard)
 repairs tifxyz segments, and [SheetSnap](https://github.com/Ranashubham19/vesuvius-sheetsnap) moves a finished mesh onto the papyrus
 without letting it cross itself, the same kind of step as our last one.
 
