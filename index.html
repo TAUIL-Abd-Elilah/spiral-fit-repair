@@ -41,7 +41,7 @@
   <h1 id="title">Loading …</h1>
   <p id="lead"></p>
   <p id="note" hidden></p>
-  <p id="inknote" hidden>Ink map by <a href="https://huggingface.co/ruiconte/argus-v3">Argus V3</a>, a public model by ruiconte, not by us. It was trained on parts of this scroll, so this is not a new reading: it shows where the model sees ink on our sheets.<span id="inkpart"></span> <a href="https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/blob/main/docs/rows.md">Ten places with rows of writing outside the published segments, and how we checked them</a>.</p>
+  <p id="inknote" hidden>Ink map by <a href="https://huggingface.co/ruiconte/argus-v3">Argus V3</a>, a public model by ruiconte, not by us. It was trained on parts of this scroll, so this is not a new reading: it shows where the model sees ink on our sheets.<span id="inkpart"></span> <a href="https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/blob/main/docs/rows.md">Ten places with rows of writing, eight of them outside the published segments</a>.</p>
   <div class="tools">
     <select id="scroll" aria-label="Scroll" hidden></select>
     <label for="wind" style="color:var(--muted)">Go to winding</label> <select id="wind"></select>
@@ -67,8 +67,8 @@
 const $ = id => document.getElementById(id), view = $("view"), map = $("map"), g = view.getContext("2d"), m = map.getContext("2d");
 const hash = new URLSearchParams(location.hash.slice(1)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), num = v => Math.round(v).toLocaleString("en-US");
 const NOTES = {
-  "PHerc0139_z00900-16250": "Known fault: from slice 10700 downwards the winding numbers are still wrong, 5 to 10 too few at the outside. The sheets are there, but do not rely on their numbers.",
-  "PHerc0139_z16250-19200": "Known fault: a separate set with winding numbers of its own. At the outside about 14 windings are still missing. Do not rely on the numbers.",
+  "PHerc0139_z00900-16250": "Winding numbers here are 8 higher than the names of the team's segments: their w059 is winding 67. Beyond winding 72 the published counts of this scroll differ, and ours may be up to 5 too high. Known fault: from slice 10700 downwards our numbers are still wrong, 2 to 10 too few at the outside. The sheets are there, but do not rely on their numbers.",
+  "PHerc0139_z16250-19200": "Known fault: a separate set with winding numbers of its own. At the outside 9 to 14 windings are still missing, depending on the count we compare with. Do not rely on the numbers.",
 };
 let S, dir, xyz, start, cx, cy, z, zMin, pin = null, on = { support: false, ink: false }, asked = false, tiles = new Map();
 
