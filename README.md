@@ -45,7 +45,7 @@ One program reads all four unrolls the same way. Higher is better.
 | PHerc0139, newest fibres (2.5 m) | 38.6 % | **50.1 %** | 50.5 % | 50.2 % |
 | PHercMANB, one window ★ (4.7 m) | 54.8 % | **55.6 %** | 58.4 % | – |
 
-★ Clean test: the rule was written down first, nobody had opened these fibres or segments, and they were read once. The other rows are second looks, because version 1.1 was
+★ Clean test: the rule was written down first, we had never opened these fibres or segments before, and they were read once. The other rows are second looks, because version 1.1 was
 scored on the same fibres before; nothing was tuned on them. [sheetwalk](https://github.com/musicowololo-source/sheetwalk) and AndreasHad04's unrolls
 ([PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451), [PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled)) are public unrolls by other authors, made without a villa fit.
 AndreasHad04 used the hand fibres of PHerc0139 to choose between settings, as he writes. Two clean tests did not pass: on [PHercMANB](docs/test.md#a-third-scroll) (last row) and on
@@ -201,7 +201,7 @@ without it lost one winding of 108; on PHerc1451 both ways agree on 99.6 % of th
 | with our rays and lines | 35 | 73 % | 27 % | 37 % |
 | villa's fit + repair (this tool, no second fit) | **35** | **91 %** | **48 %** | **58 %** |
 
-With our rays villa's fit finds 34 of the 35 windings, where it found 32, and on this window it also follows the hand fibres better (40 % of their length kept instead of 35 %). On a second window (slices 8000–11000, read on the fibres we develop with) most of the lost windings come back as well: at winding 114 villa's fit is 12 behind sheetwalk's count, with our rays 4. But there the fibres stay about where they were (35 % and 34 % within a quarter of a winding, 43 % and 44 % within 42 µm). So expect the count to get better, and do not count on more than that.
+With our rays villa's fit finds 34 of the 35 windings, where it found 32, and on this window it also follows the hand fibres better (40 % of their length kept instead of 35 %). On a second window (slices 8000–11000, read on the fibres we develop with) most of the lost windings come back as well: at winding 114 villa's fit is 12 behind sheetwalk's count, with our rays 4. But there the fibres stay about where they were (35 % and 34 % within a quarter of a winding, 43 % and 44 % within 42 µm). On PHerc1451 (slices 9000–12000, 85 held-out fibres) villa's fit is 8 windings behind sheetwalk's count at winding 72, with our rays 5. The fibres gain a little there: 31.2 % within a quarter of a winding instead of 30.1 %, and 37.9 % within 42 µm instead of 35.4 %. That may still be chance. So expect the count to get better, and do not count on more than that.
 
 With our winding lines on top (`refit` writes them too) the count is right (35), but the strong pull of the lines costs exactness (27 %). Take them only where the number of windings is what you need. For segments, take the repaired unroll: it is the best of them on every measure. [All numbers](docs/test.md#villas-own-fit-with-the-solved-numbers).
 

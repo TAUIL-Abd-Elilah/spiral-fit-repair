@@ -72,7 +72,7 @@ readings with one ruler for all, within 42 µm of the fibre's own sheet (about a
   difference between the first two columns is what the repair adds.
 - All settings were chosen on other material: automatic fibre traces, a separate development set of hand fibres, and the number of windings on slices
   5900–6900 and 8000–11000 of PHerc0139. They are the same on every scroll.
-- **Rows with a star are clean tests of version 1.2:** nobody had opened those fibres before it was finished, and they were scored once. The other rows
+- **Rows with a star are clean tests of version 1.2:** we had never opened those fibres before it was finished, and they were scored once. The other rows
   had been scored with version 1.1 before; [both results](#version-11-against-version-12).
 - One scorer reads all unrolls the same way (`python -m spiralrepair.score`). [Every number, and how it was measured](#all-scores).
 
@@ -426,6 +426,8 @@ read the automatic traces, so they favour every row that uses its numbers.
 | villa's fit + repair | 19.5 | 38.8 | 54.4 | 71.7 | 26.4 | 48.4 | 64.9 | 79.8 | 90.8 |
 
 **The same on a second window** (slices 8000–11000, 122 windings asked for; read on the hand fibres that we use for development): villa's fit 35.2 % within a quarter of a winding and 42.7 % within 42 µm; with our rays 34.0 % within a quarter of a winding and 44.2 % within 42 µm. Against sheetwalk's count villa's fit is 9.9 windings behind at winding 102 and 12.0 at winding 114, with our rays 3.0 and 3.8. The rule for this window (better than villa's fit on the hand fibres at a quarter of a winding and within 42 µm) was not met.
+
+**The same on a second scroll** (PHerc1451, slices 9000–12000, 79 windings asked for, seed 1, 10,000 steps; the 85 held-out hand fibres, which had been scored before with other unrolls): villa's fit keeps 30.1 % within a quarter of a winding and 35.4 % within 42 µm, with our rays 31.2 % and 37.9 %. The differences are +1.1 points (95 % range -1.4 to 3.7) and +2.5 points (95 % range -0.4 to 5.3). The rule for this scroll (better than villa's fit with the same seed on both) was met, but both ranges include zero. On 1,000 automatic traces the first number changes by -0.4 points (-0.9 to +0.1), the second one by +1.1 (+0.6 to +1.6). Against sheetwalk's count villa's fit is 7.8 windings behind at winding 72, with our rays 4.7, the repaired fit 1.6. Our PC ran out of memory at step 7,667 of this fit; it went on from its saved state of step 7,000.
 
 **How many windings to ask the fit for.** Counted the usual way (rays per angle, median over the angles) and with the solved numbers:
 
