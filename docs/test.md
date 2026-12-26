@@ -447,10 +447,16 @@ read the automatic traces, so they favour every row that uses its numbers.
 
 ## Lines of writing
 
-![One place of PHerc0139 on the team's segment, on the spiral fit and on the repaired fit](../images/letters_w045.jpg)
+![One place of PHerc0139 on the team's segment, on villa's fit and on the repaired fit](../images/letters_w056.jpg)
 
-6 cm of PHerc0139 (the team's segment w045) as one public ink model shows it on three surfaces. Pink: here the surface lies on another sheet than the
-segment. We chose this place because its lines are clear in the team's own map; [the same picture for all 35 segments](../images/letters_all.jpg), good and bad.
+6 cm of PHerc0139 (the team's segment w056) as one public ink model shows it on three surfaces. Pink: here the surface lies on another sheet than the
+segment (more than 6 voxels, 58 µm, away). We chose this place because the difference is large: 48 % of it lies on the team's sheet on the fit, 73 % on the repaired fit. [The same picture for all 35 segments](../images/letters_all.jpg), good and bad.
+These places were fixed by the amount of ink in the team's own map, before any map of ours existed. Each unroll is drawn as one of its windings, the one that carries most of the place. On average 60 % of a place
+lies on the team's sheet on the fit and 75 % on the repaired fit: better in 25 places, worse in two, within 2 points in 8. This window was used while we built the tool, so it is not a clean test.
+
+Two corrections of 26 December. Five of the 35 panels (w023, w024, w035, w036, w049) were drawn wrongly until then: half of each was pink on all three surfaces, because the drawing lost the winding number at the cut angle. The table below
+does not come from these pictures. And the place we showed here before, [w045](../images/letters_w045.jpg), is one where the repair changes nothing (82 % on both).
+
 We also counted the writing on all 35 segments the team has at slices 5320–7480:
 
 | Surface | letters shown | letters shown and together |
@@ -465,6 +471,13 @@ The repair keeps 3.8 points more of the writing together than the fit alone (95 
 "Together" means: letters on the one winding that carries most of a 10 × 10 mm square. Letters that jump to another sheet are lost to a reader. The ink model
 is [Argus V3](https://huggingface.co/ruiconte/argus-v3), chosen on the team's segments before it saw any sheet of ours. It was trained on parts of this
 scroll, so it shows where a surface lies on known writing. It is not a new reading.
+
+**On villa's own fit with our rays** (slices 5320–7480 of PHerc0139, places and rule fixed before the run). Of the letter area 56 % lies together on villa's usual fit, 59 % on
+villa's fit with our rays, 78 % on the team's segments. The gain is 2.8 points (95 % range 0.9 to 5.3). Seen afterwards: nearly all of it comes from the outer segments, w048 to w059
+(45 → 54 %), where the usual fit has lost windings. Further in it hardly changes (61 → 62 %). The three places below were fixed beforehand, by the amount of ink in the team's own map. They lie
+further in, and the two fits look the same there.
+
+![Three places of PHerc0139 on the team's segments, on villa's usual fit and on villa's fit with our rays](../images/letters_rays.jpg)
 
 ## A third scroll
 

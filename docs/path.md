@@ -32,12 +32,15 @@ python extract_surface_tracks.py --predictions SURFACE_PREDICTION.zarr/0 --out t
 ```
 
 **Crossings of the winding model** (the team's winding surface model v3, LynnHenry's S4 recipe): where rays cross the sheets, and how many windings apart. villa's own script for this needs a finished fit
-as its start. Our script in [fibre-fit](https://github.com/TAUIL-Abd-Elilah/fibre-fit) works before the first fit, and also writes the outer shell and the number of windings:
+as its start. Our script in [fibre-fit](https://github.com/TAUIL-Abd-Elilah/fibre-fit) works before the first fit, and also writes the outer shell and the number of windings (run it in the folder of fibre-fit):
 
 ```
 python -m kfit.data PHerc1451 DATA
 python -m kfit.winding PHerc1451 WORK --data DATA --villa-wsm path/to/villa
 ```
+
+**Which way the scroll is wound.** villa has to be told, in `inputs.json`: `spiral_outward_sense` is `CW` for PHerc1451 and `ACW` for PHerc0139 (there `z_direction_is_top_to_bottom: true` says the same). With the wrong word the fit still runs, but it is a mirror image and loses windings. The `inputs.json`
+that `kfit.data` writes says it. Until 26 December it had the wrong word for PHerc1451, so make that file again if yours is older.
 
 **Optional, ours: correct the numbers before the fit.** `rays` solves the winding numbers of these crossings and writes them back in the same format, together with the settings that go with them. villa's fit
 then starts with better input ([what it gains](../README.md#better-input-for-villas-own-fit)). 10 minutes on the CPU.

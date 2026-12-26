@@ -157,10 +157,11 @@ of a winding is in [the table above](#how-it-compares).
 - **On PHercMANB, which is pressed much flatter, it cannot be shown to help** at a quarter of a winding (+0.8 points, 95 % range -1.1 to 2.6). Within 42 µm of the fibre's own sheet it is 56.8 % against 51.5 %. Version 1.0 even made that scroll worse; [what went wrong and what we changed](docs/test.md#a-third-scroll).
 - [Every number, and how it was measured](docs/test.md). One scorer reads all unrolls the same way (`python -m spiralrepair.score`).
 
-![One place of PHerc0139 on the team's segment, on the spiral fit and on the repaired fit](images/letters_w045.jpg)
+![One place of PHerc0139 on the team's segment, on villa's fit and on the repaired fit](images/letters_w056.jpg)
 
-**Lines of writing stay together better.** 6 cm of PHerc0139 as one public ink model shows it on three surfaces. Pink: the surface lies on another sheet
-than the team's segment. We chose this place because its lines are clear in the team's own map; [here are all 35 segments](images/letters_all.jpg), good and bad.
+**Lines of writing stay on one sheet better.** 6 cm of PHerc0139 as one public ink model shows it on three surfaces. Pink: the surface lies on another sheet than the team's segment.
+Halfway along this line villa's fit changes to another sheet; the repaired fit follows the line. We chose this place because the difference is large. [Here are all 35 places](images/letters_all.jpg), good and bad,
+one per segment, fixed by the team's own ink map before we had made any: on average one winding of the fit lies on the team's sheet over 60 % of a place, one of the repaired fit over 75 % (better in 25 places, worse in two, about the same in 8).
 The repair keeps 3.8 points more of the writing together than the fit alone (95 % range 1.7 to 6.3, whole segments drawn again). The team's own segments stay well ahead; the letters counted are the ones found on them. [How we counted](docs/test.md#lines-of-writing). It is not a new reading.
 
 ## Run it on a whole scroll
@@ -210,7 +211,7 @@ without it lost one winding of 108; on PHerc1451 both ways agree on 99.6 % of th
 
 Windings short: in the first row between the team's segments w023 and w059 (35 windings), in the others compared with sheetwalk's count. ° = the difference may be chance (its 95 % range includes zero).
 
-So expect about half of the lost windings back (here 40 to 70 %), and do not count on more. The hand fibres are followed clearly better in the first window only. In the second and the fourth they stay about where they were. In the third fewer of them stay within a quarter of a winding, because the windings lie closer together there with our rays; measured in µm nothing changes. We wrote down a rule for the second, third and fourth window before each fit, and two of the three were not met ([all numbers](docs/test.md#villas-own-fit-with-the-solved-numbers)).
+So expect about half of the lost windings back (here 40 to 70 %), and do not count on more. The hand fibres are followed clearly better in the first window only. In the second and the fourth they stay about where they were. In the third fewer of them stay within a quarter of a winding, because the windings lie closer together there with our rays; measured in µm nothing changes. We wrote down a rule for the second, third and fourth window before each fit, and two of the three were not met ([all numbers](docs/test.md#villas-own-fit-with-the-solved-numbers)). On the first window the lines of writing hold together better too, by 2.8 points (95 % range 0.9 to 5.3), nearly all of it in the outer windings ([pictures](docs/test.md#lines-of-writing)).
 
 For segments, take the repaired unroll. On slices 5300–8300 it needs no second fit and keeps 48 % (58 % within 42 µm), and 91 % of the lines from w023 to w059 have the right number of windings, 35; with our rays villa's fit gets 11 % of them right.
 
