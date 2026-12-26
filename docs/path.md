@@ -2,6 +2,7 @@
 
 One window of 3,000 slices (2.9 cm) of PHerc1451 as the example. Times are from one PC (16 threads, 32 GB of RAM, one RTX 3090) that did other work at the same time.
 **Ours** are steps 4 and 5, the script in step 2 and the commands `rays` and `layers`. Everything else is villa, the code of the Vesuvius Challenge team, or somebody else's work as named.
+One script does [all steps with one command](#all-steps-with-one-command).
 
 | Step | Whose | Time | Needs |
 |---|---|---|---|
@@ -126,3 +127,39 @@ The model is [Argus V3](https://huggingface.co/ruiconte/argus-v3) by ruiconte (M
 wants the outer layer first (`reverse`), so look at both. When you show an ink map, say which model made it and whether it knew the scroll.
 
 villa's own tool for the first step is `vc_render_tifxyz` (`--group-idx 2 --scale 1 --num-slices 28`, see its [ink tutorial](https://scrollprize.org/tutorial5)). We have not run it.
+
+## All steps with one command
+
+[`scan_to_ink.py`](../scan_to_ink.py) does steps 2 to 5 for one window of a scroll and, when you name an ink model, step 7 for one winding:
+
+```
+python scan_to_ink.py PHerc1451 --z 9000 12000 --villa path/to/villa --work runs/1451
+python scan_to_ink.py PHerc0139 --z 5400 6000 --villa path/to/villa --work runs/0139 --steps 3000 --ink argus-v3.pth --winding 44
+```
+
+It downloads the public inputs, starts villa's programs and ours one after the other, and keeps everything in the work folder. A step whose result is there is skipped, so a run that was stopped goes on with the same command. Before the
+fit it checks [which way the scroll is wound](#2-evidence-for-the-fit) and stops when the settings say something else. `--until tracks` (or another step) stops early, `python scan_to_ink.py --help` lists the rest.
+
+- **You need** a villa checkout of 18 December 2026 or later in whose `spiral-fitting` folder the fit runs ([villa's tutorial](https://scrollprize.org/tutorial_spiral)), its import tool `vc_object_ingest`, git, a graphics card with 9 GB free and
+  32 GB of memory (the winding model alone took 11 of them). A window of 600 slices left 5 GB on the disk; plan with 20 for 3,000 slices.
+  Our test used villa 3f7e0de5 for the tracks, the fit and the ink, and villa 4aedfb2 for the winding model (`--villa-wsm`).
+- **Scrolls:** PHerc0139 and PHerc1451. PHercParis4 (Scroll 1) is set up but not tested yet. For another one, copy an entry of `scrolls.json` in [fibre-fit](https://github.com/TAUIL-Abd-Elilah/fibre-fit) and add its surface prediction at the
+  top of the script.
+- **Tested** from an empty folder with a fresh clone, on Windows only, with the second command above. The graphics card did a fit and an ink map at the same time:
+
+| Step | Time |
+|---|---|
+| public inputs | 5 min |
+| copy of the predicted surface (0.5 GB), tracks | 5 min |
+| winding model along the rays | 61 min |
+| store for the fit, winding direction | 6 min |
+| fit, 3,000 steps | 15 min |
+| repair, one flat segment per winding | 18 min, 11 of them reading the scan over the network |
+| layers and ink of winding 44 | 4 min |
+
+The short fit has 72 windings at the outside, the solve finds 75. Result: 101 segments, 394 cm². Of the length of the 136 hand-traced fibres in these slices, 26.0 % stays on one winding in the fit and 46.2 % after the repair. We had read
+these fibres before, so this shows that the script works; the [tests](test.md) are elsewhere.
+
+It reads the surface prediction only once. villa's `extract_surface_tracks.py` reads every block of it about 20 times, which over the network took us 45 minutes for these 600 slices. With a copy on the disk and two processes it takes 3, and the
+tracks are the same to the last byte (compared on 48 slices). So also without this script: copy the slices first, or use link21215's pull request [villa#3151](https://github.com/ScrollPrize/villa/pull/3151) of the same day, with which villa's
+tool reads each block once by itself.

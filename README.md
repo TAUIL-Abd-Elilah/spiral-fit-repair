@@ -37,6 +37,12 @@ From the scan to the ink: which parts are ours, which are not, and what to run.
 | 6 | **VC3D** | villa | `vc_object_ingest --db SCROLL.vcobj --surface SEGMENTS …` |
 | 7 | **Ink** | sampling **ours**; then villa's code, ink models of the team and others | `python -m spiralrepair layers …`, then `python -m vesuvius.ink_detection.inference.infer …` |
 
+**All steps with one command,** for one window of a scroll ([what it needs, and a test from an empty folder](docs/path.md#all-steps-with-one-command)):
+
+```
+python scan_to_ink.py PHerc1451 --z 9000 12000 --villa path/to/villa --work runs/1451
+```
+
 Every command in full, what goes in, what comes out and how long it takes: [docs/path.md](docs/path.md). Between 2 and 3 two commands of ours can help: `direction` says
 [which way the scroll is wound](docs/path.md#2-evidence-for-the-fit), and `rays` corrects the winding numbers, so that villa's own fit starts with [better input](#better-input-for-villas-own-fit).
 
