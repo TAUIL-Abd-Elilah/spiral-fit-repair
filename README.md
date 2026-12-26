@@ -233,8 +233,8 @@ For segments, take the repaired unroll. On slices 5300–8300 it needs no second
 `refit` also writes winding lines. With them on top villa's fit has the right number on 73 % of the lines, but the strong pull costs exactness (27 % of the fibres kept). Take them only where the number of windings is what you need.
 
 **Others do this too, and with patches it goes further.** [scrollturns](https://github.com/NikhilGogu/scrollturns) by Nikhil Gogu (25 December) counts the turns of a whole scroll without a fit
-and writes rays, patches and turn numbers for villa's fitter. On PHerc0332 he measures 68.2 and 68.4 % of the points on hand-traced test lines within a quarter turn when his
-rays and patches are added to the team's inputs, against 60.0 % for the team's best published fit. His rays alone gave no gain on these lines, the patches did. That fits what we
+and writes rays, patches and turn numbers for villa's fitter. On PHerc0332 its README gives 68.2 and 68.4 % of the points on hand-traced test lines within a quarter turn when its
+rays and patches are added to the team's inputs, against 60.0 % for the team's best published fit. Its rays alone gave no gain on these lines, the patches did. That fits what we
 see above: corrected rays bring windings back, but do little for where the sheets lie. [sheetwalk](https://github.com/musicowololo-source/sheetwalk) and
 [turncount](https://github.com/YKZidan/turncount) write input for villa's fit as well.
 
