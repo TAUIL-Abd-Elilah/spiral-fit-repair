@@ -66,6 +66,7 @@ kbd { background: #2b2e33; border: 1px solid var(--line); border-radius: 4px; pa
     <h2>Who stays on the sheet of P?</h2>
     <div class="row" id="answers" role="group" aria-label="Your answer"></div>
     <input id="note" type="text" maxlength="300" placeholder="Note (optional)" aria-label="Note">
+    <details id="third" style="margin-top:8px"><summary>What a third unroll says</summary><p class="dim" id="says" style="margin:6px 0 0"></p></details>
   </div>
 </div>
 
@@ -79,6 +80,7 @@ kbd { background: #2b2e33; border: 1px solid var(--line); border-radius: 4px; pa
     <h2>Show only</h2>
     <label class="num">Height from <input id="z0" type="number" step="100"> to <input id="z1" type="number" step="100"></label>
     <label class="num" style="margin-top:6px">Winding from <input id="w0" type="number"> to <input id="w1" type="number"></label>
+    <label class="num" style="margin-top:6px">sheetwalk's unroll agrees with <select id="with"><option value="">anybody</option><option>AndreasHad04</option><option>Abd Elilah</option><option value="can't tell">can't tell</option></select></label>
     <label class="tick"><input id="open" type="checkbox"> only places I have not answered</label>
     <label class="tick"><input id="hide" type="checkbox"> hide the names while I look</label>
     <p class="dim" id="count" style="margin:4px 0 0"></p>
@@ -91,6 +93,7 @@ kbd { background: #2b2e33; border: 1px solid var(--line); border-radius: 4px; pa
   </div>
   <div class="card dim">
     Lists with z, y, x in the 2.4 µm scan: <a href="../PHerc1451_all_places.csv" download>PHerc1451</a>, <a href="../PHerc0139_all_places.csv" download>PHerc0139</a><br>
+    What <a href="https://github.com/musicowololo-source/sheetwalk">sheetwalk</a>'s unroll says at each: <a href="../PHerc1451_all_places_sheetwalk.csv" download>PHerc1451</a>, <a href="../PHerc0139_all_places_sheetwalk.csv" download>PHerc0139</a><br>
     Keys: <kbd>R</kbd> random, <kbd>←</kbd> <kbd>→</kbd> place, <kbd>↑</kbd> <kbd>↓</kbd> slice, <kbd>M</kbd> marks, <kbd>1</kbd> to <kbd>4</kbd> answer. Wheel or + / − zooms, drag moves.<br>
     Scans: Vesuvius Challenge, CC BY-NC 4.0
   </div>
@@ -123,6 +126,7 @@ async function load(n) {
     q[m] = [+c[i('x')], +c[i('y')]];
     if (m === 'P') { q.his = +c[i('turn_AndreasHad04')]; q.w = +c[i('winding_Abd_Elilah')]; }
   }
+  try { const t = await fetch('../' + n + '_all_places_sheetwalk.csv'); if (t.ok) for (const l of (await t.text()).trim().split(/\r?\n/).slice(1)) { const j = l.indexOf(','), q = M.get(+l.slice(0, j)); if (q) q.v = l.slice(j + 1); } } catch (e) {}      // the page also works without it
   return SCROLLS[n].list = [...M.values()];
 }
 
@@ -200,8 +204,8 @@ function drawMap() {
 }
 
 function filter() {
-  const v = k => $(k).value === '' ? null : +$(k).value, [z0, z1, w0, w1] = ['z0', 'z1', 'w0', 'w1'].map(v), o = $('open').checked;
-  shown = list.filter(p => (z0 === null || p.z >= z0) && (z1 === null || p.z <= z1) && (w0 === null || p.w >= w0) && (w1 === null || p.w <= w1) && (!o || !S[id(p)]?.a));
+  const v = k => $(k).value === '' ? null : +$(k).value, [z0, z1, w0, w1] = ['z0', 'z1', 'w0', 'w1'].map(v), o = $('open').checked, u = $('with').value;
+  shown = list.filter(p => (z0 === null || p.z >= z0) && (z1 === null || p.z <= z1) && (w0 === null || p.w >= w0) && (w1 === null || p.w <= w1) && (!o || !S[id(p)]?.a) && (!u || p.v === u));
   $('count').textContent = `${shown.length.toLocaleString('en')} of ${list.length.toLocaleString('en')} places`; for (const b of ['rand', 'prev', 'next']) $(b).disabled = !shown.length; drawMap();
 }
 
@@ -210,11 +214,12 @@ function info() {
   $('where').innerHTML = `${name}, height z ${p.z}. P ${t(p.P)} · ` + (hid ? `A ${t(p[swapped(p) ? OURS : HIS])} · B ${t(p[swapped(p) ? HIS : OURS])}` : `<span class="his">${HIS}</span> ${t(p[HIS])} · <span class="ours">${OURS}</span> ${t(p[OURS])}`) + ` (x, y). At P: ${HIS} turn ${p.his}, ${OURS} winding ${p.w}`;
   const order = hid && swapped(p) ? [OURS, HIS, 'neither', "can't tell"] : WHO;
   $('answers').replaceChildren(...order.map(w => { const b = document.createElement('button'); b.textContent = w === HIS || w === OURS ? label(p, w) : w; b.setAttribute('aria-pressed', a === w); b.onclick = () => answer(w); return b; }));
+  $('says').textContent = p.v ? (p.v === "can't tell" ? "sheetwalk's unroll can't tell here: its nearest sheet is too far from one of the marks, or not clearly the nearest." : `sheetwalk's unroll goes from P to ${label(p, p.v).length === 1 ? 'mark ' + label(p, p.v) : p.v + "'s mark"}. It can be wrong too.`) : 'No answer loaded.';
   $('note').value = S[id(p)]?.t || ''; $('dz').textContent = dz ? `${dz > 0 ? '+' : '−'}${Math.abs(dz * UM / 1000).toFixed(2)} mm from its slice (z ${p.z + dz})` : ''; $('home').disabled = !dz; $('back').disabled = !trail.length;
 }
 function answer(w) { const k = id(at), was = S[k] || {}; if (was.a === w) delete was.a; else { was.h = was.a ? was.h : $('hide').checked; was.a = w; } if (was.a || was.t) S[k] = was; else delete S[k]; keep(); info(); draw(); total(); $('open').checked ? filter() : drawMap(); }
 function total() { const c = {}; let n = 0; for (const k in S) if (S[k].a) { c[S[k].a] = (c[S[k].a] || 0) + 1; n++; } $('sum').textContent = n ? `${n} answered: ` + WHO.filter(w => c[w]).map(w => `${w} ${c[w]}`).join(', ') : 'None yet'; $('copy').disabled = $('save').disabled = !n; }
-function go(p, back) { if (!p) return; if (at && !back && at !== p) trail.push(at.n); at = p; dz = 0; zoom = 1; pan = [0, 0]; history.replaceState(null, '', `#s=${name}&p=${p.n}`); info(); drawMap(); show(); }
+function go(p, back) { if (!p) return; if (at !== p) $('third').open = false; if (at && !back && at !== p) trail.push(at.n); at = p; dz = 0; zoom = 1; pan = [0, 0]; history.replaceState(null, '', `#s=${name}&p=${p.n}`); info(); drawMap(); show(); }
 function step(d) { const later = d > 0 ? shown.find(p => p.n > at.n) || shown[0] : [...shown].reverse().find(p => p.n < at.n) || shown[shown.length - 1]; go(later); }
 function slice(d) { const z = at.z + dz + d * 8; if (z < 0 || z >= SCROLLS[name].depth) return; dz += d * 8; info(); show(); }
 
@@ -240,7 +245,7 @@ $('zin').onclick = () => scale(1.5); $('zout').onclick = () => scale(1 / 1.5);
 cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); scale(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); }, { passive: false });
 let grab = null; cv.onpointerdown = e => { if (zoom > 1) { grab = [e.clientX - pan[0], e.clientY - pan[1]]; cv.setPointerCapture(e.pointerId); } }; cv.onpointermove = e => { if (grab) { pan = [e.clientX - grab[0], e.clientY - grab[1]]; draw(); } }; cv.onpointerup = cv.onpointercancel = () => grab = null;
 mp.onclick = e => { const r = mp.getBoundingClientRect(), d = devicePixelRatio || 1, x = (e.clientX - r.left) * d, y = (e.clientY - r.top) * d, f = SCROLLS[name].f; let b = null, m = Infinity; for (const p of shown) { const [a, c] = f(p), q = (a - x) ** 2 + (c - y) ** 2; if (q < m) { m = q; b = p; } } go(b); };
-for (const i of ['z0', 'z1', 'w0', 'w1', 'open']) $(i).onchange = filter;
+for (const i of ['z0', 'z1', 'w0', 'w1', 'open', 'with']) $(i).onchange = filter;
 $('hide').onchange = () => { if (at) { info(); draw(); } };
 $('note').onchange = e => { const k = id(at), q = S[k] || {}, t = e.target.value.trim(); if (t) q.t = t; else delete q.t; if (q.a || q.t) S[k] = q; else delete S[k]; keep(); };
 addEventListener('keydown', e => { if (!at || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const k = e.key, f = { r: () => $('rand').click(), ArrowLeft: () => step(-1), ArrowRight: () => step(1), ArrowUp: () => slice(1), ArrowDown: () => slice(-1), m: () => $('marks').click(), 1: () => $('answers').children[0].click(), 2: () => $('answers').children[1].click(), 3: () => $('answers').children[2].click(), 4: () => $('answers').children[3].click() }[k.length === 1 ? k.toLowerCase() : k]; if (f) { e.preventDefault(); f(); } });
