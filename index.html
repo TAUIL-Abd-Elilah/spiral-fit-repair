@@ -13,6 +13,7 @@
   header { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; border-bottom: 1px solid var(--line); }
   h1 { font-size: 17px; font-weight: 600; margin: 0; }
   header p { margin: 0; color: var(--muted); flex: 1 1 340px; }
+  #note { flex: 1 1 100%; order: 9; color: var(--mark); max-width: 110ch; }
   .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   button, select { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
   select option { background: var(--panel); }
@@ -38,6 +39,7 @@
 <header>
   <h1 id="title">Loading …</h1>
   <p id="lead"></p>
+  <p id="note" hidden></p>
   <div class="tools">
     <select id="scroll" aria-label="Scroll" hidden></select>
     <label for="wind" style="color:var(--muted)">Go to winding</label> <select id="wind"></select>
@@ -61,6 +63,10 @@
 <script>
 const $ = id => document.getElementById(id), view = $("view"), map = $("map"), g = view.getContext("2d"), m = map.getContext("2d");
 const hash = new URLSearchParams(location.hash.slice(1)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), num = v => Math.round(v).toLocaleString("en-US");
+const NOTES = {
+  "PHerc0139_z00900-16250": "Known fault: from slice 10700 downwards the winding numbers are still wrong, 5 to 10 too few at the outside. The sheets are there, but do not rely on their numbers.",
+  "PHerc0139_z16250-19200": "Known fault: a separate set with winding numbers of its own. At the outside about 14 windings are still missing. Do not rely on the numbers.",
+};
 let S, dir, xyz, start, cx, cy, z, zMin, pin = null, on = { support: false, ink: false }, asked = false, tiles = new Map();
 
 async function open(name, keep) {
@@ -69,6 +75,7 @@ async function open(name, keep) {
   const long = (S.width * S.um / 1e6).toFixed(1), tall = (S.height * S.um / 1e4).toFixed(1);
   $("title").textContent = `${S.name}, unrolled`; document.title = `${S.name}, unrolled`;
   $("lead").textContent = `${S.windings.length} windings side by side, ${long} m long and ${tall} cm tall. Outer end on the left, top of the scroll up. Drag to move, scroll to zoom.`;
+  $("note").textContent = NOTES[name] || ""; $("note").hidden = !NOTES[name];
   $("wind").replaceChildren(...S.windings.map(w => new Option(`${w.k}`, w.k)));
   $("ink").hidden = !S.layers.some(l => l.id === "ink");
   size(); const w = S.windings[Math.floor(S.windings.length / 4)];
@@ -150,7 +157,7 @@ for (const id of ["support", "ink"]) $(id).onclick = () => { on[id] = !on[id]; $
 addEventListener("resize", () => { size(); draw(); });
 (async () => {
   const all = await (await fetch("strips/index.json")).json();
-  $("scroll").replaceChildren(...all.map(s => new Option(s, s))); $("scroll").hidden = all.length < 2; $("scroll").onchange = e => open(e.target.value);
+  $("scroll").replaceChildren(...all.map(s => new Option(s.replace(/_z0*(\d+)-0*(\d+)$/, ", slices $1–$2"), s))); $("scroll").hidden = all.length < 2; $("scroll").onchange = e => open(e.target.value);
   const s = all.includes(hash.get("s")) ? hash.get("s") : all[0]; $("scroll").value = s; open(s, true);
 })();
 </script>
