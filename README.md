@@ -9,6 +9,7 @@ no labels, no hand work.
 **It makes winding constraints automatically.** The challenge's page on [winding constraints](https://scrollprize.org/open_problems/winding_annotations) asks for constraints that are accurate, fast, easy to check and usable by the
 spiral fit. The crossings of the team's winding model partly contradict each other. This tool solves them, together with surface tracks and automatic fibre traces, into one numbering for the whole height of a scroll, and every segment
 comes with a map of the evidence behind it. The numbers can also [go back into villa's own fit](#better-input-for-villas-own-fit).
+The team's own [vc_wgraph](https://github.com/ScrollPrize/villa/blob/main/vesuvius/docs/wgraph-quickstart.md) solves windings for the traced fibres of a whole scan; this tool starts from a fit you already have ([how they differ](docs/related.md)).
 
 - **[Repair your own fit](#two-ways-to-use-it):** two commands. Or [try it first](#try-it-in-7-minutes), in 7 minutes.
 - **Two whole scrolls, ready to open in VC3D:** PHerc1451 (69 windings, 12.6 cm tall, 4,893 cm²) **and all of PHerc0139** (116 windings, 17.6 cm tall, 15,269 cm²).
@@ -44,7 +45,7 @@ From the scan to the ink: which parts are ours, which are not, and what to run.
 | | crossings of the winding model along rays | model: the team<br>recipe: LynnHenry's S4<br>script: ours | `python -m kfit.winding PHerc1451 WORK --data DATA --villa-wsm path/to/villa` in [fibre-fit](https://github.com/TAUIL-Abd-Elilah/fibre-fit) |
 | 3 | **Spiral fit** | villa | `python fit_spiral.py --inputs inputs.json --object-store SCROLL.vcobj` |
 | 4 | **Repair:** find the lost windings, move the sheets onto the papyrus | **ours** | `python -m spiralrepair init checkpoint_fitted.ckpt NAME.dbm path/to/villa my_job.json`<br>`python -m spiralrepair run my_job.json` |
-| 5 | **Flat segments:** one per winding, for the whole scroll | **ours**, in villa's tifxyz format | written by `run`; windows put together with `python -m spiralrepair join` and `export` |
+| 5 | **Flat segments:** one per winding, for the whole scroll, with a picture of each | **ours**, in villa's tifxyz format | written by `run`; windows put together with `python -m spiralrepair join`, `export` and `pictures` |
 | 6 | **VC3D** | villa | `vc_object_ingest --db SCROLL.vcobj --surface SEGMENTS …` |
 | 7 | **Ink** | sampling **ours**; then villa's code, ink models of the team and others | `python -m spiralrepair layers …`, then `python -m vesuvius.ink_detection.inference.infer …` |
 
@@ -81,6 +82,14 @@ AndreasHad04 used the hand fibres of PHerc0139 to choose between settings, as he
 the repair brought no gain; on [Scroll 1](docs/test.md#scroll-1) it cut short pieces of writing, and it made the team's hand-guided fit worse. –: not measured. [All rows and all unrolls](docs/test.md#all-rows).
 
 **It is not the best unroll of these scrolls.** The other two build a new unroll. This tool takes the villa fit you have and gives it back with more of its windings right, ready for villa's tools.
+
+**Side by side.** The same 15 × 15 mm of papyrus on all four unrolls, at nine places where villa's fit and the repair lie on different sheets. A rule picked the places, and all nine are shown.
+The number is the share of a hand-traced fibre that stays on one winding.
+
+![Nine places of three scrolls on four unrolls: villa's fit, villa's fit after the repair, sheetwalk and AndreasHad04](images/side_by_side.jpg)
+
+The repair keeps more of the fibre than villa's fit at 4 places and less at 5, and one of the two new unrolls is ahead of it at 8. After the repair the sheets run through fewer gaps (black), because its last step pulls them onto the papyrus.
+[All nine with the cuts through the scan, and how they were picked](docs/side_by_side.md).
 
 **Where AndreasHad04's unroll and ours disagree,** his looks right more often, but hand-traced fibres call it about even. A rule picked 20 such places of PHerc1451. He looked at all of them in the scan: his unroll stays on the sheet at 10 places, ours at 1, 9 are open.
 At all 1,195 such places we also asked a third unroll, sheetwalk's: it goes his way at 559, ours at 291, and can't tell at 345.
@@ -286,7 +295,9 @@ see above: corrected rays bring windings back, but do little for where the sheet
   [Which end of PHerc1451 is up?](docs/test.md#which-end-of-pherc1451-is-up)
 - `support.tif` next to it: how much evidence stands behind each place of the sheet. Use it to see where to trust the unroll. On
   PHerc1451, 55 % of the hand-fibre length stays on its winding where the support is strongest and 27 % where it is weakest.
-- A flat CT image of every winding.
+- A flat picture of the papyrus on every winding.
+- **The files of version 1.2 on the release page are not yet laid flat:** the papyrus stands slanted on them, by about 10 degrees. Sheets, winding numbers and scores are the same.
+  `python -m spiralrepair flatten SEGMENTS OUT` straightens them in a few minutes, and version 1.3 will bring new files.
 - Only windings with evidence are written, and they end where the papyrus ends. The crushed core within 2 mm of the centre is left out.
 
 ## Open a whole scroll in VC3D
@@ -321,8 +332,9 @@ volume to the new ones there is AndreasHad04's [HARMOS](https://github.com/Andre
    sheet, and the windings are kept in order, so they never cross. How far a sheet may move grows in steps (2, 6, 12 and 24
    windings) until no more than 10 % of the solved points ask for more. If more than 10 % ask for more than 12, the whole fit is first numbered anew, so
    that the corrections lie evenly on both sides. Many points asking for much means that the fit has the wrong number of windings.
-5. **Snap to the papyrus.** Each sheet moves by up to 5 voxels to where the CT looks like the middle of a sheet. This also writes a
-   flat image of every winding.
+5. **Snap to the papyrus.** Each sheet moves by up to 5 voxels to where the CT looks like the middle of a sheet.
+6. **Lay it flat.** Every winding gets a grid with as little stretch as possible, so that the papyrus lies straight, and a picture of it. The sheet itself does not move.
+   [More](docs/path.md#5-flat-segments-of-the-whole-scroll)
 
 Neighbouring windows share a 3 mm overlap. The next window takes over the winding numbers found there, so a whole scroll gets one
 numbering. Plain fits of neighbouring windows do not fit together: in the overlaps of PHerc1451 they put the same winding on the same sheet on at most

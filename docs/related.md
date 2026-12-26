@@ -2,6 +2,11 @@
 
 The public unrolls we compare with are by GreenTomato5, ufsm, [AndreasHad04](https://github.com/AndreasHad04/pherc139-unrolled) and sheetwalk.
 
+**The team's own solver.** [vc_wgraph](https://github.com/ScrollPrize/villa/blob/main/vesuvius/docs/wgraph-quickstart.md) in villa solves one winding graph for the fibres of a whole scan: it reads millions of traced
+fibres, finds which run side by side and which cross, and gives every fibre a winding number (an L1 solve) and a place on the flat sheet. Its documentation shows one volume with 3.5 million fibres in about 69 minutes on a machine with 32 processor workers
+and a graphics card with 32 GB reserved. Ours is the same kind of solve, for a different start: a villa spiral fit that is already there. It needs no fibre tracing of the whole scan and no graphics card, and it writes the repaired sheets.
+We have not compared the two.
+
 **Earlier work on the same idea.** [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts (November, MIT) solved whole winding
 numbers exactly before us: from the surface tracks alone, without a fit, and it writes one surface per winding.
 [vc-fold-repair](https://github.com/matticusfinch/vc-fold-repair) by matticusfinch (October, MIT) repaired finished villa fits before us: in the folded parts of Scroll 1 it moves the
@@ -28,7 +33,7 @@ Ours starts from the villa fit you have and gives it back repaired.
 Tools for single segments: [layercount](https://github.com/arandomhooman/layercount) numbers all sheets around one click and lays the clicked one flat, [layerslip](https://github.com/cwklurks/layerslip) finds and undoes sheet switches, [turnsplice](https://github.com/NunoPais04/turnsplice)
 puts the right piece of the neighbouring segment where one has changed sheets, [herculaneum-first-pass-sheets](https://github.com/ArcheyChen/herculaneum-first-pass-sheets) has sheetwalk's windings of eight more scrolls and a tool to repair the places where such a sheet jumps, [papyrus-ridge-tracer](https://github.com/waleed2247/papyrus-ridge-tracer) repairs GrowPatch patches just past a checked edge where two tracers disagree, [sheet-guard](https://github.com/archie-fox/sheet-guard)
 repairs tifxyz segments, and [SheetSnap](https://github.com/Ranashubham19/vesuvius-sheetsnap) moves a finished mesh onto the papyrus
-without letting it cross itself, the same kind of step as our last one.
+without letting it cross itself, the same kind of step as our snapping. [tifxyz-remesh](https://github.com/SCDO-MEL/tifxyz-remesh) by SCDO-MEL (26 December) gives a tifxyz segment an even grid with an as-rigid-as-possible layout. Our `flatten` does the same with the same known method, and theirs was out first.
 [REFINA](https://github.com/abrahambohorquez/refina-vesuvius) by Abraham Bohorquez (26 December) solves that step exactly, as one minimum cut, and tested it on two scrolls we have never worked on: the share of ATLAS-15k points within 2 voxels of the surface
 goes from 40.4 to 57.5 % on PHerc1203 and from 37.8 to 55.0 % on PHerc1218. It leaves the winding numbers as they are, takes any tifxyz and could therefore also run on repaired sheets; we have not tried that.
 

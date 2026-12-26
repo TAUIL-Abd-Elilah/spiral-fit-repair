@@ -2,11 +2,15 @@
 
 init CHECKPOINT TRACKS VILLA JOB.json     write the job file of a finished villa fit
     --ct URL_OR_FOLDER --scroll NAME --fibres FIBRES.npz     when they cannot be read from the fit
-run JOB.json                 solve, build the corrected sheets, snap them onto the papyrus, write tifxyz segments
+run JOB.json                 solve, build the corrected sheets, snap them onto the papyrus, write flat tifxyz segments and a picture of each
     --only solve|sheets|snap|export     one step (each step also starts by itself when its input is missing)
     --with-fit               also make the sheets of the fit as it is (for comparison)
+    --slices                 segments as version 1.2 wrote them: every row one slice, every column one scroll angle (the papyrus stands slanted)
 join OUT.npz A.npz B.npz ..  one unroll from overlapping windows
-export JOB.json SHEETS.npz OUT_DIR [--support CORRECTED.npz]
+export JOB.json SHEETS.npz OUT_DIR [--support CORRECTED.npz] [--slices]
+flatten SEGMENTS OUT         tifxyz segments of any tool on a flat grid: points one step apart, rows and columns at right angles; the surface stays
+pictures SEGMENTS OUT --ct URL_OR_FOLDER/LEVEL     one flat picture of the papyrus per segment
+    --pixel 16               size of a pixel in voxels of level 0
 lines JOB.json OUT.json      the solved windings as winding annotations for VC3D and for villa's fit
     --height 150 --angle 6   one line every 150 fit voxels and 6 degrees
 direction JOB.json           which way the scroll is wound, CW or ACW, from rays and tracks alone: villa's fit has to be told (1 to 4 minutes)
@@ -21,12 +25,13 @@ test                         self-test of the exact solver"""
 
 import json
 import pickle
+import re
 import sys
 import time
 import numpy as np
 from .job import Job
 
-COMMANDS = "init run join export lines rays refit layers direction example test".split()
+COMMANDS = "init run join export flatten pictures lines rays refit layers direction example test".split()
 t0 = time.time()
 say = lambda *a: print(time.strftime("%H:%M:%S"), *a, f"({time.time() - t0:.0f} s)", flush=True)
 
@@ -167,6 +172,22 @@ def snap_step(job, with_fit=False):
     say("snapped")
 
 
+def picture_step(job):
+    """one picture per segment, 4 fit voxels a pixel, from the next coarser level of the scan when there is one (an eighth of the download)"""
+    from .ct import CT
+    from .pictures import pictures
+
+    m = re.match(r"(.*)/(\d+)/?$", str(job.ct).replace("\\", "/"))
+    if not m:
+        return say("no pictures: the address of the scan does not end in the number of a level")
+    url = f"{m[1]}/{int(m[2]) + 1}"
+    try:
+        CT(url)
+    except Exception:
+        url = f"{m[1]}/{m[2]}"
+    pictures(str(job.path("segments")), str(job.path("pictures")), url, 4 * 2**job.level, job.site, say=say)
+
+
 def main():
     a = sys.argv[1:]
     opt = lambda k: a[a.index(k) + 1] if k in a else None
@@ -174,13 +195,15 @@ def main():
         print(__doc__)
         return
     if a[0] == "test":
-        from . import layers, problem, refit, score, sheets, solver
+        from . import flatten, layers, pictures, problem, refit, score, sheets, solver
 
         solver.self_test()
         problem.self_test()
         sheets.self_test()
         refit.self_test()
         layers.self_test()
+        flatten.self_test()
+        pictures.self_test()
         score.self_test()
     elif a[0] == "example":
         from .example import example
@@ -193,6 +216,15 @@ def main():
         part = tuple(int(v) for v in a[i + 1 : i + 5]) if i else None
         o = layers(a[1], a[2], opt("--ct"), int(opt("--layers") or 28), part, "--inward" in a)
         say(f"{o['shape'][0]} layers of {o['shape'][1]} x {o['shape'][2]} pixels written to {a[2]}")
+    elif a[0] == "flatten":
+        from .flatten import folder
+
+        folder(a[1], a[2], say=say)
+    elif a[0] == "pictures":
+        from .pictures import pictures
+
+        n = pictures(a[1], a[2], opt("--ct"), float(opt("--pixel") or 16), say=say)
+        say(f"{len(n)} pictures written to {a[2]}")
     elif a[0] == "direction":
         from .direction import report
 
@@ -235,6 +267,7 @@ def main():
             job.info,
             support=H.load(sup) if sup else None,
             level=job.level,
+            flat="--slices" not in a,
         )
     elif a[0] == "rays":
         from .refit import before_fit
@@ -275,7 +308,10 @@ def main():
                 job.info,
                 support=H.load(job.path("sheets.npz")),
                 level=job.level,
+                flat="--slices" not in a,
             )
+            say("segments written")
+            picture_step(job)
             say("done")
 
 

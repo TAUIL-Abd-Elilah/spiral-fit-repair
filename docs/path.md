@@ -83,8 +83,8 @@ python -m spiralrepair init out/RUN/checkpoint_fitted.ckpt tracks/PHerc1451_z090
 python -m spiralrepair run PHerc1451_z09000.json
 ```
 
-In the folder `work` of the job: `segments/` with one tifxyz segment per winding, a flat CT image of each, `support.tif` (how much evidence stands behind every place), and `sheets.npz` / `snapped.npz`, the same
-sheets in one file for the next step. The last part reads 23 GB of the scan from the bucket, unless `ct` in the job names a local copy. [All entries of a job](inputs.md).
+In the folder `work` of the job: `segments/` with one tifxyz segment per winding and `support.tif` (how much evidence stands behind every place), `pictures/` with a flat picture of the papyrus on each, and
+`sheets.npz` / `snapped.npz`, the same sheets in one file for the next step. The last part reads 23 GB of the scan from the bucket and 3 GB of the next coarser level for the pictures, unless `ct` in the job names a local copy. [All entries of a job](inputs.md).
 
 ## 5 Flat segments of the whole scroll
 
@@ -93,7 +93,16 @@ Ours. Windows overlap by 3 mm. Name the neighbour in the job (`neighbour`) and a
 ```
 python -m spiralrepair join PHerc1451.npz work/z01800/snapped.npz work/z03600/snapped.npz work/z06300/snapped.npz work/z09000/snapped.npz work/z11700/snapped.npz
 python -m spiralrepair export PHerc1451_z09000.json PHerc1451.npz PHerc1451_segments
+python -m spiralrepair pictures PHerc1451_segments PHerc1451_pictures \
+    --ct https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1451/volumes/20260319101107-2.399um-0.2m-78keV-masked.zarr/3
 ```
+
+**The segments are laid out flat.** A sheet that is only cut into slices (rows) and scroll angles (columns) lies in the right place, but the papyrus stands slanted on it. Our files up to version 1.2 are like that: on the window above rows and columns are 10 degrees
+off a right angle, 32 in the worst tenth. Now every sheet gets a grid with as little stretch as possible, 2 and 7 degrees there. The sheet itself does not move. It takes half a minute for 70 windings. The method is known ([as rigid as possible](https://igl.ethz.ch/projects/ARAP/arap_web.pdf),
+[here](https://github.com/SCDO-MEL/tifxyz-remesh) as a tool of its own by SCDO-MEL). It also helps the ink model: with the same sheets of PHerc0139 and the same model (step 7), 62.2 % of the letters of known writing stay together on one winding instead of 59.9 %
+(35 places, gain 1.7 to 3.1 points).
+
+For segments that you have already, from version 1.2 or from any other tool, there is `python -m spiralrepair flatten SEGMENTS OUT`.
 
 How right is the result? [Score it](test.md#score-your-own-unroll) on hand-traced fibres.
 

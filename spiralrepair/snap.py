@@ -2,8 +2,7 @@
 
 At every 4th voxel of every winding the CT is read along the outward normal and compared with the mean profile across a sheet, measured at the
 crossings of the winding model (`sheet_profile`). Semi-global matching picks a displacement of -5 .. 5 voxels that follows the papyrus and
-changes smoothly over the sheet. Several unrolls of one window can share the pass. Of the CT only the flat images are stored: the grey values on
-the snapped surface (mean of 3 voxels across it), one image per winding, 4 fit voxels (38 um) a pixel, laid out like the segments.
+changes smoothly over the sheet. Several unrolls of one window can share the pass. Nothing of the CT is stored.
 """
 
 import json
@@ -12,11 +11,9 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 import numba as nb
 import numpy as np
-import tifffile
 from scipy.ndimage import gaussian_filter1d, map_coordinates
 from .ct import CT
 from .geometry import TW, axis
-from .segments import layout
 from .sheets import Flat
 
 CH, RNG, P1, P2, PRIOR, S0, STEP, OV, MR, NT = 128, 5, 0.3, 1.0, 0.05, 10.0, 4, 16, 24, 2160
@@ -176,8 +173,7 @@ def _at(H, x):
 
 
 class _Unroll:  # one set of sheets on its way through the layers of the CT
-    def __init__(s, U, z, out, zz, down=None):
-        s.down = down
+    def __init__(s, U, z, out, zz):
         s.m = m = Flat(U, z, 1.0)
         s.out, s.zz = str(out), zz
         s.t = {}
@@ -197,7 +193,6 @@ class _Unroll:  # one set of sheets on its way through the layers of the CT
         s.base = s.done = s.end = 0
         s.tmp = s.out + ".tmp.npy"
         s.R = np.lib.format.open_memmap(s.tmp, "w+", np.uint16, (s.n, len(zz), NT))
-        s.flat = {k: np.zeros((len(zz), len(t)), np.uint8) for k, t in s.t.items()}
 
     def add(s, i):  # room for the rows of a new layer
         assert i[0] == s.end
@@ -238,7 +233,6 @@ class _Unroll:  # one set of sheets on its way through the layers of the CT
         A = s.A[k][s.done - s.base : stop - s.base]
         v0 = H[..., RNG].astype(np.float32)
         v1 = _at(H, d + RNG)
-        s.flat[k][s.done : stop] = (v1 + _at(H, d + RNG - 1) + _at(H, d + RNG + 1)) / 3 + 0.5
         g = v0 > 0
         s.cnt[k] += (g.sum(), (g & (v0 > T0)).sum(), (g & (v1 > T0)).sum(), np.abs(d).sum())
         zz = s.zz[s.done : stop]
@@ -265,11 +259,6 @@ class _Unroll:  # one set of sheets on its way through the layers of the CT
         R = np.where(ok, np.maximum.accumulate(R, 0), 0).astype(np.uint16)
         np.savez(s.out, r16=R, kmin=s.m.kmin, sense=s.m.sense, nt=NT, dz=STEP, z0=int(s.zz[0]))
         os.remove(s.tmp)
-        d = s.out.removesuffix(".npz") + "_flat"
-        os.makedirs(d, exist_ok=True)
-        for k, v in s.flat.items():
-            v = v[layout(s.m.sense, s.down)]
-            tifffile.imwrite(f"{d}/w{k:03d}.tif", np.ascontiguousarray(v), photometric="minisblack", compression="zlib")
         c = np.array(list(s.cnt.values())).sum(0)
         res = dict(
             on_papyrus_before=round(c[1] / c[0], 4),
@@ -343,7 +332,7 @@ def snap(job, U, profile, threshold, sheets, threads=6, fetch=48):
     t0 = time.time()
     win = job.z
     zz = np.arange(win[0], win[1] + 0.1, STEP)
-    J = [_Unroll(U, z, o, zz, job.info.get("z_top_to_bottom")) for z, o in sheets]
+    J = [_Unroll(U, z, o, zz) for z, o in sheets]
     rm = max(np.nanpercentile(v[0], 99.9) for j in J for v in j.m.W.values()) + 24
     ex = ThreadPoolExecutor(fetch)
     wk = ThreadPoolExecutor(threads)

@@ -1,6 +1,7 @@
 """Sheets as tifxyz segments, the format VC3D and villa's tools read: one folder per winding with x.tif, y.tif, z.tif (level-0 voxels) and meta.json.
 support.tif, on the same grid, says how much evidence stands behind each place: votes of the solved points for the sheet running there, 0 = none.
 The grids have the layout of villa's own exports (spiral-fitting/surface_orientation.py): outermost end in column 0, top of the scroll in row 0.
+Every sheet is laid out flat (flatten.py): neighbouring points are one step apart and rows and columns meet at right angles.
 """
 
 import csv
@@ -8,8 +9,11 @@ import json
 import os
 import uuid
 import warnings
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import tifffile
+from .flatten import places, take
 from .sheets import Flat, radii
 
 
@@ -91,11 +95,12 @@ def surface(G, ok):
     return float(half(b - a, c - a) + half(b - d, c - d))
 
 
-def write(U, sheets, out, info=None, step=20, sm=1.0, ks=None, support=None, level=2):
+def write(U, sheets, out, info=None, step=20, sm=1.0, ks=None, support=None, level=2, flat=True, threads=4):
     """step: grid spacing in quarter fit voxels (2.4 um), in height and along the winding. level: zarr level of the scan at which the fit works.
     info: name of the scroll and volume, voxel size in um.
     support: corrected sheets before snapping (they hold the votes); then only windings with evidence are written, and they are cut where
     the papyrus ends
+    flat: lay every sheet out flat. Without it every row is one slice and every column one scroll angle, and the papyrus stands slanted
     """
     info = {
         "scroll": "scroll",
@@ -114,37 +119,30 @@ def write(U, sheets, out, info=None, step=20, sm=1.0, ks=None, support=None, lev
     down = info.get("z_top_to_bottom")
     lay = layout(int(sheets["sense"]), down)
     os.makedirs(out, exist_ok=True)
-    rows = []
-    for k, m in flats(U, sheets, sm, ks, end):
-        th = m.W[k][1]
-        n = max(2, int(round(len(th) / (step / 4))))
-        t = np.interp((np.arange(n) + 0.5) * len(th) / n - 0.5, np.arange(len(th)), th)
-        P, _ = m.points(k, zz, t)
-        G = P * fine
+
+    def one(k, G, v):
+        """one winding: points (nan = no sheet), votes"""
+        if flat and min(G.shape[:2]) > 16:
+            P = places(G, step * fine / 4)
+            G, v = take(G, P[..., 0], P[..., 1]), v if v is None else take(v, P[..., 0], P[..., 1], near=True)
         ok = np.isfinite(G).all(-1)
-        if not ok.any():
-            continue
-        G = np.where(ok[..., None], np.round(G * 32 / fine) * fine / 32, -1.0).astype(np.float32)[
-            lay
-        ]  # steps of 0.3 um: smaller files
-        ok = ok[lay]
+        G = np.where(ok[..., None], np.round(G * 32 / fine) * fine / 32, -1.0).astype(np.float32)  # steps of 0.3 um: smaller files
         name = f"w{k:03d}"
         d = f"{out}/{name}"
         os.makedirs(d, exist_ok=True)
         for i, c in enumerate("xyz"):
             tifffile.imwrite(f"{d}/{c}.tif", G[..., i], photometric="minisblack", compression="zlib")
         have = ""
-        if support is not None and "sup" in support:
-            v = np.where(ok, _support(support, k, zz, t)[lay], 0).astype(np.float32)
+        if v is not None:
+            v = np.where(ok, v, 0).astype(np.float32)
             tifffile.imwrite(f"{d}/support.tif", v, photometric="minisblack", compression="zlib")
             have = round(float((v[ok] > 0).mean()), 2)
         A = surface(G, ok)
-        v = G[ok]
         cm2 = A * info["voxel_um"] ** 2 / 1e8
         json.dump(
             {
                 "scale": [4 / fine / step, 4 / fine / step],
-                "bbox": [v.min(0).tolist(), v.max(0).tolist()],
+                "bbox": [G[ok].min(0).tolist(), G[ok].max(0).tolist()],
                 "area_vx2": int(A),
                 "area_cm2": cm2,
                 "format": "tifxyz",
@@ -153,13 +151,29 @@ def write(U, sheets, out, info=None, step=20, sm=1.0, ks=None, support=None, lev
                 "name": f"{info['scroll']} {name}",
                 "volume": info["volume"],
                 "winding": int(k),
+                "grid": "flat" if flat else "slices and scroll angles",
                 "grid_orientation": {"z_direction_is_top_to_bottom": down},
                 "source": info["source"],
             },
             open(f"{d}/meta.json", "w"),
             indent=1,
         )
-        rows.append((k, name, G.shape[0], n, have, round(cm2, 2)))
+        return k, name, *G.shape[:2], have, round(cm2, 2)
+
+    rows, busy = [], deque()
+    with ThreadPoolExecutor(threads) as pool:
+        for k, m in flats(U, sheets, sm, ks, end):
+            th = m.W[k][1]
+            n = max(2, int(round(len(th) / (step / 4))))
+            t = np.interp((np.arange(n) + 0.5) * len(th) / n - 0.5, np.arange(len(th)), th)
+            G = m.points(k, zz, t)[0] * fine
+            if not np.isfinite(G).all(-1).any():
+                continue
+            v = _support(support, k, zz, t)[lay] if support is not None and "sup" in support else None
+            busy.append(pool.submit(one, k, np.asarray(G, np.float64)[lay], v))
+            if len(busy) > 2 * threads:  # so that not all windings wait in memory
+                rows.append(busy.popleft().result())
+        rows += [b.result() for b in busy]
     with open(f"{out}/windings.csv", "w", newline="") as o:
         w = csv.writer(o)
         w.writerow(("winding_inner_to_outer", "folder", "rows", "cols", "share_with_support", "area_cm2"))
