@@ -12,7 +12,7 @@ voxels unless said otherwise.
 | `sense` | +1 or -1: does the winding number go up or down when the sheet passes the scroll angle -pi / +pi? +1 on PHerc1451, -1 on PHerc0139. `init` takes it from the fit. On a new scroll `python -m spiralrepair direction my_job.json` finds it from the rays and tracks ([how](path.md#2-evidence-for-the-fit)). Versions before 25 December 2026 read fits with -1 wrongly |
 | `umbilicus` | villa's `umbilicus.json` |
 | `checkpoint` | `checkpoint_fitted.ckpt` of the finished spiral fit |
-| `villa` | a villa checkout; the fit is read with its own `spiral-fitting` code (tested at commit 3f7e0de5) |
+| `villa` | a villa checkout; the fit is read with its own `spiral-fitting` code (tested at commit 3f7e0de5; read with the code of 24 December, 61a1a0b, the same fit gives the same numbers) |
 | `fit_grid` | instead of `checkpoint` and `villa`: the winding of the fit on a grid, an `.npz` with `V` (radius, height, scroll angle; the angle runs from -pi to +pi, cell centres), `r0`, `dr`, `z0`, `dz` in fit voxels and, if `V` holds whole numbers, `unit`. The example uses it. `run` writes such a grid as `work/fit_volume.npz` |
 | `site` | optional: folder with villa's built native modules, if they are not installed |
 | `rays` | the winding-inference store the fit reads (sheet crossings along rays) |

@@ -528,9 +528,17 @@ letters that a public ink map shows stand upright ([picture](../images/PHerc1451
 - Feeding the automatic traces to the fit on top of the winding model's rays.
 - Giving villa's own fit fewer rays where the sheets are pressed together, with the right number of windings: it still counts 32 where 35 are right
   (PHerc0139, slices 5300–8300, one fit). The same weighting repairs the count in our solve.
+- Adding patches to villa's own fit with our rays (PHerc0139, slices 10700–13700, one fit, 12,427 patches). We cut the patches from our own repaired sheets, so this fit was given our result.
+  Within a quarter winding it keeps 32.7 % of the hand-traced fibre length, more than with our rays alone (28.7 %) but no more than villa's usual fit (32.8 %); within 42 µm of its sheet 43.8 %, 40.4 % and 40.7 %. At the outside it is
+  still 12 windings behind sheetwalk's count (usual fit 21, rays alone 9, the repair itself 5). Our rule asked for a gain over both fits.
 - Starting from another public unroll instead of the fit, or averaging ours with it: no better than ours alone. (Both tried with version 1.1.)
 - A second round on the three lowest windows of PHerc0139: villa's fit again with our solved rays, then the repair again. The outermost winding then lies 4.5, 8.9 and 12.8 windings behind sheetwalk's count
   instead of 4.8, 10.2 and 13.7 (the usual fit: 21.0, 28.5 and 46.2). We had set 3 windings as the least gain for making new files, so the released files stay as they are.
+- Solving the windings from the winding model alone, on small cubes of its output instead of its rays, without surface tracks and without a fit. On PHercMANB (slices 4200–7200, 734 m
+  of automatic traces) 57.7 % of the length lies within a quarter winding and 45.7 % within 42 µm of its sheet, against 58.1 % and 45.9 % with version 1.2. No better, but the solve
+  takes half a minute instead of 17.
+- Giving the surface tracks less weight when the sheets are built. On a small part of PHerc1451 it added 0.9 points within a quarter winding and 1.2 points within 42 µm; our rule asked for
+  1.5 points at both.
 - Extra evidence from the CT step across a sheet, refitting in small patches, and fitting again with only the higher winding count, without the solved rays (PHercMANB).
 
 ## Score your own unroll
