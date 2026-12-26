@@ -2,7 +2,7 @@
 name: quick start
 on:
   push:
-    branches: [main, try-linux]
+    branches: [main]
     paths: ["spiralrepair/**", requirements.txt, .github/workflows/quick-start.yml]
   workflow_dispatch:
 permissions:

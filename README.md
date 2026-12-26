@@ -1,5 +1,7 @@
 # spiral-fit-repair
 
+[![quick start](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/workflows/quick-start.yml/badge.svg)](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/workflows/quick-start.yml)
+
 **Repairs the villa spiral fit you already have.** Where the sheets of a scroll are pressed together, the fit loses windings. This tool finds most of
 them again, moves the sheets onto the papyrus and writes one flat segment per winding for VC3D. It works on the inputs your fit already has: no training,
 no labels, no hand work.
@@ -85,7 +87,7 @@ pip install -r requirements.txt
 python -m spiralrepair example
 ```
 
-We tested this in an empty folder with a fresh Python 3.13 on Windows: 25 seconds to clone, 113 to install, 267 for the example with its download, 2.4 GB of memory. This is what should come out:
+We tested this in an empty folder with a fresh Python 3.13 on Windows: 25 seconds to clone, 113 to install, 267 for the example with its download, 2.4 GB of memory. GitHub runs the same lines on [Linux, Windows and Mac](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/workflows/quick-start.yml) whenever the code changes. This is what should come out:
 
 ```
                   on one winding    within 42 um   sheets on the line of the picture

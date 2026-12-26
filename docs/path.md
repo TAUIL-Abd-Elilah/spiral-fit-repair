@@ -9,7 +9,7 @@ One script does [all steps with one command](#all-steps-with-one-command).
 | [1 Scan](#1-scan) | Vesuvius Challenge | – | – |
 | [2 Evidence for the fit](#2-evidence-for-the-fit) | villa, the team's model, LynnHenry's recipe, our script | 10 min and 1.5 h | graphics card |
 | [3 Spiral fit](#3-spiral-fit) | villa | 1 h | graphics card, 7 GB on it |
-| [4 Repair](#4-repair) | **ours** | 20 min | CPU, 9 GB of RAM |
+| [4 Repair](#4-repair) | **ours** | 20 min (an hour or more without a graphics card) | CPU, 9 GB of RAM |
 | [5 Flat segments of the whole scroll](#5-flat-segments-of-the-whole-scroll) | **ours** | minutes | CPU |
 | [6 VC3D](#6-vc3d) | villa | 4 min | – |
 | [7 Ink](#7-ink) | sampling ours, then villa's code with ink models of the team and others | about a minute per cm² | nothing special for a small part, a graphics card for whole windings |
