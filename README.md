@@ -88,7 +88,7 @@ pip install -r requirements.txt
 python -m spiralrepair example
 ```
 
-We tested this in an empty folder with a fresh Python 3.13 on Windows: 25 seconds to clone, 113 to install, 267 for the example with its download, 2.4 GB of memory. GitHub runs the same lines on [Linux and Windows](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/workflows/quick-start.yml) whenever the code changes. On [a Mac](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/runs/51935879623) they passed on 26 December. This is what should come out:
+We tested this in an empty folder with a fresh Python 3.13 on Windows: 25 seconds to clone, 113 to install, 267 for the example with its download, 2.4 GB of memory. GitHub runs the same lines on [Linux and Windows](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/workflows/quick-start.yml) whenever the code changes. On [a Mac](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/runs/51938697913) they passed on 26 December. This is what should come out:
 
 ```
                   on one winding    within 42 um   sheets on the line of the picture
@@ -317,7 +317,8 @@ numbering. Plain fits of neighbouring windows do not fit together: in the overla
 
 [villa](https://github.com/ScrollPrize/villa) (spiral fit, surface tracks, fibre and surface predictions, winding surface model v3), the ray recipe of
 LynnHenry's S4 (MIT) and OR-tools. Solving whole winding numbers exactly was done before us, by Matt Watts in
-[lattice-unroll](https://github.com/mrwatts88/lattice-unroll). What is different here: it starts from the villa fit you have and gives it back repaired,
+[lattice-unroll](https://github.com/mrwatts88/lattice-unroll), and [vc-fold-repair](https://github.com/matticusfinch/vc-fold-repair) by matticusfinch already moved
+the sheets of finished villa fits in folded parts, without changing their numbers. What is different here: it starts from the villa fit you have and gives it back repaired,
 it solves rays, tracks, fibre traces and the fit together, and it is tested on hand-traced fibres. [Related work, tool by tool](docs/related.md).
 
 MIT licence for the code. The segments, flat images and input files on the release page are made from the scans and data of the

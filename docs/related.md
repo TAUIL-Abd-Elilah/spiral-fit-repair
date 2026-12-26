@@ -4,6 +4,9 @@ The public unrolls we compare with are by GreenTomato5, ufsm, [AndreasHad04](htt
 
 **Earlier work on the same idea.** [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts (November, MIT) solved whole winding
 numbers exactly before us: from the surface tracks alone, without a fit, and it writes one surface per winding.
+[vc-fold-repair](https://github.com/matticusfinch/vc-fold-repair) by matticusfinch (October, MIT) repaired finished villa fits before us: in the folded parts of Scroll 1 it moves the
+sheets onto the line of the surface prediction that its winding count picks, and there it cuts the share of badly placed pieces by about 40 %. By its own README it does not change which
+winding a sheet belongs to; that is the part we solve.
 [wraplink](https://github.com/rotem4997/wraplink) by rotem4997 solves winding steps between surface pieces and gives them **to** the fit.
 [winding-field](https://github.com/LimeGS/winding-field) by LimeGS and [HercUnwrap](https://github.com/jimmylomro/hercUNet) by JaimeLomRo go from a
 continuous winding field to sheets instead of fitting a spiral, and AndreasHad04 numbers the tiles of the winding model with minimum
@@ -19,6 +22,8 @@ turns (PHerc0332, PHerc1667 and five sixths of Scroll 1), and also rays, patches
 of the points on hand-traced test lines within a quarter turn, against 60.0 % for the team's best published fit; its rays alone gave no gain there.
 [windvote](https://github.com/Polymindefinitivo/windvote) by Polymindefinitivo (26 December) gives every place a winding number by an exact vote of the winding maps and fibres, on two processor cores, lays the whole sheet of
 PHerc0332 and PHerc1667 flat, writes rays for villa's fit and lists the places where a mesh changes sheet. On the same lines of PHerc0332 it brings 65.3 % of the points within a quarter turn; its README says that part of it was tuned on them.
+[vesuvius-wraps](https://github.com/axquiles/vesuvius-wraps) by axquiles (25 December) numbers every line of the surface prediction in one solution for the whole scroll and writes the winding
+store for villa's fit from it; on 3,072 slices of Scroll 1, 93.1 % of the neighbouring sheets that people counted come out one apart.
 Ours starts from the villa fit you have and gives it back repaired.
 Tools for single segments: [layercount](https://github.com/arandomhooman/layercount) numbers all sheets around one click and lays the clicked one flat, [layerslip](https://github.com/cwklurks/layerslip) finds and undoes sheet switches, [turnsplice](https://github.com/NunoPais04/turnsplice)
 puts the right piece of the neighbouring segment where one has changed sheets, [herculaneum-first-pass-sheets](https://github.com/ArcheyChen/herculaneum-first-pass-sheets) has sheetwalk's windings of eight more scrolls and a tool to repair the places where such a sheet jumps, [papyrus-ridge-tracer](https://github.com/waleed2247/papyrus-ridge-tracer) repairs GrowPatch patches just past a checked edge where two tracers disagree, [sheet-guard](https://github.com/archie-fox/sheet-guard)
