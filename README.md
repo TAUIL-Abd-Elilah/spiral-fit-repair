@@ -11,6 +11,8 @@ no labels, no hand work.
   [Look at them in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/) · [download the segments and flat images](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) · [how to open them](#open-a-whole-scroll-in-vc3d)
 - **[Score any unroll](#two-ways-to-use-it),** made with any tool, on hand-traced fibres. Two other projects publish numbers from this scorer:
   [AndreasHad04](https://github.com/AndreasHad04/voluta-pherc1451) and [sheetwalk](https://github.com/musicowololo-source/sheetwalk#how-right-is-it).
+- **[Places to test a tracer on](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/):** 11,006 places in the scans where two unrolls of a scroll go to different sheets.
+  [papyrus-ridge-tracer](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/production/transfer/divergence/ct_route) by AnonymousCat already uses both lists.
 
 | PHerc0139, slices 900–16250: 116 windings, 9.9 m | PHerc1451: 69 windings, 3.7 m |
 |---|---|
