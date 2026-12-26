@@ -604,6 +604,9 @@ The table gives the outermost three windings with at least 200 places; − means
 - **On PHerc1451 the two other counts agree** (at most one winding apart at 93 to 97 % of the places), although one uses the winding model and the other does not. So what we are missing there is most likely our mistake.
 - **On PHerc0139 they do not.** From about our winding 73 on, sheetwalk's numbers and ours are both higher than AndreasHad04's, first by one, further out by up to 5. jury leaves 96 % of his numbers as they are. As far as we know nobody has counted these windings by hand: the team's published segments end at our winding 67.
 - His unrolls use the same winding model as ours, so they are no independent witness for mistakes of that model.
+- sheetwalk's author looked for the reason of its drift the same evening and comes to the same end: beyond w059 nobody can tell which count is right until people have marked something there ([docs/drift.md](https://github.com/musicowololo-source/sheetwalk/blob/main/docs/drift.md)).
+- **We tried hand-traced fibres for that, and it did not work.** Once around along a fibre is exactly one winding, and people traced about 110 turns beyond w059 on which all four unrolls have a number. But most of these fibres change by half a winding or more between their two ends, in every unroll,
+  and villa's fit, which we know loses windings, did not come out below zero. We had set that as the control, so the reading says nothing about any count.
 
 **jury's own check** uses pairs of points on the segments that the team has finished, and counts a pair without an answer as wrong. Right number of windings between points side by side: ours 63.8 %, sheetwalk 64.8 %, AndreasHad04 66.2 %, turncount 45.5 %, the four joined 67.1 %.
 On ten windings corrected with [layerslip](https://github.com/cwklurks/layerslip): 77.0, 77.7, 80.1, 68.9 and 80.8 %. Ours is third of the four.
