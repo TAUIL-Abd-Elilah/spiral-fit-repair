@@ -1,139 +1,219 @@
 # spiral-fit-repair
 
-> **Correction, 25 December.** Up to version 1.1 this tool misread the spiral fit of scrolls that are wound the other way round
-> (`z_direction_is_top_to_bottom: true` in the team's catalogue). Of the scrolls on this page that is only PHerc0139: half of its fit was
-> read one winding off, so the fit looked worse than it is and our gain on it (36 → 46 %) came out **too large**. The code is fixed. All
-> PHerc0139 numbers and pictures below are being made again; please do not use them until this note is gone. PHerc1451 and
-> PHercMANB are not affected: the fixed code reads those fits exactly as before.
+**The step between villa's spiral fit and flat segments you can open in VC3D.** Where the sheets of a scroll are pressed together, the fit loses windings. This tool
+finds most of them again, moves the sheets onto the papyrus and writes one segment per winding. It works on the inputs your fit already has:
+no training, no labels, no hand work. [The whole path](#the-whole-path), from the scan to the ink, is below: which parts are ours, which are not, and what to run.
 
-**Use this after a villa spiral fit.** It finds where the fit runs on the wrong winding, corrects it, moves the sheets onto the
-papyrus and writes tifxyz segments you can open in VC3D. It needs only the inputs you already fitted with: no training, no labels, no
-hand work. A 3 cm tall window takes about 15 minutes when the CT is on your disk.
+| PHerc0139, slices 900–16250: 116 windings, 9.9 m | PHerc1451: 69 windings, 3.7 m |
+|---|---|
+| ![PHerc0139 unrolled, windings side by side, outermost first](images/PHerc0139_whole.jpg) | ![PHerc1451 unrolled, windings side by side, outermost first](images/PHerc1451_whole.jpg) |
 
-**Ready to use: all of PHerc1451.** 64 windings, 12.6 cm tall, 4,956 cm², one winding numbering for the whole scroll.
-[Look at it in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/) · [Download the segments and flat images](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases)
+**Two whole scrolls, ready to open in VC3D:** PHerc1451 (69 windings, 12.6 cm tall, 4,893 cm²) **and all of PHerc0139** (116 windings, 17.6 cm tall, 15,269 cm²).
+[Look at them in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/) · [download the segments and flat images](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) · [how to open them](#open-a-whole-scroll-in-vc3d)
 
-![All of PHerc1451 unrolled, windings side by side, outermost first](images/PHerc1451_whole.jpg)
+> **Known fault: PHerc0139 still has wrong winding numbers on slices 10700–19200.** There it still counts too few windings. Compared with sheetwalk's count the outermost winding is 5 numbers behind on slices 10700–13700, 10 on 13400–16400 and 14 on 16100–19200
+> (villa's fit: 21, 28 and 46). The sheets themselves are there and can be opened, but do not rely on their numbers. Slices 16250–19200 are a separate set with numbers of their own.
 
-All 64 windings side by side, outermost first, top of the scroll up. The long crack runs on from winding to winding.
+## The whole path
 
-## Lines of writing stay together
+| | Step | Whose | Command |
+|---|---|---|---|
+| 1 | **Scan** and surface prediction | Vesuvius Challenge | nothing to run, it is [public data](https://scrollprize.org/data) |
+| 2 | **Evidence for the fit:** surface tracks | villa | `python extract_surface_tracks.py --predictions SURFACE.zarr/0 --out NAME.dbm --z-min 9000 --z-max 12000` |
+| | crossings of the winding model along rays | model: the team<br>recipe: LynnHenry's S4<br>script: ours | `python -m kfit.winding PHerc1451 WORK --data DATA --villa-wsm path/to/villa` in [fibre-fit](https://github.com/TAUIL-Abd-Elilah/fibre-fit) |
+| 3 | **Spiral fit** | villa | `python fit_spiral.py --inputs inputs.json --object-store SCROLL.vcobj` |
+| 4 | **Repair:** find the lost windings, move the sheets onto the papyrus | **ours** | `python -m spiralrepair init checkpoint_fitted.ckpt NAME.dbm path/to/villa my_job.json`<br>`python -m spiralrepair run my_job.json` |
+| 5 | **Flat segments:** one per winding, for the whole scroll | **ours**, in villa's tifxyz format | written by `run`; windows put together with `python -m spiralrepair join` and `export` |
+| 6 | **VC3D** | villa | `vc_object_ingest --db SCROLL.vcobj --surface SEGMENTS …` |
+| 7 | **Ink** | villa's code, ink models of the team and others | `vc_render_tifxyz …`, then `python -m vesuvius.ink_detection.inference.infer …` |
 
-![One place of PHerc0139 on the team's segment, on the spiral fit and on the repaired fit](images/letters_w045.jpg)
+Every command in full, what goes in, what comes out and how long it takes: [docs/path.md](docs/path.md). Between 2 and 3 our command `rays` can correct the
+winding numbers first, so that villa's own fit starts with [better input](#better-input-for-villas-own-fit).
 
-6 cm of PHerc0139 (the team's segment w045) as one public ink model shows it on three surfaces. Pink: here the surface lies on
-another sheet than the segment. The fit leaves the sheet at both ends and the lines break off. After the repair they run on.
+## Try it in 5 minutes
 
-This is more than one good example: we counted the writing on all 35 segments the team has in this part of the scroll (slices 5320–7480).
+A small piece of PHerc1451 (600 slices, 5.8 mm). It needs Python and one download of 78 MB, no villa and no graphics card:
 
-| Surface | letters shown | letters shown and together |
-|---|---|---|
-| The team's segments (the most this ink model can show) | 78.7 % | 78.2 % |
-| **Fit + repair** | **64.8 %** | **57.4 %** |
-| Fit as it is | 63.9 % | 51.6 % |
-| Repaired fit, one winding further out (control) | 22.8 % | 20.0 % |
+```
+git clone https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair
+cd spiral-fit-repair
+pip install -r requirements.txt
+python -m spiralrepair example
+```
 
-The repair keeps 5.8 points more of the writing together than the fit alone (95 % range 2.8 to 8.1, whole segments drawn again). The team's own segments stay well ahead; the letters counted are the ones found on them.
+We tested this in an empty folder with a fresh Python 3.13 on Windows: 91 seconds to install, 201 seconds to run, 2.4 GB of memory. This is what should come out:
 
-- We chose the example because its lines are clear in the team's own map. [The same picture for all 35 segments](images/letters_all.jpg),
-  good and bad: the 6 cm with the most ink of each. In these pictures the repaired fit lies on the team's sheet in 65 % of the area,
-  the fit alone in 43 %. It is better in 30 of them and worse in 2.
-- "Together" means: letters on the one winding that carries most of a 10 × 10 mm square. Letters that jump to another sheet are lost
-  to a reader.
-- The ink model is [Argus V3](https://huggingface.co/ruiconte/argus-v3), chosen on the team's segments before it saw any sheet of ours. It was
-  trained on parts of this scroll, so it shows where a surface lies on known writing. It is not a new reading.
+```
+                  on one winding    within 42 um   sheets on the line of the picture
+villa's fit                35.6%           40.4%                                  18
+fit + repair               40.1%           47.4%                                  21
+```
 
-## Does it help?
+*On one winding* is the share of the length of 148 hand-traced fibres that stays on one winding. The repair does not read these fibres, but we looked at some of them while we chose its settings, so this is an example and not a test. The folder `example` then holds
+the segments for VC3D and this picture:
 
-The test uses hand-traced papyrus fibres that no step has seen. A fibre lies in one sheet, so a correct unroll keeps all of it on
-one winding.
+![A cut through PHerc1451 with the sheets of villa's fit on the left and of the repaired fit on the right](images/example.jpg)
+
+Left villa's fit, right the repaired fit. Between the same two edges the fit has 18 sheets and the repair 21. The example leaves out the last step, which pulls the sheets
+onto the papyrus, because that step reads the scan.
+
+## Two ways to use it
+
+**1. Repair your own villa fit.** You need the checkpoint, the surface tracks and a villa checkout:
+
+```
+python -m spiralrepair init checkpoint_fitted.ckpt tracks.dbm path/to/villa my_job.json
+python -m spiralrepair run my_job.json                    # solve, sheets, snapping, tifxyz
+```
+
+`init` reads the rest from the checkpoint. The fit must have used rays of the winding model (step 2 above, for example
+[LynnHenry's S4 recipe](https://huggingface.co/LynnHenry/s4-spiral-fit-PHerc0125)). If a result looks wrong, open an issue with the job file and what the tool
+printed. [Memory, time and all settings](#run-it-on-a-whole-scroll).
+
+**2. Score any unroll,** made with any tool. Give it the tifxyz segments, one folder per winding, and hand-traced fibres. It says how much of the fibre length stays on one
+winding, and how much lies within 42 µm of the sheet:
+
+```
+python -m spiralrepair.score FIBRES.vcobj umbilicus.json 9000 12000 mine=path/to/my_segments other=path/to/other_segments
+```
+
+The fibres are the team's, [on the data server](https://dl.ash2txt.org/other/annotators/fibers_db/), the umbilicus files lie in [umbilicus/](umbilicus). Try it on the result of the example:
+`python -m spiralrepair.score example/hand_fibres.npz umbilicus/PHerc1451.json 10200 10800 mine=example/work/segments`. [What you need and what the numbers mean](docs/test.md#score-your-own-unroll).
+
+AndreasHad04 scores his unrolls of [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451),
+[PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled) and [Paris 4](https://github.com/AndreasHad04/voluta-paris4) this way. He uses the scorer, not the repair: his unrolls are his own work.
+
+> **Correction (26 December, version 1.2).** The PHerc0139 numbers we showed before 25 December (36 → 46 %) were wrong: the tool misread the fit of
+> scrolls that are wound the other way round. It is fixed, every window has been solved and measured again, and this page shows only the new numbers
+> ([what happened](docs/test.md#a-second-mistake-we-read-the-fit-of-pherc0139-wrongly)).
+
+## villa's fits lose windings
+
+![How far the winding numbers of villa's fit and of the repaired fit drift away from sheetwalk's, from the centre outwards](images/drift.png)
+
+**Two independent methods find the same missing windings.** [sheetwalk](https://github.com/musicowololo-source/sheetwalk) is a public unroll by another
+author, made without a spiral fit and without the winding model. Compared with its numbers, villa's fit falls further behind the
+further out you go: by 6 to 11 windings at the outside of PHerc1451 and by 15 to 46 at the outside of PHerc0139, depending on the height. After the repair the two agree within 4 windings on all of PHerc1451 and on slices 900–11000 of PHerc0139. On the lower part of PHerc0139 our unroll is still 5 to 14 windings short.
+Place by place, the repaired unroll and sheetwalk are at most one winding apart on 89 % of PHerc1451 (slices 9000–12000) and 94 % of PHerc0139 (slices 900–5600), villa's fit on 24 % and 25 %. (The curve of PHerc0139 is from slices 8000–11000, where sheetwalk's count helped us to choose one setting. PHerc1451 is independent.)
+
+**The team's own segments say the same.** We drew lines outwards from one published segment of PHerc0139 to another and counted the windings
+that each unroll has on the way:
+
+| PHerc0139 | windings on the segments | villa's fit | **fit + repair** | sheetwalk |
+|---|---|---|---|---|
+| w023 to w040, slices 1860–5300 ★ | 17 | 15 (4.6 %) | **17 (95.5 %)** | 17 (92.5 %) |
+| w023 to w059, slices 5320–7480 | 35 | 32 (0.0 %) | **35 (90.7 %)** | 35 (90.9 %) |
+
+Windings on a typical line and, in brackets, the share of lines with exactly the right number. ★ Clean test: written down first, run once.
+[Every height and stretch](docs/test.md#counting-windings).
+
+![A cut through PHerc0139 where the sheets are pressed together, with the sheets of three unrolls](images/lost_windings.jpg)
+
+One such place (slice 6400, 4 mm wide). On the dashed line the team's segments have 9 windings, villa's fit 6, the repaired fit 9.
+
+Where a scroll is crushed the sheets touch, and two sheets look like one. A fit follows the majority of this evidence and closes the gap.
+The repair solves all winding numbers of a window at once, takes a missed sheet for the more likely mistake, and trusts the evidence
+less the closer the sheets lie. So the places where the sheets can be told apart decide how many there are.
+
+## Does the repair help?
+
+A papyrus fibre lies in one sheet, so a correct unroll keeps all of it on one winding. We test on hand-traced fibres that no step has used:
 
 ![Windings each unroll drifts away from the four longest held-out fibres of PHerc0139](images/fibres_PHerc0139.png)
 
-These are the four longest held-out fibres of PHerc0139, whatever they show. A flat line in the grey band means the unroll stays on the
-fibre's sheet; a jump of one winding means it has changed to a neighbouring sheet. On the first three the repair brings the unroll back
-to the sheet. On the fourth no unroll stays on it. [The same picture for PHerc1451](images/fibres_PHerc1451.png), where the gain is smaller.
+The four longest held-out fibres of PHerc0139, whatever they show ([the same for PHerc1451](images/fibres_PHerc1451.png)). A flat line in the grey band:
+the unroll stays on the fibre's sheet. A jump of one winding: it has changed to a neighbouring sheet. All fibres together, as the share
+of their length that stays within a quarter of a winding:
 
-All fibres together, as the share of their length that stays within a quarter of a winding:
+| Hand fibres | length | fit as it is | **fit + repair** | sheetwalk | AndreasHad04 |
+|---|---|---|---|---|---|
+| PHerc0139, all slices outside our tuning windows ★ | 34.8 m | 31.5 % | **39.6 %** | 46.1 % | 49.6 % |
+| PHerc1451, all slices outside our tuning window | 27.0 m | 33.1 % | **38.4 %** | 37.1 % | 46.1 % |
+| PHercMANB, slices 4200–7200 ★ | 4.7 m | 54.8 % | **55.6 %** | 58.4 % | – |
+| Fibres traced after our settings were fixed, both scrolls | 4.7 m | 39.7 % | **49.9 %** | – | – |
 
-| Hand fibres | length | fit as it is | **fit + repair** | AndreasHad04 | GreenTomato5 | ufsm |
-|---|---|---|---|---|---|---|
-| PHerc1451, slices 9000–12000 | 3.0 m | 30.2 % | **33.7 %** | – | 26.1 % | 16.3 % |
-| PHerc1451, all other slices | 27.0 m | 33.1 % | **36.3 %** | – | 27.6 % | 17.3 % |
-| PHerc0139, slices 8000–11000 | 3.6 m | 36.0 % | **46.2 %** | 42.0 % | – | 17.5 % |
-| PHerc0139, slices 5320–7980 | 8.6 m | 37.6 % | **44.8 %** | 46.3 % | – | 16.7 % |
-| PHerc1451, new fibres | 2.2 m | 40.9 % | **46.7 %** | – | 40.8 % | 22.1 % |
-| PHerc0139, new fibres | 1.8 m | 35.3 % | **49.2 %** | 42.8 % | – | 18.8 % |
-| PHercMANB, slices 7300–10300, version 1.0 | 5.4 m | 51.8 % | **47.5 %** | – | – | – |
+★ Clean test of version 1.2: nobody had opened these fibres before its settings were fixed, and they were scored once. The other two unrolls are public; AndreasHad04 used the hand fibres of PHerc0139 to choose between settings, as he writes. [All rows and all unrolls](docs/test.md#all-rows).
 
-Slices 9000–12000 and 8000–11000: mean of three fits with different seeds; the other rows: one fit. –: no public mesh there. New fibres: traced by the team between 16 and 23 December, first opened when all settings were fixed.
+- **Against the fit it starts from**, the repair helps on both scrolls it was built on: PHerc0139 +8.0 points, 95 % range 6.5 to 9.6, PHerc1451 +5.3 points, 95 % range 3.9 to 6.8.
+- **On PHercMANB, which is pressed much flatter, it cannot be shown to help** at a quarter of a winding (+0.8 points, 95 % range -1.1 to 2.6). Within 42 µm of the fibre's own sheet it is 56.8 % against 51.5 %. Version 1.0 even made that scroll worse; [what went wrong and what we changed](docs/test.md#a-third-scroll).
+- **It is not the best unroll of these scrolls.** sheetwalk and AndreasHad04 are ahead where the table says so. They build a new unroll; this tool gives you back the villa fit you have, with the same windings, ready for villa's tools.
+- [Every number, and how it was measured](docs/test.md). One scorer reads all unrolls the same way (`python -m spiralrepair.score`).
 
-On PHerc1451 and PHerc0139 every repaired unroll is better than every fit it came from (the rows with three fits).
-On the rest of PHerc1451 (all hand fibres outside slices 9000–12000, 27 m) our unroll keeps 36.3 %, the fit as it is 33.1 %, GreenTomato5 27.6 %, ufsm 17.3 %. The repair adds 3.3 points (95 % range 1.9 to 4.7). [sheetwalk](https://github.com/musicowololo-source/sheetwalk), published on the evening of the same day as this version, keeps 37.1 % on the same fibres; the distance to ours can be chance (95 % range of ours minus theirs: -2.0 to +0.5 points).
-PHerc0139 has another good public unroll, [AndreasHad04's](https://github.com/AndreasHad04/pherc139-unrolled): on slices 5320–7980 it keeps 46.3 % of the length and ours 44.8 %, a difference that can be chance (95 % range -5.3 to 1.9 points). It has a sheet on 77 % of that length, ours on 89 %; where it has one, it is the more exact of the two. The repair adds 7.2 points (95 % range 4.0 to 10.2) to the fit there.
-PHercMANB is a third scroll on which nothing was tuned (5.4 m of hand fibres, scored once): there version 1.0 made the fit worse (-4.3 points, 95 % range -6.4 to -2.6). [What went wrong and what we changed](#a-third-scroll-version-10-failed-there).
-On the new fibres together (72 fibres, 4.0 m) the repair adds 9.5 points (95 % range 5.1 to 13.6).
-The gain is an average, not a promise for every place: on PHerc0139, slices 8000–11000, 63 of the 101 fibre pieces got better and 36 worse, on the rest of PHerc1451 348 of 687 better and 314 worse.
+![One place of PHerc0139 on the team's segment, on the spiral fit and on the repaired fit](images/letters_w045.jpg)
 
-- "Fit as it is" is the team's own recipe on the same inputs: rays of the winding surface model v3, surface tracks and the outer
-  shell. So the difference between the first two columns is what the repair adds.
-- No step has used these fibres. All settings were chosen on PHerc1451 between slices 9000 and 12000 with automatic fibre traces, then
-  frozen and used unchanged everywhere else. (One rule was added later, after PHercMANB: see below. It changes none of the other rows.) Only how far a pair of rays can be trusted is measured on each scroll, from its own
-  automatic traces.
-- The rows with three fits use fibres that were put aside before the first fit. The other parts of the two scrolls were scored twice, because our first fits there ran without most of their sheet normals ([both scorings](docs/test.md#a-mistake-in-our-first-fits)).
-- One scorer reads all unrolls the same way (`python -m spiralrepair.score`); the public ones are read in the scan they were made in.
+**Lines of writing stay together better.** 6 cm of PHerc0139 as one public ink model shows it on three surfaces. Pink: the surface lies on another sheet
+than the team's segment. We chose this place because its lines are clear in the team's own map; [here are all 35 segments](images/letters_all.jpg), good and bad.
+The repair keeps 3.8 points more of the writing together than the fit alone (95 % range 1.7 to 6.3, whole segments drawn again). The team's own segments stay well ahead; the letters counted are the ones found on them. [How we counted](docs/test.md#lines-of-writing). It is not a new reading.
 
-**How high can the number go?** Not to 100 %: a fibre lies somewhere between two sheets, and where sheets nearly touch, a small shift
-is already a quarter of a winding. For comparison, the team has published 37 segments of PHerc0139 that hold one winding each
-(w023–w059). This is what they reach on the hand fibres between them, and what the unrolls reach on exactly the same 1.41 m of
-fibre ([how it was measured](docs/test.md)):
+## Run it on a whole scroll
 
-| Length within ... | 0.25 winding | 0.5 | 1 |
-|---|---|---|---|
-| The team's segments, one per winding | 49.9 % | 73.6 % | 90.0 % |
-| **Fit + repair (this tool)** | **60.9 %** | **78.9 %** | **92.4 %** |
-| Spiral fit as it is | 45.7 % | 72.1 % | 92.0 % |
-| AndreasHad04, public | 53.8 % | 74.9 % | 85.2 % |
-| ufsm, public | 19.3 % | 33.5 % | 51.9 % |
+Run the windows one after the other, then join them (`python -m spiralrepair join`) and export (`python -m spiralrepair export`).
+[docs/inputs.md](docs/inputs.md) explains every entry of a job file and how to make each input. The release holds the inputs of all our windows, for example
+`python -m spiralrepair run jobs/PHerc1451_z09000.json`, so every number here can be made again without a GPU, except for the fits themselves.
 
-So on hand fibres the repaired unroll is as good as the team's own segments, for all windings at once and without hand work.
+- **Memory and time:** about 9 GB of RAM for a 3 cm window of PHerc1451 (10 GB for PHerc0139). Everything runs on the CPU except for reading the fit through
+  villa's own code, which uses the graphics card if there is one (2 minutes; without a card about 45 minutes for PHerc1451 and 70 for PHerc0139).
+- **The CT** is read from the public bucket as the jobs are written: about 23 GB for one window of PHerc1451, which took us about 45 minutes. With a local copy
+  (`ct` in the job file) the last step takes about 3.
+- **Automatic fibre traces** are optional. `python -m spiralrepair.fibres` makes them from the published fibre predictions on the CPU. Without them 66 % of the gain is left (PHerc1451, slices 9000–12000, tuning fibres).
+- **Look at the solved numbers:** `python -m spiralrepair lines my_job.json windings.json` writes them as VC3D point collections, 1,200 lines across the sheets, every
+  point with its winding.
+- **Check the installation:** `python -m spiralrepair test` compares the solver with brute force and runs the sheet step on a made-up fit with too few windings.
 
-What each step adds, on the first and third row:
+## Better input for villa's own fit
 
-| | PHerc1451 | PHerc0139 |
-|---|---|---|
-| fit as it is | 30.2 % (30.1–30.3) | 36.0 % (35.4–36.4) |
-| fit + snapping only | 29.5 % (29.5–29.6) | 37.4 % (36.7–37.9) |
-| fit + solved windings, no snapping | 33.3 % (33.1–33.5) | 45.7 % (45.1–46.8) |
-| fit + solved windings + snapping | 33.7 % (33.4–34.1) | 46.2 % (45.7–47.3) |
+You can also give the solved numbers to villa's own fit. villa's code stays as it is: one path and four settings change.
 
-![The same place of PHerc1451 on four unrolls](images/region.jpg)
+**For PHerc1451 and PHerc0139 it is one download.** `PHerc1451_rays_solved.zip` and `PHerc0139_rays_solved.zip` on the
+[release page](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) hold the winding-model rays of all twelve windows with solved numbers. Let
+`winding_inference` in the input manifest of your fit point to them, add the four settings that lie beside them, and run `fit_spiral.py` as usual.
 
-One place of PHerc1451 on four unrolls, with the cut through the sheets below. Two more, taken in the same fixed random order:
-[2](images/region_2.jpg), [3](images/region_3.jpg).
+**For another scroll it is one command, before any fit:**
 
-## A third scroll: version 1.0 failed there
+```
+python -m spiralrepair rays my_job.json better_input
+```
 
-PHercMANB is pressed much flatter than the other two scrolls. We wrote down the settings and the rule, fitted it and ran version 1.0 once.
-The repair made the fit worse: 47.5 % of the fibre length instead of 51.8 % (-4.3 points, 95 % range -6.4 to -2.6).
+It reads the rays of the winding model and the surface tracks, needs no graphics card, and took 9 minutes for a window of PHerc1451. The four settings are
+the number of windings and the first distance between them. They matter: the usual way to count asks for too few windings, for example 57 on the lowest window
+of PHerc0139, where the solve finds 85.
 
-The reason: the winding count we gave the fit (41) was too low for such a flat scroll. The fit ended with 47 windings at its outer edge, the
-solve finds 50. So towards the outside the sheets of the fit were up to five windings off, and version 1.0 could move a sheet by two at most.
+Where a scroll is crushed, fit once as usual and take `refit` instead of `rays`: the first fit still helps the solve there. On one window of PHerc0139 the solve
+without it lost one winding of 108; on PHerc1451 both ways agree on 99.6 % of the rays (80 windings without a fit, 79 with it). [docs/inputs.md](docs/inputs.md#better-input-for-villas-own-fit) explains both.
 
-Version 1.1 lets a sheet move by six windings when more than 10 % of the solved points ask for more than two. In all windows of
-PHerc1451 and PHerc0139 in the tables above it stays at two, so their numbers are the same in both versions. On the same part of PHercMANB version 1.1 keeps 54.7 %. We knew
-these fibres by then, so this shows that the reason was right; it is not a test.
+| PHerc0139, slices 5300–8300, one fit each | windings from w023 to w059 | lines with the right number (35) | hand fibres kept, quarter winding | within 42 µm |
+|---|---|---|---|---|
+| villa's fit | 32 | 0 % | 35 % | 42 % |
+| with our rays | 34 | 11 % | 40 % | 51 % |
+| with our rays and lines | 35 | 73 % | 27 % | 37 % |
+| villa's fit + repair (this tool, no second fit) | **35** | **91 %** | **48 %** | **58 %** |
 
-A real test on another part of this scroll, which we have not opened yet, is running. Its result will stand here, whatever it is.
+With our rays villa's fit finds 34 of the 35 windings, where it found 32, and on this window it also follows the hand fibres better (40 % of their length kept instead of 35 %). On a second window (slices 8000–11000, read on the fibres we develop with) most of the lost windings come back as well: at winding 114 villa's fit is 12 behind sheetwalk's count, with our rays 4. But there the fibres stay about where they were (35 % and 34 % within a quarter of a winding, 43 % and 44 % within 42 µm). So expect the count to get better, and do not count on more than that.
+
+With our winding lines on top (`refit` writes them too) the count is right (35), but the strong pull of the lines costs exactness (27 %). Take them only where the number of windings is what you need. For segments, take the repaired unroll: it is the best of them on every measure. [All numbers](docs/test.md#villas-own-fit-with-the-solved-numbers).
 
 ## What you get
 
 - One tifxyz segment per winding, in the layout of villa's own exports: outer end on the left, top of the scroll up.
+  [Which end of PHerc1451 is up?](docs/test.md#which-end-of-pherc1451-is-up)
 - `support.tif` next to it: how much evidence stands behind each place of the sheet. Use it to see where to trust the unroll. On
-  PHerc1451, 52 % of the hand-fibre length stays on its winding where the support is strongest and 26 % where it is weakest.
+  PHerc1451, 55 % of the hand-fibre length stays on its winding where the support is strongest and 27 % where it is weakest.
 - A flat CT image of every winding.
-- Only windings with evidence are written, and they end where the papyrus ends. On PHerc1451 that is w014 to w077; the 14
-  windings inside of them, the crushed core within 2 mm of the centre, are left out.
+- Only windings with evidence are written, and they end where the papyrus ends. The crushed core within 2 mm of the centre is left out.
+
+## Open a whole scroll in VC3D
+
+1. In VC3D: `File` → `Open Data Catalog…`, choose the scroll, `Create Project...`, tick the scan (20260319101107 for PHerc1451, 20260102150214 for
+   PHerc0139) and name a new `.vcobj` file. Then close VC3D.
+2. Unzip the segments and the winding lines from the [release page](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) and import them with villa's own tool (4 minutes and 3 GB for PHerc1451, 19 minutes and 8 GB for the large part of PHerc0139 on a busy PC):
+
+```
+vc_object_ingest --db my_project.vcobj --author YOU --derive-uuids NAMESPACE --volume-uuid 20260319101107 --scale-factor 1 \
+    --surface PHerc1451_segments --point-collections PHerc1451_winding_lines.json
+```
+
+`NAMESPACE` is any UUID. For PHerc0139 take volume 20260102150214, the folder `PHerc0139_segments_z00900-16250` (both zips unpack into it) and
+`PHerc0139_winding_lines_z00900-16250.json`. The segments and the winding numbers then lie on the scan, and you can correct them there or go on tracing from them.
 
 ## How it works
 
@@ -141,90 +221,44 @@ A real test on another part of this scroll, which we have not opened yet, is run
    fibre trace. Each piece gets one unknown whole number: its winding.
 2. **Link the pieces.** Neighbouring rays that cross the same sheets, a track or fibre that runs through a crossing, consecutive
    pieces of one track or fibre, consecutive pieces of one ray (with what it costs to have missed a sheet or counted one twice),
-   and weakly the winding the fit gives.
+   and the winding the fit gives, so weakly that it only breaks ties. Below a sheet distance of 20 voxels (about 180 µm) every link counts less,
+   with the fourth power of the distance: there one merged surface makes many wrong links at once, and they would outvote the good places.
 3. **Solve all windings at once, exactly.** Finding the whole numbers that break the least total link weight is a minimum-cost flow
-   problem. For PHerc1451 that is 1.2 million unknowns and 6.1 million links per 3 cm window, solved to the proven optimum in about
-   4.5 minutes on the CPU. There is no starting point to get stuck at.
+   problem. For PHerc1451 that is 1.3 million unknowns and 6.5 million links per 3 cm window, solved to the proven optimum in
+   5 to 16 minutes on the CPU, depending on what else the PC does. There is no starting point to get stuck at.
 4. **Correct the sheets.** The solution votes for where each sheet of the fit has to move, the votes are made coherent over the
-   sheet, and the windings are kept in order, so they never cross. A sheet can move by 2 windings; by 6 when more than 10 % of the solved
-   points ask for more than 2, which means that the fit has the wrong number of windings.
+   sheet, and the windings are kept in order, so they never cross. How far a sheet may move grows in steps (2, 6, 12 and 24
+   windings) until no more than 10 % of the solved points ask for more. If more than 10 % ask for more than 12, the whole fit is first numbered anew, so
+   that the corrections lie evenly on both sides. Many points asking for much means that the fit has the wrong number of windings.
 5. **Snap to the papyrus.** Each sheet moves by up to 5 voxels to where the CT looks like the middle of a sheet. This also writes a
    flat image of every winding.
 
 Neighbouring windows share a 3 mm overlap. The next window takes over the winding numbers found there, so a whole scroll gets one
-numbering.
-
-## Run it
-
-On your own fit:
-
-```
-pip install -r requirements.txt
-python -m spiralrepair init checkpoint_fitted.ckpt tracks.dbm path/to/villa my_job.json
-python -m spiralrepair run my_job.json                    # solve, sheets, snapping, tifxyz
-```
-
-`init` reads the rest from the checkpoint. The fit must have used rays of the winding model (for example
-[LynnHenry's S4 recipe](https://huggingface.co/LynnHenry/s4-spiral-fit-PHerc0125)); then you have everything the repair needs. If a
-result looks wrong, open an issue with the job file and what the tool printed.
-
-On our windows, from the files of the release: `python -m spiralrepair run jobs/PHerc1451_z09000.json`. `python -m spiralrepair test` checks the
-solver against brute force and the sheet step on a made-up fit with too few windings.
-
-For a whole scroll, run the windows one after the other, then join them (`python -m spiralrepair join`) and export
-(`python -m spiralrepair export`). [docs/inputs.md](docs/inputs.md) explains every entry of a job file and how to make each input;
-`python -m spiralrepair.fibres` makes automatic fibre traces from the published fibre predictions on the CPU. They are optional: without them a little more than half
-of the gain is left (58 % on PHerc1451, 52 % on PHerc0139, both on tuning fibres). The release holds the inputs of all our windows, so every number
-here can be made again without a GPU, except for the fits themselves.
-
-It needs about 9 GB of RAM for a 3 cm window of PHerc1451 (10 GB for PHerc0139) and villa's spiral-fitting
-environment, because it reads the fit through villa's own code. Everything runs on the CPU except for that reading, which uses the
-graphics card if there is one (2 minutes; without a card about 45 minutes for PHerc1451 and 70 for PHerc0139). As the jobs are written,
-the CT is read from the public bucket: 23 GB for one window of PHerc1451, which took us 46 minutes. With a local copy (`ct` in the job
-file) the last step takes about 3.
-
-## What did not help
-
-- Giving the solved windings back to the fit as cleaned rays: the fit alone got better (40.1 % against 39.1 % on tuning fibres), the
-  repaired unroll did not (39.0 % against 39.6 %).
-- Feeding the automatic traces to the fit on top of the winding model's rays.
-- Extra evidence from the CT step across a sheet, refitting in small patches, and other costs for missed or double-counted sheets.
+numbering. Plain fits of neighbouring windows do not fit together: in the overlaps of PHerc1451 they put the same winding on the same sheet on at most
+29 to 47 % of the places, whatever whole number one adds. The repaired windows do on 61 to 68 %.
 
 ## Limits
 
 - Most fibre length is still not on one winding. In the crushed parts the winding model itself loses count.
 - In the crushed core it does not help. The title of PHerc0139 lies there. With a public ink model (Argus V3) about half of its letter area
   shows up on the fit and on the repaired sheets alike: single letters, no word.
-- 88 % of the sheet nodes lie on papyrus after snapping (65 % before); the rest is in gaps and holes.
-- It corrects a fit, it does not replace one: a wrong umbilicus will not be saved by it. The winding count you give the fit matters too.
-  Count at a fixed angle around the umbilicus, not along the sheet normal: we got this wrong at first (119 windings on PHerc1451, where
-  the fixed angle gives 75 and the solve finds 70). On a scroll that is pressed flat even the fixed angle gives too few, see above. The tool
-  prints how many windings the solve finds.
-- Tested on three scrolls. The settings were tuned on one part of PHerc1451; the rule for corrections of more than two windings was found on one
-  part of PHercMANB.
+- 90 % of the sheet nodes lie on papyrus after snapping (68 % before); the rest is in gaps and holes.
+- It corrects a fit, it does not replace one: a wrong umbilicus will not be saved by it. The number of windings you ask the fit for matters too. Count at a
+  fixed angle around the umbilicus, not along the sheet normal: we got this wrong at first (119 windings on PHerc1451, where the fixed angle gives 75). Where the
+  sheets are pressed together even the fixed angle gives too few; `rays` and `refit` write the number that the solve finds.
+- Tested on three scrolls. The settings were tuned on the middle parts of PHerc1451 and PHerc0139; the rule for corrections of more than two
+  windings was found on one part of PHercMANB.
+- On PHerc0125 (one window, slices 9580–12420, version 1.2, read once) it brought no gain. There are no public hand-traced fibres of it, so we asked how much of the area of
+  154 automatic patches (ATLAS-15k) stays on one winding: 71.3 % on the fit and 70.4 % on the repaired sheets at a quarter winding, 37 % and 45 % at a tenth. The public
+  rays of that scroll are five times sparser than on PHerc0139.
+- PHerc0139 is cut at slice 16250. In the overlap of the two windows that meet there only 57 % of the places with evidence lie on the same sheet; our rule asks for 60 %.
+  The lowest 2.8 cm of the scroll are a part of their own: a winding number there may stand for another sheet than above.
 
 ## Built on
 
-[villa](https://github.com/ScrollPrize/villa) (spiral fit, surface tracks, fibre and surface predictions, winding surface model v3),
-the ray recipe of LynnHenry's S4 (MIT), OR-tools. The public unrolls we compare with are by GreenTomato5, ufsm and
-[AndreasHad04](https://github.com/AndreasHad04/pherc139-unrolled).
-**Earlier work on the same idea.** [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts (November, MIT) solved whole winding
-numbers exactly before us: from the surface tracks alone, without a fit, and it writes one surface per winding.
-[wraplink](https://github.com/rotem4997/wraplink) by rotem4997 solves winding steps between surface pieces and gives them **to** the fit.
-[winding-field](https://github.com/LimeGS/winding-field) by LimeGS and [HercUnwrap](https://github.com/jimmylomro/hercUNet) by JaimeLomRo go from a
-continuous winding field to sheets instead of fitting a spiral, and AndreasHad04 numbers the tiles of the winding model with minimum
-cuts. What is different here: the solve uses winding-model rays, tracks, fibre traces and the fit together, with
-weights measured from the data; it corrects a villa fit, so every winding stays one whole sheet; and it is tested on hand-traced fibres.
-
-[sheetwalk](https://github.com/musicowololo-source/sheetwalk) (24 December) works without a fit: it cuts a winding field out of the
-team's surface and density maps with exact minimum cuts, on 19 scrolls, and gives a confidence with it. [sheet-guard](https://github.com/archie-fox/sheet-guard)
-(22 December) repairs single tifxyz segments.
-
-Related work, different place in the pipeline: [vesuvius-windsync](https://github.com/mevlanayalcin/vesuvius-windsync) turns
-rays into a smooth winding field that is given **to** the fit; [cohomowind](https://github.com/ScrollPrize/villa/issues/3098) solves
-windings on surface-prediction sheetlets; [windcon](https://github.com/praysimanjuntak/windcon) and
-[wsm-v3-bridge](https://github.com/ToukoUrsin/wsm-v3-bridge) make the rays such a fit needs.
-It replaces the repair step of our October tool [winding-audit](https://github.com/TAUIL-Abd-Elilah/spiral-winding-audit), which moved
-single nodes onto the nearest predicted sheet without deciding which winding that sheet belongs to.
+[villa](https://github.com/ScrollPrize/villa) (spiral fit, surface tracks, fibre and surface predictions, winding surface model v3), the ray recipe of
+LynnHenry's S4 (MIT) and OR-tools. Solving whole winding numbers exactly was done before us, by Matt Watts in
+[lattice-unroll](https://github.com/mrwatts88/lattice-unroll). What is different here: it starts from the villa fit you have and gives it back repaired,
+it solves rays, tracks, fibre traces and the fit together, and it is tested on hand-traced fibres. [Related work, tool by tool](docs/related.md).
 
 MIT licence. Generated with help of [Claude Code](https://claude.com/claude-code) under my direction.

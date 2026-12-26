@@ -21,6 +21,7 @@
   "voxel_um": 2.399,
   "z_top_to_bottom": true
  },
+ "papyrus_threshold": 60,
  "weights": {
   "pair_model": [
    2.7535577387840107,

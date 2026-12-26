@@ -1,0 +1,28 @@
+# Related work
+
+The public unrolls we compare with are by GreenTomato5, ufsm, [AndreasHad04](https://github.com/AndreasHad04/pherc139-unrolled) and sheetwalk.
+
+**Earlier work on the same idea.** [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts (November, MIT) solved whole winding
+numbers exactly before us: from the surface tracks alone, without a fit, and it writes one surface per winding.
+[wraplink](https://github.com/rotem4997/wraplink) by rotem4997 solves winding steps between surface pieces and gives them **to** the fit.
+[winding-field](https://github.com/LimeGS/winding-field) by LimeGS and [HercUnwrap](https://github.com/jimmylomro/hercUNet) by JaimeLomRo go from a
+continuous winding field to sheets instead of fitting a spiral, and AndreasHad04 numbers the tiles of the winding model with minimum
+cuts ([PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled), [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451)); on the hand fibres his unrolls are ahead of ours. What is different here: the solve uses winding-model rays, tracks, fibre traces and the fit together, with
+weights measured from the data; it corrects a villa fit, so every winding stays one whole sheet; and it is tested on hand-traced fibres.
+
+**Tools of this month that count windings without a spiral fit.** [sheetwalk](https://github.com/musicowololo-source/sheetwalk) works without a fit: it cuts a winding field out of the
+team's surface and density maps with exact minimum cuts, on 19 scrolls, gives a confidence with it, and also writes numbered patches and lines for villa's
+fit. [turncount](https://github.com/YKZidan/turncount) by Youssef Zidan numbers the pieces of the surface prediction with minimum cuts, tests which numbers are
+sure, and writes winding lines for the fit. [HerculeX](https://github.com/adambetka2/herculex) by Adam Betka solves whole winding numbers slab by slab, stitches them
+into one strip and reads the ink. [scrollturns](https://github.com/NikhilGogu/scrollturns) by Nikhil Gogu gives every place of a scroll one turn number, writes the surfaces of all
+turns, and also rays and patches for villa's fit, which follows the hand-traced lines of PHerc0332 better with them. Ours starts from the villa fit you have and gives it back repaired.
+Tools for single segments: [layercount](https://github.com/arandomhooman/layercount) numbers all sheets around one click and lays the clicked one flat, [layerslip](https://github.com/cwklurks/layerslip) finds and undoes sheet switches, [sheet-guard](https://github.com/archie-fox/sheet-guard)
+repairs tifxyz segments, and [SheetSnap](https://github.com/Ranashubham19/vesuvius-sheetsnap) moves a finished mesh onto the papyrus
+without letting it cross itself, the same kind of step as our last one.
+
+Related work, different place in the pipeline: [vesuvius-windsync](https://github.com/mevlanayalcin/vesuvius-windsync) turns
+rays into a smooth winding field that is given **to** the fit; [cohomowind](https://github.com/ScrollPrize/villa/issues/3098) solves
+windings on surface-prediction sheetlets; [windcon](https://github.com/praysimanjuntak/windcon) and
+[wsm-v3-bridge](https://github.com/ToukoUrsin/wsm-v3-bridge) make the rays such a fit needs.
+It replaces the repair step of our October tool [winding-audit](https://github.com/TAUIL-Abd-Elilah/spiral-winding-audit), which moved
+single nodes onto the nearest predicted sheet without deciding which winding that sheet belongs to.

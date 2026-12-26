@@ -11,7 +11,10 @@ fibre traces. Links:
 import dbm
 import pickle
 import time
+import warnings
+from pathlib import Path
 import numpy as np
+from scipy.ndimage import gaussian_filter, map_coordinates
 from scipy.spatial import cKDTree
 from .geometry import TW, Curves, angle, hits, ray_turns
 
@@ -102,6 +105,32 @@ def ray_pairs(X, normal, ray, piece, th, m, sense, R=64.0, chunk=50000, tol=(2.5
     )
 
 
+def sheet_distance(X, t, l, ray, smooth, k=24, R=60.0, cell=40.0):
+    """Local distance of the sheets, from the rays alone, as a function of the position: gap per winding between the crossings before and
+    after a crossing on its ray, median over the crossings around it, then a smooth map (mean of the logarithm, Gaussian of `smooth` voxels).
+    """
+    i = np.arange(len(t))
+    a, b = np.maximum(i - 1, 0), np.minimum(i + 1, len(t) - 1)
+    a, b = np.where(ray[a] == ray, a, i), np.where(ray[b] == ray, b, i)
+    n = np.abs(l[b] - l[a])
+    g = np.r_[np.where(n > 0, (t[b] - t[a]) / np.maximum(n, 1), np.nan), np.nan]
+    d, q = cKDTree(X).query(X, k=k, distance_upper_bound=R, workers=5)
+    q = np.where(np.isfinite(d), q, len(t))
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")  # crossings without a neighbour
+        m = np.concatenate([np.nanmedian(g[q[c : c + 500000]], 1) for c in range(0, len(q), 500000)])
+    m = np.log(np.where(np.isfinite(m), m, np.nanmedian(m)))
+    o = X.min(0) - 2 * cell
+    shape = tuple(((X.max(0) - o) / cell).astype(int) + 3)
+    f = np.ravel_multi_index(((X - o) / cell).astype(int).T, shape)
+    A, N = (
+        gaussian_filter(np.bincount(f, w, int(np.prod(shape))).reshape(shape), smooth / cell)
+        for w in (m, np.ones(len(m)))
+    )
+    M = A / np.maximum(N, 1e-9)
+    return lambda P: np.exp(map_coordinates(M, ((P - o) / cell - 0.5).T, order=1, mode="nearest"))
+
+
 def pair_features(z):
     """what the trust in a ray pair is computed from (logistic model, coefficients in weights.json)"""
     b, s, n, t, ml, mo = (z[k].astype(float) for k in ("best", "second", "near", "tot", "ml", "mo"))
@@ -122,8 +151,24 @@ def pair_features(z):
 
 
 # ---------------------------------------------------------------- surface tracks
+def packed_tracks(folder, lmin):
+    """the same from villa's packed form (convert_track_store.py: a folder *.vctracks of plain arrays, points z y x)"""
+    a = lambda name, kind: np.fromfile(folder / name, kind)
+    offset, use = a("offsets.i64", "<i8"), a("arclengths.f64", "<f8") >= lmin
+    n = np.diff(offset)
+    P = np.memmap(folder / "coordinates.i32", "<i4", "r").reshape(-1, 3)[np.repeat(use, n)]
+    return (
+        np.ascontiguousarray(P[:, ::-1], np.float32),
+        np.repeat(np.arange(use.sum(), dtype=np.int32), n[use]),
+        a("family_codes.i8", "<i1")[use] == 0,
+    )
+
+
 def read_tracks(path, lmin=120.0):
     """villa's extract_surface_tracks.py output: points x y z (fit voxels), track number, and for every track whether it lies in a horizontal cut"""
+    packed = Path(path) if Path(path).is_dir() else Path(str(path) + ".vctracks")
+    if packed == Path(path) or (packed.is_dir() and dbm.whichdb(str(path)) is None):
+        return packed_tracks(packed, lmin)
     P, I, F, n = [], [], [], 0
     with dbm.open(str(path), "r") as d:
         for k in d.keys():

@@ -1,9 +1,10 @@
 {
-  "comment": "Chosen on PHerc1451 (heights 9000-12000) with automatic fibre traces only, then used unchanged everywhere. No hand-traced fibre was used to set them.",
-  "maxlen": 4, "gcut": 0, "chain": 0.35,
+  "comment": "Same on every scroll. Chosen on development data of the middle windows of PHerc1451 and PHerc0139: automatic fibre traces, and for what is new in version 1.2 (fit, scale, missed, twice, close, closepow, smooth) also a development set of hand fibres and the number of windings (35) between w023 and w059 of the team's segments of PHerc0139, on four slabs of 1000 slices. close = distance of the sheets in voxels below which links count less, closepow = with which power of the distance, smooth = the map of the distance is smoothed over so many voxels. No fibre of a test set was used.",
+  "maxlen": 4, "gcut": 0, "chain": 0.35, "missed": 0.25, "twice": 1.5,
   "rr": 6, "rmin": 2.5, "ray": 0.202, "rpow": 0.544,
   "hit": 2.48, "hitcap": 6.0, "hop": 26.0, "hopa": 1.5, "meet": 0.6, "slab": 1.0, "tta": 1.5,
   "hitbH": 2.5, "hopbH": 10.0, "trkbH": 1.0, "hitbV": 1.5, "hopbV": 15.0, "hopsbV": 0.5,
-  "fit": 0.4, "pin": 3.0, "merge": 2,
+  "fit": 0.01, "pin": 3.0, "merge": 2, "scale": 4000,
+  "close": 20, "closepow": 4, "smooth": 60,
   "pair_model": [3.1411942944166875, 0.4773597279122132, -0.25156747059558393, 0.5850436998254587, 0.28347935323129897, -1.3204350280437105, -0.3806473348225852, -0.256781671972207, -0.2657881825499435]
 }

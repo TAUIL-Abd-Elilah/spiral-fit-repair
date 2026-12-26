@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 import numpy as np
 
-NEEDED = ("name", "z", "sense", "umbilicus", "rays", "tracks", "checkpoint", "ct", "work", "villa")
+NEEDED = ("name", "z", "sense", "umbilicus", "rays", "tracks", "work")
+OF_A_FIT = ("checkpoint", "ct", "villa")  # not needed for the command `rays`
 
 
 class Job:
@@ -15,12 +16,11 @@ class Job:
         base = Path(file).resolve().parent
         p = lambda v: v if v is None or str(v).startswith("http") else str((base / v).resolve())
         s.name, s.z, s.sense = d["name"], tuple(d["z"]), int(d["sense"])
-        s.umbilicus, s.rays, s.tracks, s.checkpoint, s.villa = (
-            p(d[k]) for k in ("umbilicus", "rays", "tracks", "checkpoint", "villa")
-        )
+        s.umbilicus, s.rays, s.tracks = (p(d[k]) for k in ("umbilicus", "rays", "tracks"))
+        s.checkpoint, s.ct, s.villa = (p(d.get(k)) for k in OF_A_FIT)
         s.site = p(d.get("site"))
+        s.fit_grid = p(d.get("fit_grid"))  # instead of checkpoint and villa
         s.fibres = p(d.get("fibres"))
-        s.ct = p(d["ct"])
         s.level = int(d.get("fit_volume_level", 2))  # as in the fit: 2 for a 2.4 um scan, 0 for a 9 um scan
         s.work = Path(p(d["work"]))
         s.work.mkdir(parents=True, exist_ok=True)
@@ -28,9 +28,10 @@ class Job:
         s.weights = d.get("weights", {})
         s.neighbour = p(d.get("neighbour"))
         s.borrowed = p(d.get("borrowed_rays"))
+        s.lent = p(d.get("lent_rays"))
         s.papyrus = d.get("papyrus_threshold")
         s.profile = p(d.get("sheet_profile"))
-        s.largest = int(d.get("largest_correction", 0))  # windings; 0 = 2, or 6 when the fit is far off
+        s.largest = int(d.get("largest_correction", 0))  # windings; 0 = 2, or 6 or 12 when the fit is far off
         s.gpu = float(d.get("gpu_memory_fraction", 0.25))
         s.info = d.get("volume", {})
         assert s.sense in (1, -1)

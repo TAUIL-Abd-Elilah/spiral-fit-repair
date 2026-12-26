@@ -12,6 +12,7 @@ from .solver import solve
 
 WEIGHTS = json.load(open(Path(__file__).with_name("weights.json")))
 # log-odds of "counted one sheet twice" and "missed one sheet" by the gap between two neighbouring crossings (voxels), measured where neighbouring rays agree
+# (there the winding model works well; where the scroll is crushed it misses sheets far more often, see the factors "missed" and "twice" in weights.json)
 GAP = np.array([0, 8, 11, 14, 17, 20, 30, 1e9])
 TWICE = np.array([1.43, 2.4, 3.2, 3.5, 3.9, 3.8, 3.7])
 MISSED = np.array([4.4, 4.6, 4.3, 4.15, 3.8, 3.7, 3.5])
@@ -55,8 +56,20 @@ class Problem:
                     z = dict(np.load(job.fibres))
                 s.fib[f] = job.cache(f"fibre_{f}", lambda: E.fibre_links(s.U, *a, s.th, s.m, s.sense, z, f))
             s.fib_track = E.fibre_on_tracks(s.U, s.sense, s.fib["H"], s.tt)
+        s.distance = s.node_distance() if s.w["close"] else None
         s.fit = None
         s.pins = None
+
+    def node_distance(s):
+        """local distance of the sheets at the middle of every ray piece, track piece and piece of a fibre trace"""
+        d = E.sheet_distance(s.X, s.st["t"].astype(float), s.st["l"].astype(np.int64), s.r, s.w["smooth"])
+        mean = lambda i, v, n: np.bincount(i, v, n) / np.maximum(np.bincount(i, minlength=n), 1)
+        middle = lambda i, P, n: np.stack([mean(i, P[:, k], n) for k in range(3)], 1)
+        out = [d(middle(s.pid, s.X, s.nr)), d(middle(s.tt["pc"].astype(int), s.tt["P"].astype(float), s.nk))]
+        for z in s.fib.values():
+            m = int(z["base"][-1])
+            out.append(d(middle(z["pt"].astype(int), s.X[z["x"].astype(int)], m)))
+        return np.concatenate(out)
 
     def add_fit(s, F):
         """The winding of the spiral fit at every crossing, as weak evidence: every ray piece is tied to the fit's (fractional) winding."""
@@ -87,7 +100,7 @@ class Problem:
         j = np.flatnonzero((s.r[1:] == s.r[:-1]) & (np.diff(s.pid) == 1))
         gap, step = st["t"][j + 1] - st["t"][j], st["l"][j + 1] - st["l"][j]
         b = np.digitize(gap, GAP[1:-1])
-        many, miss = TWICE[b], MISSED[b]
+        many, miss = TWICE[b] * g["twice"], MISSED[b] * g["missed"]
         two = step >= 2
         many = np.where(two, np.interp(gap / np.maximum(step, 1), [6, 9, 13, 18], [0.1, 0.6, 1.3, 1.9]), many)
         miss = np.where(two, 3.0, miss)
@@ -165,6 +178,11 @@ class Problem:
             G = [(i, np.full(s.nr, n), f, f, u, u, np.full(s.nr, 20)) for i, f, u in ground]
             n += 1
             O = [np.concatenate([o] + [e[k] for e in G]) for k, o in enumerate(O)]
+        if s.distance is not None:
+            # where the sheets are pressed together one merged surface makes many wrong links at once: their number must not count
+            N = np.r_[s.distance, np.full(n - len(s.distance), np.inf)]
+            f = np.minimum(1.0, np.minimum(N[O[0]], N[O[1]]) / g["close"]) ** g["closepow"]
+            O[4], O[5] = O[4] * f, O[5] * f
         return (*O, n)
 
     def run(s):
@@ -176,7 +194,7 @@ class Problem:
         q = np.full(n, -1)
         q[ids] = np.arange(len(ids))
         x = np.full(n, np.nan)
-        x[ids] = solve(q[a], q[b], lo, up, wu, wl, len(ids), merge=s.w["merge"])
+        x[ids] = solve(q[a], q[b], lo, up, wu, wl, len(ids), merge=s.w["merge"], scale=s.w.get("scale", 100))
         if s.fit is not None or s.pins is not None:
             x -= x[n - 1]  # the solver starts counting anywhere; winding 0 is where the common node of these ties lies
         comp = np.full(n, -1)

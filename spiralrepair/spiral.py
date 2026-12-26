@@ -9,8 +9,24 @@ import numpy as np
 from .geometry import TW, angle, axis
 
 
+def grid(job):
+    """`fit_grid`: the winding of a fit on a grid of radius, height and scroll angle, as `volume` makes it. Needs neither villa nor the checkpoint."""
+    with np.load(job.fit_grid) as z:
+        V = z["V"].astype(np.float32) * np.float32(z["unit"] if "unit" in z.files else 1)
+        return dict(V=V, **{k: float(z[k]) for k in ("r0", "dr", "z0", "dz")})
+
+
 def winding(job, X):
     """winding of the fit at points x y z (fit voxels)"""
+    if job.fit_grid:
+        from .geometry import umbilicus
+        from .sheets import _field_at
+
+        U, X, g = umbilicus(job.umbilicus, job.level), np.asarray(X, float), grid(job)
+        ax, ay = axis(U, X[:, 2])
+        r = np.hypot(X[:, 0] - ax, X[:, 1] - ay)
+        where = (g[k] for k in ("r0", "dr", "z0", "dz"))
+        return _field_at(g["V"], *where, float(job.sense), r, X[:, 2], angle(U, X * 4)).astype(float)
     a, b = job.path(f"_points_{os.getpid()}.npy"), job.path(f"_winding_{os.getpid()}.npy")
     np.save(a, np.asarray(X, np.float32))
     r = subprocess.run(
@@ -38,6 +54,8 @@ def winding(job, X):
 
 def volume(job, U, nt=720, dz=12, dr=3.0):
     """winding of the fit on a grid (radius, height, angle)"""
+    if job.fit_grid:
+        return grid(job)
     rr = np.arange(8.0, job.rmax, dr)
     z = np.arange(job.z[0], job.z[1] + dz, dz).astype(float)
     t = -np.pi + (np.arange(nt) + 0.5) * TW / nt
@@ -62,6 +80,8 @@ def villa_nodes(job, windings=60, each=2000):
     """nodes of the meshes villa writes beside the checkpoint at the end of a fit: points (fit voxels) and villa's own winding numbers"""
     import tifffile
 
+    if not job.checkpoint:
+        return np.empty((0, 3)), np.empty(0, int)
     D = sorted(
         d
         for d in Path(job.checkpoint).parent.glob("meshes/*/w*")

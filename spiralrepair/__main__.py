@@ -7,6 +7,11 @@ run JOB.json                 solve, build the corrected sheets, snap them onto t
     --with-fit               also make the sheets of the fit as it is (for comparison)
 join OUT.npz A.npz B.npz ..  one unroll from overlapping windows
 export JOB.json SHEETS.npz OUT_DIR [--support CORRECTED.npz]
+lines JOB.json OUT.json      the solved windings as winding annotations for VC3D and for villa's fit
+    --height 150 --angle 6   one line every 150 fit voxels and 6 degrees
+rays JOB.json OUT_DIR        before any fit: the winding-model rays with solved numbers and the settings to go with them, for villa's own fit
+refit JOB.json OUT_DIR       the same after a fit and its repair, and the solved windings as lines for the fit's object store
+example [FOLDER]             the whole repair on a small piece of PHerc1451: one download, no villa, no graphics card
 test                         self-test of the exact solver"""
 
 import json
@@ -38,7 +43,7 @@ def solve_step(job):
             ok
         ), f"the winding read from the fit does not follow villa's own meshes; difference by angle: {np.round(d, 2)}. Please open an issue."
         say(f"reading of the fit agrees with villa's own meshes ({len(k)} nodes)")
-    else:
+    elif not job.fit_grid:
         say("no meshes of villa beside the checkpoint: the reading of the fit was not checked")
     vol = volume(job, p.U)
     shift = 0
@@ -50,7 +55,7 @@ def solve_step(job):
     p.add_fit(F)
     S = p.run()
     pts = p.points(S)
-    d = dict(x=S["x"][: p.nr], comp=S["comp"][: p.nr], big=S["big"], m=p.m, pid=p.pid, X=p.X, U=p.U)
+    d = dict(x=S["x"][: p.nr], comp=S["comp"][: p.nr], big=S["big"], m=p.m, pid=p.pid, X=p.X, U=p.U, fit=p.fit)
     np.savez(
         job.path("points.npz"),
         X=pts[0].astype(np.float32),
@@ -70,18 +75,21 @@ def solve_step(job):
 
 
 def tie_to_neighbour(job, p, F):
-    """the rays of the overlap were taken from the neighbouring window: they keep the numbers found there"""
+    """the rays of the overlap are the same in both windows, copied from the one into the other: they keep the numbers found in the neighbour"""
     from .geometry import TW, load_rays
 
     n = Job(job.neighbour)
     S = pickle.load(open(n.path("solution.pkl"), "rb"))
     off = load_rays(n.rays)["off"]
-    bor = np.load(job.borrowed)
-    src = np.concatenate([np.arange(off[b], off[b + 1]) for b in bor])
-    g = np.flatnonzero(p.r >= len(p.st["o"]) - len(bor))
+    bor = np.load(job.borrowed or job.lent)
+    listed = lambda o: np.concatenate([np.arange(o[b], o[b + 1]) for b in bor])
+    if job.borrowed:  # our last rays are copies of the neighbour's
+        src, g = listed(off), np.flatnonzero(p.r >= len(p.st["o"]) - len(bor))
+    else:  # the neighbour's last rays are copies of ours
+        src, g = np.arange(off[-1 - len(bor)], off[-1]), listed(p.st["off"])
     assert (
         len(src) == len(g) and np.abs(S["X"][src] - p.X[g]).max() < 1e-3
-    ), "borrowed rays do not match the neighbour's"
+    ), "the shared rays are not the same in both windows"
     k = np.where(S["comp"][S["pid"]] == S["big"], S["x"][S["pid"]] + S["m"], np.nan)
     K = np.full(len(p.X), np.nan)
     K[g] = k[src]
@@ -156,15 +164,20 @@ def snap_step(job, with_fit=False):
 def main():
     a = sys.argv[1:]
     opt = lambda k: a[a.index(k) + 1] if k in a else None
-    if not a or a[0] not in ("init", "run", "join", "export", "test"):
+    if not a or a[0] not in ("init", "run", "join", "export", "lines", "rays", "refit", "example", "test"):
         print(__doc__)
         return
     if a[0] == "test":
-        from . import problem, sheets, solver
+        from . import problem, refit, sheets, solver
 
         solver.self_test()
         problem.self_test()
         sheets.self_test()
+        refit.self_test()
+    elif a[0] == "example":
+        from .example import example
+
+        example(a[1] if len(a) > 1 else "example")
     elif a[0] == "init":
         from .init import job_of_fit
 
@@ -192,6 +205,23 @@ def main():
             support=H.load(sup) if sup else None,
             level=job.level,
         )
+    elif a[0] == "rays":
+        from .refit import before_fit
+
+        say(before_fit(Job(a[1]), a[2]))
+    elif a[0] in ("lines", "refit"):
+        from . import lines, refit, sheets as H
+        from .geometry import umbilicus
+
+        job = Job(a[1])
+        sheets_step(job)
+        U, m = umbilicus(job.umbilicus, job.level), H.load(job.path("sheets.npz"))
+        d = float(opt("--height") or 150), float(opt("--angle") or 6)
+        if a[0] == "refit":
+            say(refit.write(job, U, m, a[2], *d))
+        else:
+            n, p = lines.write(job, U, m, a[2], *d)
+            say(f"{n} lines with {p} points written to {a[2]}")
     else:
         job = Job(a[1])
         step = opt("--only")

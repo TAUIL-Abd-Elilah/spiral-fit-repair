@@ -83,6 +83,14 @@ def flats(U, sheets, sm, ks, end, group=8):
             yield k, m
 
 
+def surface(G, ok):
+    """area of a grid of points: every cell with four points as two triangles"""
+    q = ok[:-1, :-1] & ok[1:, :-1] & ok[:-1, 1:] & ok[1:, 1:]
+    a, b, c, d = G[:-1, :-1][q], G[1:, :-1][q], G[:-1, 1:][q], G[1:, 1:][q]
+    half = lambda u, v: np.linalg.norm(np.cross(u.astype(float), v.astype(float)), axis=-1).sum() / 2
+    return float(half(b - a, c - a) + half(b - d, c - d))
+
+
 def write(U, sheets, out, info=None, step=20, sm=1.0, ks=None, support=None, level=2):
     """step: grid spacing in quarter fit voxels (2.4 um), in height and along the winding. level: zarr level of the scan at which the fit works.
     info: name of the scroll and volume, voxel size in um.
@@ -130,9 +138,7 @@ def write(U, sheets, out, info=None, step=20, sm=1.0, ks=None, support=None, lev
             v = np.where(ok, _support(support, k, zz, t)[lay], 0).astype(np.float32)
             tifffile.imwrite(f"{d}/support.tif", v, photometric="minisblack", compression="zlib")
             have = round(float((v[ok] > 0).mean()), 2)
-        q = ok[:-1, :-1] & ok[1:, :-1] & ok[:-1, 1:] & ok[1:, 1:]
-        e = lambda ax: np.linalg.norm(np.diff(G, axis=ax), axis=-1)
-        A = float((e(0)[:, :-1] * e(1)[:-1])[q].sum())
+        A = surface(G, ok)
         v = G[ok]
         cm2 = A * info["voxel_um"] ** 2 / 1e8
         json.dump(

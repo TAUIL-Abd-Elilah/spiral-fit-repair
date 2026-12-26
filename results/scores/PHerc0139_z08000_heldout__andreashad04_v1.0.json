@@ -1,4 +1,4 @@
-{"set": "PHerc0139_z08000_heldout", "unroll": "andreashad04", "seed": null, "share_of_length_within": {"0.1": 0.2111, "0.25": 0.4204, "0.5": 0.5768, "1.0": 0.6855}, "coverage": 0.7421, "metres": 3.63, "pieces": 101, "samples": 47394, "columns": ["fibre#piece", "samples", "between two sheets", "kept within .1", ".25", ".5", "1 winding"], "fibres": [
+{"set": "PHerc0139_z08000_heldout", "unroll": "andreashad04_v1.0", "seed": null, "share_of_length_within": {"0.1": 0.2111, "0.25": 0.4204, "0.5": 0.5768, "1.0": 0.6855}, "coverage": 0.7421, "metres": 3.63, "pieces": 101, "samples": 47394, "columns": ["fibre#piece", "samples", "between two sheets", "kept within .1", ".25", ".5", "1 winding"], "fibres": [
 ["kb_20260901T220149124_000061", 152, 139, 42, 96, 125, 139],
 ["lt_20260930T073719893_000225", 459, 273, 78, 172, 207, 226],
 ["kb_20261105T233525805_000282", 32, 16, 10, 13, 16, 16],

@@ -8,6 +8,7 @@ windings are put in order (they cannot cross) and their radii are read from F.
 A set of sheets is a dict: r[winding, height, angle] = radius in fit voxels, kmin = number of the first winding, sense, nt = angles per turn,
 dz = height step, z0 = first height, and sup = votes for the chosen place."""
 
+import warnings
 from concurrent.futures import ThreadPoolExecutor
 import numba as nb
 import numpy as np
@@ -17,7 +18,7 @@ from .spiral import winding
 
 RES = 8  # corrections in steps of 1/8 winding
 SETTINGS = dict(
-    range=0,  # largest correction in windings; 0 = 2, or FAR when more than FAR_SHARE of the points want more than 2
+    range=0,  # largest correction in windings; 0 = the smallest of RANGES that no more than FAR_SHARE of the points exceed
     nt=1080,
     dz=6,
     kern=6.0,
@@ -188,13 +189,13 @@ def _pick(S, V, res, rng):
     return o, v
 
 
-FAR, FAR_SHARE = 6, 0.10
+RANGES, FAR_SHARE = (2, 6, 12, 24), 0.10
 
 
 def largest_correction(d):
     """2 windings are enough for a fit that is mostly right; a fit with too few windings is further off than that"""
-    far = float(np.mean(np.abs(d) > 2))
-    return (FAR if far > FAR_SHARE else 2), far
+    far = [float(np.mean(np.abs(d) > r)) for r in RANGES]
+    return next((r for r, f in zip(RANGES, far) if f <= FAR_SHARE), RANGES[-1]), far[0]
 
 
 def edge_windings(th, z, rad, w):
@@ -229,18 +230,25 @@ def corrected(job, U, points, vol, threads=5, **settings):
         k.astype(np.int32),
         (conf * np.where(kind == 1, 0.6, 1.0)).astype(np.float32),
     )
-    kmin, kmax = max(0, int(np.floor(float(V[0].min()) - phase)) - 1), int(np.percentile(k, 99.99)) + 4
+    lowest = lambda phase: max(0, int(np.floor(float(V[0].min()) - phase)) - 1)
+    kmin, kmax = lowest(phase), int(np.percentile(k, 99.99)) + 4
     rmax = min(job.rmax - 5, np.percentile(rad, 99.99) + 60)
     rad = rad.astype(np.float32)
     print(
         f"   {len(k)} labelled points, windings {kmin}..{kmax}, solved minus fitted winding p5 50 95 {np.percentile(d, [5, 50, 95]).round(2)}",
         flush=True,
     )
-    rng, far = largest_correction(d)
-    rng = int(p["range"]) or rng
-    print(f"   {far:.1%} of the points want a correction of more than 2 windings: corrections up to {rng}", flush=True)
     a, b = edge_windings(th, z, rad, k - d), edge_windings(th, z, rad, k)
     print(f"   windings at the outer edge: the fit has {a:.0f}, the solve finds {b:.0f}", flush=True)
+    rng, far = largest_correction(d)
+    if np.mean(np.abs(d) > 12) > FAR_SHARE:
+        # very far off: number the fit anew so that the corrections lie evenly on both sides of 0 (where a fit starts counting has no meaning)
+        move = int(np.round(np.percentile(d, [5, 95]).mean()))
+        phase, d = phase - move, d - np.float32(move)
+        rng, kmin = largest_correction(d)[0], min(kmin, lowest(phase))
+        print(f"   the fit is numbered anew by {move:+d} to bring the corrections into range", flush=True)
+    rng = int(p["range"]) or rng
+    print(f"   {far:.1%} of the points want a correction of more than 2 windings: corrections up to {rng}", flush=True)
     nt, dz = int(p["nt"]), int(p["dz"])
     M = 40
     dt = TW / nt
@@ -448,7 +456,9 @@ class Flat:
                 x = np.arange(len(med))
                 q = np.isfinite(med)
                 med = np.interp(x, x[q], med[q])
-            ds = np.nanmedian(np.sqrt(np.diff(a, axis=1) ** 2 + ((a[:, 1:] + a[:, :-1]) / 2 * TW / s.nt) ** 2), 0)
+            with warnings.catch_warnings():  # columns without a sheet are filled below
+                warnings.simplefilter("ignore", RuntimeWarning)
+                ds = np.nanmedian(np.sqrt(np.diff(a, axis=1) ** 2 + ((a[:, 1:] + a[:, :-1]) / 2 * TW / s.nt) ** 2), 0)
             d0 = np.sqrt(np.diff(med) ** 2 + ((med[1:] + med[:-1]) / 2 * TW / s.nt) ** 2)
             ds = np.where(np.isfinite(ds), ds, d0)
             S = np.r_[0, np.cumsum(ds)]
@@ -497,11 +507,12 @@ def self_test():
             P.append(np.stack([pitch * (k + sense * a / TW), a, np.full(len(a), h), np.full(len(a), k)], 1))
     r, a, h, k = np.concatenate(P).T
     pts = [np.stack([1500 + r * np.cos(a), 1500 + r * np.sin(a), h], 1), a, k, np.ones(len(k)), np.zeros(len(k), int)]
-    m = corrected(job, U, pts, vol)
-    ta = -np.pi + (np.arange(m["nt"]) + 0.5) * TW / m["nt"]
-    want = pitch * (np.arange(len(m["r"])) + m["kmin"])[:, None, None] + pitch * sense * ta / TW
-    e = np.abs(m["r"] - want)[2 - m["kmin"] : n - 1 - m["kmin"]]
-    assert (
-        np.nanmax(e) < 0.15 * pitch and np.isfinite(e).all()
-    ), f"sheets are up to {np.nanmax(e) / pitch:.2f} windings off"
+    for start in (0, -17, 17):  # a fit may also start counting at any number
+        m = corrected(job, U, pts, {**vol, "V": V + start})
+        ta = -np.pi + (np.arange(m["nt"]) + 0.5) * TW / m["nt"]
+        want = pitch * (np.arange(len(m["r"])) + m["kmin"])[:, None, None] + pitch * sense * ta / TW
+        e = np.abs(m["r"] - want)[2 - m["kmin"] : n - 1 - m["kmin"]]
+        assert (
+            np.nanmax(e) < 0.15 * pitch and np.isfinite(e).all()
+        ), f"sheets are up to {np.nanmax(e) / pitch:.2f} windings off"
     print("sheet self-test: a fit with too few windings is brought back to the right sheets")

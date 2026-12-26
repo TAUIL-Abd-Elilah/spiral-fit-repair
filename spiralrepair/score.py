@@ -4,28 +4,37 @@ python -m spiralrepair.score FIBRES UMBILICUS.json Z0 Z1 NAME=SHEETS [NAME=SHEET
   FIBRES     the hosted store of hand-traced fibres (.vcobj, opened read-only), or an .npz with one array of x y z points per fibre, in voxels of
              the 2.4 um scan
   Z0 Z1      heights in fit voxels (9.6 um); only fibre length inside counts
-  SHEETS     a file of this package (.npz) or a folder of tifxyz segments with windings.csv (first column = winding number)
+  SHEETS     a file of this package (.npz) or a folder of tifxyz segments, one per winding. The winding numbers come from windings.csv
+             (first column = number, second = folder) or else from the folder names (w012, or the first number in the name).
+             Coordinates in other voxels than those of the 2.4 um scan: put their size in um behind the folder, NAME=FOLDER@9.6
   --unit     working voxel in um: 8.64 for PHerc1451 and 9.362 for PHerc0139, the voxels of the scans in which the public unrolls of these scrolls
              were made, so that all unrolls are read with the same reach
 
 A fibre runs in one sheet, so a perfect unroll keeps all of it on one winding. Every 77 um the fibre is read between the two sheets that enclose it
 (at most 27 working voxels away): winding = inner sheet + share of the gap. Kept = within 0.25 winding (also .1, .5 and 1) of the median of its fibre.
 Samples without a sheet on both sides count as not kept. Whole turns are counted at the best of 36 cut angles, for every unroll alike.
+
+Where an unroll loses a winding, two sheets share one number and its quarter windings are twice as thick, so `kept` is too kind to it. `kept_um` uses one
+ruler for all: the distance between the sample and the surface at the median winding of its fibre, along the normal, within 17, 42, 84 and 168 um. 42 um
+is about a quarter of the usual distance between two sheets.
 """
 
 import contextlib
 import csv
 import json
+import re
 import sqlite3
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
 from .geometry import umbilicus
 from .sheets import load, smooth
 
 LIMITS = (0.1, 0.25, 0.5, 1.0)
+LIMITS_UM = (17, 42, 84, 168)
 CELL = 16
 SCAN = 2.4  # um per voxel of the fibres
 
@@ -170,14 +179,27 @@ def nodes_npz(U, f, near, unit):
     return out
 
 
+def segments_of(folder):
+    """winding number and folder of every segment"""
+    f = Path(folder)
+    if (f / "windings.csv").exists():
+        return list(csv.reader(open(f / "windings.csv")))[1:]
+    number = lambda n: re.search(r"w(\d+)", n) or re.search(r"(\d+)", n)
+    W = [(number(d.name)[1], d.name) for d in sorted(f.iterdir()) if (d / "x.tif").exists() and number(d.name)]
+    assert W, f"no tifxyz segments with a winding number in {folder}"
+    return W
+
+
 def nodes_tifxyz(folder, near, unit):
     import tifffile
 
-    W = list(csv.reader(open(f"{folder}/windings.csv")))[1:]
+    folder, _, voxel = str(folder).partition("@")
+    voxel = float(voxel or SCAN)
+    W = segments_of(folder)
 
     def job(w):
         G = np.stack([tifffile.imread(f"{folder}/{w[1]}/{c}.tif") for c in "xyz"], -1).astype(np.float32)
-        G[G > 0] *= np.float32(SCAN / unit)
+        G[G > 0] *= np.float32(voxel / unit)
         return near.take(G, int(w[0]))
 
     with ThreadPoolExecutor(4) as ex:
@@ -185,12 +207,13 @@ def nodes_tifxyz(folder, near, unit):
 
 
 def between(U, X, n, w, P, reach=27.0):
-    """for every fibre sample the nearest sheet on both sides: sample, inner winding, outer winding, distances.  U: umbilicus in working voxels, z x y"""
+    """for every fibre sample the nearest sheet on both sides (sample, inner winding, outer winding, distances) and its signed distance to every sheet
+    within reach (sample, winding, distance along the outward normal).  U: umbilicus in working voxels, z x y"""
     c0 = np.stack([np.interp(X[:, 2], U[:, 0], U[:, i]) for i in (1, 2)], 1)
     flip = (n[:, :2] * (X[:, :2] - c0)).sum(1) < 0
     n[flip] *= -1
     tr = cKDTree(X)
-    rows = []
+    rows, near = [], []
     for a in range(0, len(P), 20000):
         for i, l in enumerate(tr.query_ball_point(P[a : a + 20000], reach, workers=6), a):
             if not l:
@@ -206,16 +229,36 @@ def between(U, X, n, w, P, reach=27.0):
             best = {}
             for j in np.argsort(side):
                 best.setdefault(int(w[l[j]]), float(nd[j]))
+            near += [(i, q, v) for q, v in best.items()]
             inner = [(v, q) for q, v in best.items() if v >= 0]
             outer = [(-v, q) for q, v in best.items() if v < 0]
             if inner and outer:
                 di, wi = min(inner)
                 do, wo = min(outer)
                 rows.append((i, wi, wo, di, do))
-    return np.array(rows)
+    return np.array(rows), np.array(near)
 
 
-def score(rows, F, th):
+def distance(near, i, k, gap):
+    """distance of the samples i from the surface at winding k, linear between two sheets; gap (inner to outer sheet) stands in where one is out of reach"""
+    key = lambda i, w: np.asarray(i, np.int64) * 65536 + np.asarray(w, np.int64) + 32768
+    have = key(near[:, 0], near[:, 1])
+    o = np.argsort(have)
+    have, d = have[o], near[o, 2]
+
+    def at(w):
+        q = key(i, w)
+        p = np.searchsorted(have, q).clip(0, len(have) - 1)
+        return np.where(have[p] == q, d[p], np.nan)
+
+    low = np.floor(k)
+    a, b = at(low), at(low + 1)
+    a, b = np.where(np.isfinite(a), a, b + gap), np.where(np.isfinite(b), b, a - gap)
+    x = np.abs(a + (k - low) * (b - a))
+    return np.where(np.isfinite(x), x, np.inf)
+
+
+def score(rows, near, F, th, unit):
     N = np.array([len(x) for _, x in F])
     s0 = np.r_[0, np.cumsum(N)]
     i = rows[:, 0].astype(int)
@@ -224,14 +267,20 @@ def score(rows, F, th):
     fid = np.repeat(np.arange(len(F)), N)[i]
     e = np.searchsorted(fid, np.arange(len(F) + 1))
     w = sign * wi + di / (di + do)
+    near = np.column_stack([near[:, 0], sign * near[:, 1], near[:, 2]])
     turn = [np.unwrap(th[s0[f] : s0[f + 1]])[i[e[f] : e[f + 1]] - s0[f]] for f in range(len(F))]
 
-    def kept(f, cut, s):
+    def kept(f, cut, s, um=False):
+        r = slice(e[f], e[f + 1])
         if e[f] == e[f + 1]:
-            return np.zeros(len(LIMITS), int)
-        v = w[e[f] : e[f + 1]] - s * np.floor((turn[f] - cut) / (2 * np.pi))
-        d = np.abs(v - np.median(v))
-        return np.array([(d < t).sum() for t in LIMITS])
+            return np.zeros(len(LIMITS_UM if um else LIMITS), int)
+        turns = s * np.floor((turn[f] - cut) / (2 * np.pi))
+        v = w[r] - turns
+        m = np.median(v)
+        if um:
+            d = distance(near, i[r], m + turns, (di + do)[r]) * unit
+            return np.array([(d < t).sum() for t in LIMITS_UM])
+        return np.array([(np.abs(v - m) < t).sum() for t in LIMITS])
 
     _, cut, s = max(
         (
@@ -242,14 +291,39 @@ def score(rows, F, th):
         key=lambda t: t[0],
     )
     per = np.array([kept(f, cut, s) for f in range(len(F))])
+    um = np.array([kept(f, cut, s, True) for f in range(len(F))])
     cov = np.diff(e)
     return dict(
         kept={str(t): round(float(per[:, k].sum() / N.sum()), 4) for k, t in enumerate(LIMITS)},
+        kept_um={str(t): round(float(um[:, k].sum() / N.sum()), 4) for k, t in enumerate(LIMITS_UM)},
         coverage=round(float(cov.sum() / N.sum()), 4),
         fibres=len(F),
         samples=int(N.sum()),
-        per_fibre=[[F[f][0], int(N[f]), int(cov[f]), *map(int, per[f])] for f in range(len(F))],
+        per_fibre=[[F[f][0], int(N[f]), int(cov[f]), *map(int, per[f]), *map(int, um[f])] for f in range(len(F))],
     )
+
+
+def read(F, U, unrolls, unit, say=print):
+    """scores of several unrolls on the same fibres. F: from `fibres`, U: umbilicus, unrolls: name -> file or folder, unit: working voxel in um"""
+    C = np.stack([U[:, 0], U[:, 2], U[:, 1]], 1) * SCAN / unit
+    P = np.concatenate([x for _, x in F]) * SCAN / unit
+    th = np.arctan2(P[:, 1] - np.interp(P[:, 2], C[:, 0], C[:, 2]), P[:, 0] - np.interp(P[:, 2], C[:, 0], C[:, 1]))
+    near = Near(P)
+    res = {}
+    for name, f in unrolls.items():
+        t = time.time()
+        Q = nodes_npz(U, f, near, unit) if f.endswith(".npz") else nodes_tifxyz(f, near, unit)
+        X, n, w = (np.concatenate([q[i] for q in Q]) for i in range(3))
+        del Q
+        res[name] = r = score(*between(C, X, n, w, P), F, th, unit)
+        if say:
+            say(
+                name,
+                json.dumps({k: v for k, v in r.items() if k != "per_fibre"}),
+                f"{time.time() - t:.0f} s",
+                flush=True,
+            )
+    return res
 
 
 def main():
@@ -258,26 +332,10 @@ def main():
     if len(a) < 5:
         print(__doc__)
         return
-    unit = float(opt("--unit", 8.64))
     only = set(json.load(open(opt("--only")))) if opt("--only") else None
     F = fibres(a[0], float(a[2]), float(a[3]), only)
-    U = umbilicus(a[1])
-    C = np.stack([U[:, 0], U[:, 2], U[:, 1]], 1) * SCAN / unit
-    P = np.concatenate([x for _, x in F]) * SCAN / unit
-    th = np.arctan2(P[:, 1] - np.interp(P[:, 2], C[:, 0], C[:, 2]), P[:, 0] - np.interp(P[:, 2], C[:, 0], C[:, 1]))
-    near = Near(P)
-    res = {}
-    print(f"{len(F)} fibres, {len(P)} samples", flush=True)
-    for q in [q for q in a[4:] if "=" in q]:
-        t = time.time()
-        name, f = q.split("=", 1)
-        Q = nodes_npz(U, f, near, unit) if f.endswith(".npz") else nodes_tifxyz(f, near, unit)
-        X, n, w = (np.concatenate([q[i] for q in Q]) for i in range(3))
-        del Q
-        res[name] = r = score(between(C, X, n, w, P), F, th)
-        print(
-            name, json.dumps({k: v for k, v in r.items() if k != "per_fibre"}), f"{time.time() - t:.0f} s", flush=True
-        )
+    print(f"{len(F)} fibres, {sum(len(x) for _, x in F)} samples", flush=True)
+    res = read(F, umbilicus(a[1]), dict(q.split("=", 1) for q in a[4:] if "=" in q), float(opt("--unit", 8.64)))
     if opt("--out"):
         json.dump(res, open(opt("--out"), "w"))
 

@@ -1,0 +1,105 @@
+# From the scan to the ink, step by step
+
+One window of 3,000 slices (2.9 cm) of PHerc1451 as the example. Times are from one PC (16 threads, 32 GB of RAM, one RTX 3090) that did other work at the same time.
+**Ours** are steps 4 and 5, the script in step 2 and the command `rays`. Everything else is villa, the code of the Vesuvius Challenge team, or somebody else's work as named.
+
+| Step | Whose | Time | Needs |
+|---|---|---|---|
+| [1 Scan](#1-scan) | Vesuvius Challenge | – | – |
+| [2 Evidence for the fit](#2-evidence-for-the-fit) | villa, the team's model, LynnHenry's recipe, our script | 10 min and 1.5 h | graphics card |
+| [3 Spiral fit](#3-spiral-fit) | villa | 1 h | graphics card, 7 GB on it |
+| [4 Repair](#4-repair) | **ours** | 20 min | CPU, 9 GB of RAM |
+| [5 Flat segments of the whole scroll](#5-flat-segments-of-the-whole-scroll) | **ours** | minutes | CPU |
+| [6 VC3D](#6-vc3d) | villa | 4 min | – |
+| [7 Ink](#7-ink) | villa, ink models of the team and others | hours | graphics card |
+
+## 1 Scan
+
+Nothing to run. The scans, the surface predictions and the fibre predictions are [public](https://scrollprize.org/data) and can be read from the bucket without a copy:
+
+```
+s3://vesuvius-challenge-open-data/PHerc1451/volumes/20260319101107-2.399um-0.2m-78keV-masked.zarr
+```
+
+You also need the *umbilicus*, the centre line of the scroll. The team's files for PHerc1451, PHerc0139 and PHercMANB lie in [umbilicus/](../umbilicus).
+
+## 2 Evidence for the fit
+
+**Surface tracks** (villa, in `spiral-fitting`): short lines on the predicted surface, which stay on one sheet.
+
+```
+python extract_surface_tracks.py --predictions SURFACE_PREDICTION.zarr/0 --out tracks/PHerc1451_z09000.dbm --z-min 9000 --z-max 12000
+```
+
+**Crossings of the winding model** (the team's winding surface model v3, LynnHenry's S4 recipe): where rays cross the sheets, and how many windings apart. villa's own script for this needs a finished fit
+as its start. Our script in [fibre-fit](https://github.com/TAUIL-Abd-Elilah/fibre-fit) works before the first fit, and also writes the outer shell and the number of windings:
+
+```
+python -m kfit.data PHerc1451 DATA
+python -m kfit.winding PHerc1451 WORK --data DATA --villa-wsm path/to/villa
+```
+
+**Optional, ours: correct the numbers before the fit.** `rays` solves the winding numbers of these crossings and writes them back in the same format, together with the settings that go with them. villa's fit
+then starts with better input ([what it gains](../README.md#better-input-for-villas-own-fit)). 10 minutes on the CPU.
+
+```
+python -m spiralrepair rays my_job.json better_input
+```
+
+## 3 Spiral fit
+
+villa, in `spiral-fitting`. `inputs.json` names the files of step 2, [villa's tutorial](https://scrollprize.org/tutorial_spiral) explains it. Our settings are in `jobs/fit_config_PHerc1451.json` and `jobs/fit_config_PHerc0139.json`.
+
+```
+FIT_SPIRAL_CONFIG_OVERRIDES='{"z_begin": 9000, "z_end": 12000, "optimizer_num_training_steps": 10000, ...}' \
+    python fit_spiral.py --inputs inputs.json --object-store PHerc1451.vcobj --object-store-author YOU
+```
+
+Out comes `checkpoint_fitted.ckpt`.
+
+## 4 Repair
+
+Ours. `init` reads the job from the checkpoint, `run` solves the winding numbers, moves the sheets, pulls them onto the papyrus and writes the segments.
+
+```
+python -m spiralrepair init out/RUN/checkpoint_fitted.ckpt tracks/PHerc1451_z09000.dbm path/to/villa PHerc1451_z09000.json
+python -m spiralrepair run PHerc1451_z09000.json
+```
+
+In the folder `work` of the job: `segments/` with one tifxyz segment per winding, a flat CT image of each, `support.tif` (how much evidence stands behind every place), and `sheets.npz` / `snapped.npz`, the same
+sheets in one file for the next step. The last part reads 23 GB of the scan from the bucket, unless `ct` in the job names a local copy. [All entries of a job](inputs.md).
+
+## 5 Flat segments of the whole scroll
+
+Ours. Windows overlap by 3 mm. Name the neighbour in the job (`neighbour`) and a window takes over its winding numbers, then put the windows together:
+
+```
+python -m spiralrepair join PHerc1451.npz work/z01800/snapped.npz work/z03600/snapped.npz work/z06300/snapped.npz work/z09000/snapped.npz work/z11700/snapped.npz
+python -m spiralrepair export PHerc1451_z09000.json PHerc1451.npz PHerc1451_segments
+```
+
+How right is the result? [Score it](test.md#score-your-own-unroll) on hand-traced fibres.
+
+## 6 VC3D
+
+villa's import tool. First create the project in VC3D (`File` → `Open Data Catalog…`, choose the scroll, `Create Project...`), then close VC3D and import:
+
+```
+vc_object_ingest --db PHerc1451.vcobj --author YOU --derive-uuids NAMESPACE --volume-uuid 20260319101107 --scale-factor 1 --surface PHerc1451_segments
+```
+
+`NAMESPACE` is any UUID. The segments of both scrolls on the [release page](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) can be imported the same way, without steps 1 to 5.
+
+## 7 Ink
+
+villa's two commands, for one segment: sample the layers of the scan around it, then run an ink model. The segments lie in full-resolution coordinates of the 2.4 µm scan. `--group-idx 2` reads it at 9.6 µm, which is what the 9 µm models expect.
+
+```
+vc_render_tifxyz --volume s3://vesuvius-challenge-open-data/PHerc0139/volumes/20260102150214-2.399um-0.2m-78keV-masked.zarr/ \
+    --segmentation PHerc0139_segments_z00900-16250/w060 --zarr-output w060_9um.zarr --scale 1 --group-idx 2 --num-slices 28 \
+    --cache-gb 16 --voxel-size 2.399 --voxel-unit micrometer
+uv run --extra models python -m vesuvius.ink_detection.inference.infer w060_9um.zarr MODEL.pth w060_ink.tif --overlap 0.5 --blend-mode hann --direction both
+```
+
+We have not run the first of these two commands ourselves: the options come from villa's [ink tutorial](https://scrollprize.org/tutorial5) and from the source of the tool. For our own pictures we used villa's inference code with
+our own sampling of the scan. The ink models are not ours. Models that were trained on a scroll see its known letters better than new ones, so say which model you used when you show a map.
