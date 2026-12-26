@@ -581,37 +581,39 @@ The table gives the outermost three windings with at least 200 places; − means
 | Slices | villa's fit | fit + repair | repair, largest on the way | sheetwalk |
 |---|---|---|---|---|
 | **PHerc1451** | | | | |
-| 1800–3900 | −7.0 | −2.6 | −2.6 | +0.5 |
-| 3600–6600 | −9.0 | −3.0 | −3.1 | −0.1 |
-| 6300–9300 | −7.6 | −2.2 | −2.2 | +0.2 |
-| 9000–12000 | −5.8 | −0.5 | −1.0 | 0.0 |
-| 11700–14970 | −6.8 | −1.0 | −1.1 | 0.0 |
+| 1800–3900 | −8.5 | −2.8 | −2.9 | −0.1 |
+| 3600–6600 | −11.2 | −3.5 | −3.6 | −0.1 |
+| 6300–9300 | −12.3 | −4.6 | −4.8 | −0.4 |
+| 9000–12000 | −7.9 | −0.2 | −0.5 | +0.8 |
+| 11700–14970 | −8.0 | −1.1 | −1.5 | −0.1 |
 | **PHerc0139** | | | | |
-| 900–2900 | −20.5 | +1.1 | +1.9 | +1.6 |
+| 900–2900 | −23.0 | +0.1 | +1.6 | +1.7 |
 | 2600–5600 | −19.7 | +0.7 | +3.0 | +3.8 |
 | 5300–8300 | −13.4 | +0.6 | +2.9 | +3.8 |
 | 8000–11000 | −11.1 | +4.5 | +4.7 | +2.9 |
-| 10700–13700 | −19.3 | −2.2 | −3.8 | +2.9 |
-| 13400–16400 | −22.8 | −3.6 | −5.8 | +2.9 |
-| 16100–19200 | −32.3 | −8.9 | −9.1 | −0.2 |
+| 10700–13700 | −19.3 | −2.3 | −3.9 | +2.9 |
+| 13400–16400 | −25.4 | −5.6 | −6.6 | +3.0 |
+| 16100–19200 | −45.5 | −11.2 | −11.8 | +2.9 |
 | **PHerc0139 against jury's joined count** | | | | |
 | 900–2900 | −23.0 | +0.3 | +1.6 | +2.0 |
 | 2600–5600 | −19.3 | +0.8 | +3.0 | +4.0 |
 | 5300–8300 | −13.3 | +0.7 | +3.0 | +4.0 |
 
-- **villa's fit loses 6 to 9 windings on PHerc1451 and 11 to 32 on PHerc0139,** against sheetwalk's count 6 to 11 and 15 to 46.
-- **The repaired fit** is 1 to 3 behind on PHerc1451. On slices 900–11000 of PHerc0139 it has the same numbers up to our winding 72 and then runs up to 5 too high; on slices 10700–19200 it is 2 to 9 behind.
-- **On PHerc1451 the two other counts agree** (at most one winding apart at 93 to 97 % of the places), although one uses the winding model and the other does not. So what we are missing there is most likely our mistake.
+- **villa's fit loses 8 to 12 windings on PHerc1451 and 11 to 46 on PHerc0139,** against sheetwalk's count 6 to 11 and 15 to 46.
+- **The repaired fit** is 0 to 5 behind on PHerc1451. On slices 900–11000 of PHerc0139 it has the same numbers up to our winding 72 and then runs up to 5 too high; on slices 10700–19200 it is 2 to 11 behind.
+- **Corrected the same evening:** our first reading of AndreasHad04's unrolls had used only half of each of his turns. It said 1 to 3 behind on PHerc1451 and 2 to 9 on slices 10700–19200 of PHerc0139, so we had looked better than we are. The table above uses all of his turns.
+- **On PHerc1451 the two other counts agree** (at most one winding apart at 95 to 99 % of the places), although one uses the winding model and the other does not. So what we are missing there is most likely our mistake.
 - **On PHerc0139 they do not.** From about our winding 73 on, sheetwalk's numbers and ours are both higher than AndreasHad04's, first by one, further out by up to 5. jury leaves 96 % of his numbers as they are. As far as we know nobody has counted these windings by hand: the team's published segments end at our winding 67.
 - His unrolls use the same winding model as ours, so they are no independent witness for mistakes of that model.
 - sheetwalk's author looked for the reason of its drift the same evening and comes to the same end: beyond w059 nobody can tell which count is right until people have marked something there ([docs/drift.md](https://github.com/musicowololo-source/sheetwalk/blob/main/docs/drift.md)).
-- **We tried hand-traced fibres for that, and it did not work.** Once around along a fibre is exactly one winding, and people traced about 110 turns beyond w059 on which all four unrolls have a number. But most of these fibres change by half a winding or more between their two ends, in every unroll,
-  and villa's fit, which we know loses windings, did not come out below zero. We had set that as the control, so the reading says nothing about any count.
+- **We tried hand-traced fibres for that, and they cannot decide it.** Once around along a fibre is exactly one winding, and people traced about 150 turns beyond w059 on which all four unrolls have a number. villa's fit comes out lowest there, 0.33 windings too few per turn, but its 95 % range (−0.85 to +0.21) includes zero. We had written down before that it must lie below zero, or the test does not count.
+  The other three lie between +0.19 and +0.50, with ranges just as wide: about two thirds of these fibres change by half a winding or more between their two ends, in every unroll. (Read twice with the same rule, because the first time half of AndreasHad04's turns were missing. The control failed both times.)
 
 **jury's own check** uses pairs of points on the segments that the team has finished, and counts a pair without an answer as wrong. Right number of windings between points side by side: ours 63.8 %, sheetwalk 64.8 %, AndreasHad04 66.2 %, turncount 45.5 %, the four joined 67.1 %.
 On ten windings corrected with [layerslip](https://github.com/cwklurks/layerslip): 77.0, 77.7, 80.1, 68.9 and 80.8 %. Ours is third of the four.
 
-**Numbering.** Our winding numbers on PHerc0139 are 8 higher than the names of the team's segments (w059 is our w067), sheetwalk's are the same as the team's, AndreasHad04's turns are one lower. Read on the segments w023 to w059, slices 5320–7480.
+**Numbering on PHerc0139, up to our winding 72.** Our numbers are 8 higher than sheetwalk's. They are 9 higher than AndreasHad04's turn numbers on three quarters of the turn and 8 higher on the rest, because his turns begin at another angle. The team's segments are pieces of the spiral that begin at different angles, and [w050 is only part of a turn](#counting-windings),
+  so our numbers are mostly 8 or 9 higher than their names. Most of w059 lies on our w067.
 
 ## What did not help
 

@@ -1,6 +1,6 @@
 # Rows of writing in the outer half of PHerc0139
 
-> **Correction (26 December, evening).** Until today this page said that all ten places lie outside the team's published segments. **Two of them do not.** Our winding numbers are 8 higher than the names of the team's segments, and we had compared the two
+> **Correction (26 December, evening).** Until today this page said that all ten places lie outside the team's published segments. **Two of them do not.** Our winding numbers are mostly 8 or 9 higher than the names of the team's segments, and we had compared the two
 > without noticing: the team's last segment, w059, is our winding 67. Our windings 66 and 67 lie on the team's w058 and w059 (85 % and 90 % of the two places). The other eight places are outside every published segment. The rule, the places, the scores and the checks are as they were.
 
 The team's published segments of PHerc0139 end at w059, our winding 67. Our repaired sheets go on to winding 126, and the [ink map in the viewer](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=113900&y=430&z=0.9&ink=1) covers

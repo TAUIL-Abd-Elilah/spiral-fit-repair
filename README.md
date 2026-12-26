@@ -26,8 +26,8 @@ no labels, no hand work.
 
 Ten places with clear rows of writing, eight of them outside the published segments, picked by a rule and with every check: [docs/rows.md](docs/rows.md).
 
-> **Known fault: PHerc0139 still has wrong winding numbers on slices 10700–19200.** There it still counts too few windings. At the outside of slices 10700–13700, 13400–16400 and 16100–19200 it is 2, 4 and 9 numbers behind AndreasHad04's count and 5, 10 and 14 behind sheetwalk's
-> (villa's fit: 19, 23 and 32, and 21, 28 and 46). The sheets themselves are there and can be opened, but do not rely on their numbers. Slices 16250–19200 are a separate set with numbers of their own.
+> **Known fault: PHerc0139 still has wrong winding numbers on slices 10700–19200.** There it still counts too few windings. At the outside of slices 10700–13700, 13400–16400 and 16100–19200 it is 2, 6 and 11 numbers behind AndreasHad04's count and 5, 10 and 14 behind sheetwalk's
+> (villa's fit: 19, 25 and 46, and 21, 28 and 46). The sheets themselves are there and can be opened, but do not rely on their numbers. Slices 16250–19200 are a separate set with numbers of their own.
 
 ## The whole path
 
@@ -151,12 +151,12 @@ AndreasHad04 scores his unrolls of [PHerc1451](https://github.com/AndreasHad04/v
 | Winding numbers at the outside | compared with | villa's fit | **fit + repair** |
 |---|---|---|---|
 | PHerc1451, all five windows | sheetwalk's count | −6 to −11 | **−1 to −4** |
-|  | AndreasHad04's count | −6 to −9 | **−1 to −3** |
+|  | AndreasHad04's count | −8 to −12 | **0 to −5** |
 | PHerc0139, slices 900–11000 | sheetwalk's count | −15 to −25 | **−4 to +2** |
-|  | AndreasHad04's count | −11 to −21 | **+1 to +5** |
+|  | AndreasHad04's count | −11 to −23 | **0 to +5** |
 | PHerc0139, slices 900–8300 | jury's joined count | −13 to −23 | **0 to +1** |
 | PHerc0139, slices 10700–19200 | sheetwalk's count | −21 to −46 | **−5 to −14** |
-|  | AndreasHad04's count | −19 to −32 | **−2 to −9** |
+|  | AndreasHad04's count | −19 to −46 | **−2 to −11** |
 
 [sheetwalk](https://github.com/musicowololo-source/sheetwalk) is made without a spiral fit and without the winding model. AndreasHad04's unrolls ([PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451), [PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled))
 use no villa fit either, but the same winding model as ours. [jury](https://github.com/RaduGoga/jury) by RaduGoga joins four published counts of PHerc0139 into one; our unroll is one of the four, villa's fit is not.
@@ -164,7 +164,7 @@ use no villa fit either, but the same winding model as ours. [jury](https://gith
 **How far you can trust the numbers.** On PHerc1451 sheetwalk and AndreasHad04 agree all the way out, so the 1 to 4 windings we are behind there are most likely our mistake. On slices 900–11000 of PHerc0139 sheetwalk's, AndreasHad04's and our numbers are the same up to our winding 72.
 Further out they drift apart: against jury's joined count our numbers run up to 3 too high and sheetwalk's up to 4. As far as we know nobody has counted these windings by hand, so do not rely on a number beyond winding 72. [Every window](docs/test.md#which-count-is-right)
 
-Our winding numbers on PHerc0139 are 8 higher than the names of the team's segments: their w059 is our w067.
+Our winding numbers on PHerc0139 are mostly 8 or 9 higher than the names of the team's segments, which begin at other angles than ours: most of their w059 is our w067 ([how the numbers of all projects relate](docs/test.md#which-count-is-right)).
 
 Place by place, the repaired unroll and sheetwalk are at most one winding apart on 89 % of PHerc1451 (slices 9000–12000) and 94 % of PHerc0139 (slices 900–5600), villa's fit on 24 % and 25 %. (The curve of PHerc0139 is from slices 8000–11000, where sheetwalk's count helped us to choose one setting. PHerc1451 is independent.)
 
