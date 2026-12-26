@@ -5,7 +5,8 @@ python -m spiralrepair.score FIBRES UMBILICUS.json Z0 Z1 NAME=SHEETS [NAME=SHEET
              the 2.4 um scan
   Z0 Z1      heights in fit voxels (9.6 um); only fibre length inside counts
   SHEETS     a file of this package (.npz) or a folder of tifxyz segments, one per winding. The winding numbers come from windings.csv
-             (first column = number, second = folder) or else from the folder names (w012, or the first number in the name).
+             (first column = number, second = folder) or else from the folder names: the number behind a w or t (w012, PHerc1451_t012), or
+             the one number that changes from name to name.
              Coordinates in other voxels than those of the 2.4 um scan: put their size in um behind the folder, NAME=FOLDER@9.6
   --unit     working voxel in um: 8.64 for PHerc1451 and 9.362 for PHerc0139, the voxels of the scans in which the public unrolls of these scrolls
              were made, so that all unrolls are read with the same reach
@@ -184,10 +185,37 @@ def segments_of(folder):
     f = Path(folder)
     if (f / "windings.csv").exists():
         return list(csv.reader(open(f / "windings.csv")))[1:]
-    number = lambda n: re.search(r"w(\d+)", n) or re.search(r"(\d+)", n)
-    W = [(number(d.name)[1], d.name) for d in sorted(f.iterdir()) if (d / "x.tif").exists() and number(d.name)]
-    assert W, f"no tifxyz segments with a winding number in {folder}"
-    return W
+    names = [d.name for d in sorted(f.iterdir()) if (d / "x.tif").exists()]
+    assert names, f"no tifxyz segments in {folder}"
+    return list(zip(numbers_in(names, folder), names))
+
+
+def numbers_in(names, folder="the folder"):
+    """the winding number in every folder name. The scroll's own number or a date stands in all of them, so without a w or t it is the number that changes"""
+    found = [re.findall(r"(?<![A-Za-z])[wt](\d+)", n)[:1] or re.findall(r"\d+", n) for n in names]
+    columns = list(zip(*found)) if len({len(q) for q in found}) == 1 else []
+    if len(columns) > 1 or len(names) > 1:
+        columns = [c for c in columns if len(set(c)) > 1]
+    if len(columns) != 1:
+        raise SystemExit(
+            f"{folder}: cannot tell the winding numbers from the folder names ({', '.join(names[:3])} ...).\n"
+            "Write them into a windings.csv in that folder: one header line, then number,folder in every line."
+        )
+    return columns[0]
+
+
+def self_test():
+    ok = lambda names, want: list(numbers_in(names)) == want
+    assert ok(["w012", "w013"], ["012", "013"]) and ok(["w012_a", "w012_b", "w013_a"], ["012", "012", "013"])
+    assert ok(["PHerc1451_t008", "PHerc1451_t009"], ["008", "009"]) and ok(["PHercParis4_t012", "PHercParis4_t144"], ["012", "144"])
+    assert ok(["12_20260411", "13_20260411"], ["12", "13"]) and ok(["7"], ["7"])
+    for names in (["PHerc1451_a", "PHerc1451_b"], ["3_20260411", "4_20260412"], ["title", "w012"]):
+        try:
+            numbers_in(names)
+        except SystemExit:
+            continue
+        raise AssertionError(names)
+    print("score: winding numbers are read from folder names as they should")
 
 
 def nodes_tifxyz(folder, near, unit):
@@ -315,6 +343,8 @@ def read(F, U, unrolls, unit, say=print):
         Q = nodes_npz(U, f, near, unit) if f.endswith(".npz") else nodes_tifxyz(f, near, unit)
         X, n, w = (np.concatenate([q[i] for q in Q]) for i in range(3))
         del Q
+        if say:
+            say(f"{name}: windings {w.min()} to {w.max()} near the fibres", flush=True)
         res[name] = r = score(*between(C, X, n, w, P), F, th, unit)
         if say:
             say(

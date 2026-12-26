@@ -538,7 +538,7 @@ letters that a public ink map shows stand upright ([picture](../images/PHerc1451
 It does not matter which tool made it. You need three things:
 
 1. **The unroll** as tifxyz segments, one folder per winding, in voxels of the 2.4 µm scan. Other voxels: write their size behind the folder, `mine=path/to/segments@9.6`. The winding numbers are taken from
-   a `windings.csv` (first column number, second column folder) or from the folder names (`w012`, `t012`, `12`).
+   a `windings.csv` (first column number, second column folder) or from the folder names (`w012`, `PHerc1451_t012`, `12`). The program prints which windings it found.
 2. **Hand-traced fibres:** the team's store of the scroll, for example
    [`PHerc1451/objects-hosted-v21.vcobj`](https://dl.ash2txt.org/other/annotators/fibers_db/PHerc1451/) (325 MB).
 3. **The umbilicus** of the scroll, in [`umbilicus/`](../umbilicus).

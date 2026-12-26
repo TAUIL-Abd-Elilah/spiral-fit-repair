@@ -174,13 +174,14 @@ def main():
         print(__doc__)
         return
     if a[0] == "test":
-        from . import layers, problem, refit, sheets, solver
+        from . import layers, problem, refit, score, sheets, solver
 
         solver.self_test()
         problem.self_test()
         sheets.self_test()
         refit.self_test()
         layers.self_test()
+        score.self_test()
     elif a[0] == "example":
         from .example import example
 
