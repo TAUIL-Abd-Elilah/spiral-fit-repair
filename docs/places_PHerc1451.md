@@ -1,0 +1,53 @@
+# Twenty places of PHerc1451 where two unrolls disagree
+
+[AndreasHad04's unroll of PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451) (v1.0) and ours (version 1.2) give many places different winding numbers. At each such place
+at least one of the two has changed to a neighbouring sheet.
+**[The pictures, with both names](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/)** and [all positions as a CSV](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/PHerc1451_20_places.csv) (z, y, x in full voxels of the 2.4 µm scan)
+
+**The question.** A raw horizontal cut through the scan carries three marks. At P both unrolls lie on the same sheet. Further along the winding they are one number or more apart: from
+P one unroll leads to the mark "AndreasHad04", the other to the mark "Abd Elilah". Which of the two lies on the same sheet of papyrus as P, or can you not tell (or neither)?
+
+## How the places were picked
+
+The rule was written down before any picture was made, and it treats both unrolls the same way.
+
+1. Both unrolls are read from their published tifxyz files and cut at 275 planes, 0.46 mm apart (slices 1800 to 14970 of the 9.6 µm volume). A constant offset between the two surfaces (7 µm) is taken out.
+   The two are *together* where they lie within 24 µm of each other.
+2. A *place* is where two stretches of at least 0.75 mm follow each other within 3 mm along a winding, the two unrolls are together on both, and the difference of their winding numbers is not the same.
+   On the second stretch both sheets in question are sheets of both unrolls.
+3. We walked along our sheets and along his. Only the places that both walks find are used: 1,204.
+4. P lies 0.4 mm before the end of the first stretch, the two marks 0.4 mm after the start of the second. Each mark is the mean of the two unrolls' positions.
+5. The scan decides the rest: P and both marks must lie on papyrus, and there must be a gap between the two marks, so that they are two sheets to the eye.
+6. A random list with a fixed seed is taken from the top, places nearer than 5 mm to one already taken are left out. The first 38 of the list gave the 20 places: 2 were too near, 3 had a mark off the
+   papyrus, 13 had no gap between the two marks. Nobody dropped a place by eye.
+
+## The names
+
+At first the marks carried the letters a and b, drawn by lot for every place, and the key was closed. [The page of that time](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/blob/8316980/docs/blind_PHerc1451.md) gives its SHA-256.
+
+**On 26 December 2026 the names were put on the pictures, before AndreasHad04 had answered.** Abd Elilah decided this. The reason: AndreasHad04 goes through the places in the scan and has his own unroll at hand,
+so he can look up his own mark at any time. A closed key would have hidden nothing from him. So his answers are not blind, and we do not call them blind. The 20 places are the same as before.
+
+The key with its random salt is [here](places_PHerc1451_key.json). Its SHA-256 is still the one published before:
+
+```
+fd4fbd0cea0048602a62f007da593cfebc2307fc69808d1dec0edd90f0dce35b
+```
+
+Two sets of answers were saved while the key was closed. They are published together with AndreasHad04's, so that they do not lead him while he looks.
+
+| Answers by | saved on 26 December | SHA-256 of the file |
+|---|---|---|
+| sheetwalk's published mesh: which mark does it put on the sheet of P? A program, not a person, and we compared our unroll with it while we made version 1.2 | 02:26 UTC | `b4bf870c4f6fe8dc64b66fd5744db149808e46bf1f20c1457dfd8de0541f3421` |
+| Claude, the AI assistant that works on this project, by eye from the pictures alone | 07:05 UTC | `5fcf93522a159901a667573edac3b2e027711cc2333709cf789bde99245ef3c3` |
+
+## What will be counted
+
+For everyone who answers: at how many places our unroll kept the sheet, at how many AndreasHad04's did, and how many were left open. Each set of answers has its own row, they are not added up.
+All 20 places are published with all answers, whoever is right. We say that one of the two is ahead only if a two-sided sign test on the decided places gives p < 0.05. A second row leaves out the places that one of
+the two unrolls marks as doubtful itself: our `support.tif` is 0 at one of the marks (no evidence, 26 % of our area), or his `mark.tif` is 2, 3 or 4 (17 % of his area).
+Nothing is tuned on these places.
+
+## Results
+
+Open. AndreasHad04 is looking at the places.
