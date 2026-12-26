@@ -24,6 +24,7 @@ label { border: 1px solid var(--line); border-radius: 6px; padding: 7px 14px; cu
 label:has(input:checked) { background: #2f4a6b; border-color: #6ea3e0; }
 label:focus-within { outline: 2px solid #9cc7ff; outline-offset: 2px; }
 input { accent-color: #6ea3e0; margin: 0 6px 0 0; }
+.ans { max-width: none; margin: 0; padding: 0 16px 14px; font-size: 15px; }
 button { font: inherit; color: var(--ink); background: #2b2e33; border: 1px solid var(--line); border-radius: 6px; padding: 7px 14px; cursor: pointer; }
 button:hover { background: #363a40; }
 .bar { position: fixed; left: 0; right: 0; bottom: 0; background: #1d1f22f2; border-top: 1px solid var(--line); }
@@ -37,6 +38,8 @@ button:hover { background: #363a40; }
 <p>At <b class="p">P</b>, <a href="https://github.com/AndreasHad04/voluta-pherc1451">AndreasHad04's unroll</a> and <a href="https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair">Abd Elilah's</a> are on the same sheet. About 1 to 3 mm further along they are on different sheets: one goes to the mark <b class="his">AndreasHad04</b>, the other to the mark <b class="ours">Abd Elilah</b>.</p>
 <p>Follow the sheet that carries <b class="p">P</b>. Whose mark does it lead to, or can you not tell? Click a picture to hide or show the marks. All positions: <a href="PHerc1451_20_places.csv" download>CSV with z, y, x</a> in full voxels of the 2.4 µm scan. The same rule finds many more places; nobody has looked at those yet: <a href="PHerc1451_all_places.csv" download>1,195 on PHerc1451</a>, <a href="PHerc0139_all_places.csv" download>9,811 on PHerc0139</a>. <a href="all/"><b>Open all of them in the browser</b></a></p>
 <p>The places come from a fixed rule and a random list. Nobody picked them by eye, and all 20 stay in, whoever is right. <a href="https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/blob/main/docs/places_PHerc1451.md">The rule</a></p>
+<p><b>Answers so far.</b> AndreasHad04 looked at all 20 in the scan: his unroll stays on the sheet at 10 places, Abd Elilah's at 1, and 9 are open. Two other sets of answers point the same way. If you want to look for yourself, do that first: the answers for each place stay hidden until you ask for them.</p>
+<p><button id="ans" aria-pressed="false">Show the answers</button> &nbsp;<a href="PHerc1451_20_answers.csv" download>All answers as a CSV</a></p>
 <div id="list"></div>
 </main>
 <div class="bar"><div><output id="out">No answers yet</output><button id="copy">Copy my answers</button></div></div>
@@ -50,7 +53,7 @@ fetch('places.json').then(r => r.json()).then(J => {
     const n = String(p.place).padStart(2, '0'), s = document.createElement('section');
     s.innerHTML = `<div class="head"><h2>Place ${p.place}</h2><span>z ${p.z} · P ${p.P.join(', ')} · ${HIS} ${p[HIS].join(', ')} · ${OURS} ${p[OURS].join(', ')} (x, y in the 2.399 µm scan ${J.volume})</span></div>
 <div class="pic" role="button" tabindex="0" aria-label="hide or show the marks"><img src="${n}.jpg" width="1200" height="1240" loading="lazy" alt="Cut through the scan at place ${p.place} with the marks P, ${HIS} and ${OURS}"></div>
-<div class="foot"><fieldset aria-label="Place ${p.place}">${[HIS, OURS, "can't tell"].map(v => `<label><input type="radio" name="p${p.place}" value="${v}"${S[p.place] === v ? ' checked' : ''}>${v}</label>`).join('')}</fieldset></div>`;
+<div class="foot"><fieldset aria-label="Place ${p.place}">${[HIS, OURS, "can't tell"].map(v => `<label><input type="radio" name="p${p.place}" value="${v}"${S[p.place] === v ? ' checked' : ''}>${v}</label>`).join('')}</fieldset></div><p class="ans" hidden></p>`; s.dataset.place = p.place;
     const pic = s.querySelector('.pic'), img = pic.querySelector('img'), flip = () => { const raw = img.src.includes('_raw'); img.src = raw ? n + '.jpg' : n + '_raw.jpg'; img.height = raw ? 1240 : 1200; };
     pic.onclick = flip; pic.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
     s.querySelectorAll('input').forEach(i => i.onchange = () => { S[p.place] = i.value; show(J.places.length); });
@@ -58,6 +61,15 @@ fetch('places.json').then(r => r.json()).then(J => {
   }
   show(J.places.length);
 });
+let A = null;
+document.getElementById('ans').onclick = async e => {
+  const b = e.target; if (!A) { b.textContent = 'Loading'; try { A = Object.fromEntries((await (await fetch('answers.json')).json()).answers.map(a => [a.place, a])); } catch (x) { b.textContent = 'Could not load, try again'; return; } }
+  const on = b.getAttribute('aria-pressed') !== 'true', say = v => v ? `<b class="${v === HIS ? 'his' : 'ours'}">${v}</b>` : "can't tell"; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Hide the answers' : 'Show the answers';
+  for (const s of document.querySelectorAll('section')) {
+    const a = A[s.dataset.place], q = s.querySelector('.ans'), sure = a.how_sure ? ` (${Math.round(100 * a.how_sure)} % sure)` : '', guess = a.names_hidden_from_him ? '' : ', could guess the names', two = a.two_programs_of_his ? `, two programs of his say ${say(a.two_programs_of_his)}` : '';
+    q.innerHTML = `Whose unroll stays on the sheet of P? AndreasHad04's answer: ${say(a[HIS])}${sure}${guess}${two} · sheetwalk's mesh: ${say(a.sheetwalk)} · Claude's answer: ${say(a.Claude)}`; q.hidden = !on;
+  }
+};
 document.getElementById('copy').onclick = async e => { const t = document.getElementById('out').textContent; try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } catch (x) { const r = document.createRange(); r.selectNodeContents(document.getElementById('out')); getSelection().removeAllRanges(); getSelection().addRange(r); e.target.textContent = 'Selected, press Ctrl+C'; } setTimeout(() => e.target.textContent = 'Copy my answers', 2000); };
 </script>
 </body>

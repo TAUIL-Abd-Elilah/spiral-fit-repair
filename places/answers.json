@@ -1,0 +1,186 @@
+{
+ "scroll": "PHerc1451",
+ "question": "whose mark lies on the sheet of P",
+ "answers": [
+  {
+   "place": 1,
+   "AndreasHad04": null,
+   "how_sure": null,
+   "names_hidden_from_him": false,
+   "two_programs_of_his": null,
+   "sheetwalk": "Abd Elilah",
+   "Claude": "Abd Elilah"
+  },
+  {
+   "place": 2,
+   "AndreasHad04": null,
+   "how_sure": null,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": null,
+   "Claude": "AndreasHad04"
+  },
+  {
+   "place": 3,
+   "AndreasHad04": null,
+   "how_sure": null,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": "AndreasHad04",
+   "Claude": null
+  },
+  {
+   "place": 4,
+   "AndreasHad04": "AndreasHad04",
+   "how_sure": 0.65,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": "AndreasHad04",
+   "Claude": "Abd Elilah"
+  },
+  {
+   "place": 5,
+   "AndreasHad04": "AndreasHad04",
+   "how_sure": 0.7,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": "Abd Elilah",
+   "Claude": "AndreasHad04"
+  },
+  {
+   "place": 6,
+   "AndreasHad04": "AndreasHad04",
+   "how_sure": 0.88,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": "AndreasHad04",
+   "Claude": "AndreasHad04"
+  },
+  {
+   "place": 7,
+   "AndreasHad04": null,
+   "how_sure": null,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": "AndreasHad04",
+   "Claude": null
+  },
+  {
+   "place": 8,
+   "AndreasHad04": "AndreasHad04",
+   "how_sure": 0.98,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": "AndreasHad04",
+   "Claude": "AndreasHad04"
+  },
+  {
+   "place": 9,
+   "AndreasHad04": "AndreasHad04",
+   "how_sure": 0.9,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": "AndreasHad04",
+   "Claude": "AndreasHad04"
+  },
+  {
+   "place": 10,
+   "AndreasHad04": "AndreasHad04",
+   "how_sure": 0.9,
+   "names_hidden_from_him": false,
+   "two_programs_of_his": null,
+   "sheetwalk": null,
+   "Claude": "AndreasHad04"
+  },
+  {
+   "place": 11,
+   "AndreasHad04": null,
+   "how_sure": null,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": "AndreasHad04",
+   "sheetwalk": "AndreasHad04",
+   "Claude": "AndreasHad04"
+  },
+  {
+   "place": 12,
+   "AndreasHad04": "AndreasHad04",
+   "how_sure": 0.85,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": null,
+   "Claude": "AndreasHad04"
+  },
+  {
+   "place": 13,
+   "AndreasHad04": null,
+   "how_sure": null,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": null,
+   "Claude": "AndreasHad04"
+  },
+  {
+   "place": 14,
+   "AndreasHad04": "AndreasHad04",
+   "how_sure": 0.95,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": "AndreasHad04",
+   "Claude": "AndreasHad04"
+  },
+  {
+   "place": 15,
+   "AndreasHad04": null,
+   "how_sure": null,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": "AndreasHad04",
+   "sheetwalk": "AndreasHad04",
+   "Claude": "AndreasHad04"
+  },
+  {
+   "place": 16,
+   "AndreasHad04": "AndreasHad04",
+   "how_sure": 0.85,
+   "names_hidden_from_him": false,
+   "two_programs_of_his": null,
+   "sheetwalk": "AndreasHad04",
+   "Claude": "Abd Elilah"
+  },
+  {
+   "place": 17,
+   "AndreasHad04": null,
+   "how_sure": null,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": "AndreasHad04",
+   "Claude": null
+  },
+  {
+   "place": 18,
+   "AndreasHad04": "Abd Elilah",
+   "how_sure": 0.85,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": "Abd Elilah",
+   "Claude": "Abd Elilah"
+  },
+  {
+   "place": 19,
+   "AndreasHad04": null,
+   "how_sure": null,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": "AndreasHad04",
+   "Claude": "AndreasHad04"
+  },
+  {
+   "place": 20,
+   "AndreasHad04": "AndreasHad04",
+   "how_sure": 0.65,
+   "names_hidden_from_him": true,
+   "two_programs_of_his": null,
+   "sheetwalk": null,
+   "Claude": "Abd Elilah"
+  }
+ ]
+}
