@@ -54,6 +54,17 @@ Slices 9000–12000 and 8000–11000: mean of three fits with different seeds; t
 - On the new fibres together (80 fibres, 4.7 m) the repair adds 10.2 points (95 % range 6.6 to 13.7).
 - The gain is an average, not a promise for every place: on PHerc0139, slices 8000–11000, 58 of the 101 fibre pieces got better and 43 worse, on the rest of PHerc1451 358 of 687 better and 317 worse.
 
+**The clean test of PHerc0139 by height.** We split the one saved reading afterwards; no unroll was read again.
+
+| Slices | length | fit as it is | **fit + repair** | gain in points (95 % range) | sheetwalk | AndreasHad04 |
+|---|---|---|---|---|---|---|
+| 900–5300 | 10.3 m | 34.0 % | **48.4 %** | +14.4 (10.6 to 17.9) | 51.2 % | 57.2 % |
+| 11000–13400 | 9.0 m | 29.0 % | **33.5 %** | +4.5 (2.2 to 7.0) | 40.5 % | 39.9 % |
+| 13400–16100 | 11.2 m | 28.9 % | **35.9 %** | +7.0 (4.9 to 9.1) | 45.0 % | 48.7 % |
+| 16100–19200 | 4.2 m | 37.7 % | **40.5 %** | +2.8 (−0.9 to 6.6) | 48.5 % | 54.1 % |
+
+On slices 16100–19200 the gain can be chance. On the three lower parts, where windings are still missing at the outside ([how many](#counting-windings)), the repair brings less than at the top.
+
 Where an unroll loses a winding, two sheets share one number and a quarter of its winding is twice as long, so this table is too kind to it. The same
 readings with one ruler for all, within 42 µm of the fibre's own sheet (about a quarter of the usual distance between two sheets):
 
@@ -516,6 +527,8 @@ letters that a public ink map shows stand upright ([picture](../images/PHerc1451
 - Giving villa's own fit fewer rays where the sheets are pressed together, with the right number of windings: it still counts 32 where 35 are right
   (PHerc0139, slices 5300–8300, one fit). The same weighting repairs the count in our solve.
 - Starting from another public unroll instead of the fit, or averaging ours with it: no better than ours alone. (Both tried with version 1.1.)
+- A second round on the three lowest windows of PHerc0139: villa's fit again with our solved rays, then the repair again. The outermost winding then lies 4.5, 8.9 and 12.8 windings behind sheetwalk's count
+  instead of 4.8, 10.2 and 13.7 (the usual fit: 21.0, 28.5 and 46.2). We had set 3 windings as the least gain for making new files, so the released files stay as they are.
 - Extra evidence from the CT step across a sheet, refitting in small patches, and fitting again with only the higher winding count, without the solved rays (PHercMANB).
 
 ## Score your own unroll
