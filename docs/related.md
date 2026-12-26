@@ -29,6 +29,8 @@ Tools for single segments: [layercount](https://github.com/arandomhooman/layerco
 puts the right piece of the neighbouring segment where one has changed sheets, [herculaneum-first-pass-sheets](https://github.com/ArcheyChen/herculaneum-first-pass-sheets) has sheetwalk's windings of eight more scrolls and a tool to repair the places where such a sheet jumps, [papyrus-ridge-tracer](https://github.com/waleed2247/papyrus-ridge-tracer) repairs GrowPatch patches just past a checked edge where two tracers disagree, [sheet-guard](https://github.com/archie-fox/sheet-guard)
 repairs tifxyz segments, and [SheetSnap](https://github.com/Ranashubham19/vesuvius-sheetsnap) moves a finished mesh onto the papyrus
 without letting it cross itself, the same kind of step as our last one.
+[REFINA](https://github.com/abrahambohorquez/refina-vesuvius) by Abraham Bohorquez (26 December) solves that step exactly, as one minimum cut, and tested it on two scrolls we have never worked on: the share of ATLAS-15k points within 2 voxels of the surface
+goes from 40.4 to 57.5 % on PHerc1203 and from 37.8 to 55.0 % on PHerc1218. It leaves the winding numbers as they are, takes any tifxyz and could therefore also run on repaired sheets; we have not tried that.
 
 **Patches for the fit that nobody had to check by hand.** [OneSheet](https://github.com/praysimanjuntak/onesheet) by praysimanjuntak grows patches from the team's surface tracks, leaves out those that lie
 on two sheets and numbers the windings between the others with lattice-unroll. On three windows of Scroll 1 villa's fit then has 66 to 80 % of the points that people marked on the right winding, against 56 to 75 % with

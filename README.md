@@ -12,7 +12,7 @@ no labels, no hand work.
 - **[Score any unroll](#two-ways-to-use-it),** made with any tool, on hand-traced fibres. Two other projects publish numbers from this scorer:
   [AndreasHad04](https://github.com/AndreasHad04/voluta-pherc1451) and [sheetwalk](https://github.com/musicowololo-source/sheetwalk#how-right-is-it).
 - **[Places to test a tracer on](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/):** 11,006 places in the scans where two unrolls of a scroll go to different sheets.
-  Two other projects test on them: [OneSheet](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#a-referee-between-two-unrollings) by praysimanjuntak and [papyrus-ridge-tracer](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/production/transfer/divergence/ct_route) by AnonymousCat.
+  Two other projects use them: [OneSheet](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#a-referee-between-two-unrollings) by praysimanjuntak tests its sheet follower on 120 of them, and [papyrus-ridge-tracer](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/contact139/branch_review) by AnonymousCat turns 100 of them into a page that shows an unwrapper where to look first.
 
 | PHerc0139, slices 900–16250: 116 windings, 9.9 m | PHerc1451: 69 windings, 3.7 m |
 |---|---|
