@@ -76,6 +76,11 @@ Without the places that one of the two unrolls marks as doubtful itself, only 6 
 
 These are only places where the two unrolls differ. The count says who is right where they differ, not how much of either unroll is right.
 
+**Where our unroll leaves the sheet.** We followed our sheet from P through every step of the tool. At all 10 places where his stays, the change is already in the corrected winding numbers; moving the sheets onto the papyrus made none of them.
+At 4 of them (6, 12, 16, 20) villa's fit had the jump before and the repair kept it. At 2 (4 and 5) the fit was right and our correction made the jump. At the other 4 it is not clear which sheet the fit follows.
+Over all 1,195 places of PHerc1451, where nobody has checked yet who is right: the fit already went the way of our unroll at 349, the way of his at 230, and at 616 it is not clear which sheet the fit follows.
+(Clear means: the fit passes within 48 µm of P and of one mark, and at least twice as far from the other.)
+
 Place by place, whose unroll stays on the sheet of P (– = could not tell; the number is how sure he is, from 0 to 1):
 
 | Place | AndreasHad04 | sheetwalk | Claude |
