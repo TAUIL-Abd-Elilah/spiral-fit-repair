@@ -504,6 +504,8 @@ and scored once: 55.6 % with the repair, 54.8 % for the fit alone (+0.8 points, 
 56.8 % against 51.5 % (+5.3 points, 3.4 to 7.2): the repaired unroll has more windings, so a quarter of one is shorter.
 sheetwalk is better than ours here (58.4 % and 60.2 %).
 
+
+
 ## Same places on four unrolls
 
 ![The same place of PHerc1451 on four unrolls](../images/region.jpg)

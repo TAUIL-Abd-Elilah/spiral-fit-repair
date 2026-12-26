@@ -19,6 +19,8 @@ no labels, no hand work.
 
 ![Ink map on windings 60 to 65 of PHerc0139, 45 cm of the unrolled scroll: rows of writing](images/ink_PHerc0139.jpg)
 
+The ten clearest rows of writing from winding 60 outward, picked by a rule and with every check: [docs/rows.md](docs/rows.md).
+
 > **Known fault: PHerc0139 still has wrong winding numbers on slices 10700–19200.** There it still counts too few windings. Compared with sheetwalk's count the outermost winding is 5 numbers behind on slices 10700–13700, 10 on 13400–16400 and 14 on 16100–19200
 > (villa's fit: 21, 28 and 46). The sheets themselves are there and can be opened, but do not rely on their numbers. Slices 16250–19200 are a separate set with numbers of their own.
 
@@ -178,6 +180,14 @@ of a winding is in [the table above](#how-it-compares).
 Halfway along this line villa's fit changes to another sheet; the repaired fit follows the line. We chose this place because the difference is large. [Here are all 35 places](images/letters_all.jpg), good and bad,
 one per segment, fixed by the team's own ink map before we had made any: on average one winding of the fit lies on the team's sheet over 60 % of a place, one of the repaired fit over 75 % (better in 25 places, worse in two, about the same in 8).
 The repair keeps 3.8 points more of the writing together than the fit alone (95 % range 1.7 to 6.3, whole segments drawn again). The team's own segments stay well ahead; the letters counted are the ones found on them. [How we counted](docs/test.md#lines-of-writing). It is not a new reading.
+
+## Rows of writing outside the published segments
+
+The team's segments end at winding 59. A rule written down first picked the ten places from winding 60 outward where the ink map has the clearest rows. Six of them passed all three checks: an ink model that has never seen this scroll shows the same rows, the marks lie on fibres and cracks no more often than known letters do, and nothing is mirrored. It is not a new reading: AndreasHad04's ink pictures show these places too and came out first, and as far as we know nobody has read them. **[All ten places and checks](docs/rows.md)**
+
+![Winding 92 of PHerc0139, slices 3120–6248: the scan, two ink models on our sheet, and AndreasHad04's picture of the same place](images/rows/rows_01_w092.jpg)
+
+<sub>Winding 92, slices 3120–6248, 40 × 30 mm. Ink models: [Argus V3](https://huggingface.co/ruiconte/argus-v3) (trained on parts of this scroll), [TequilaYuen's models](https://huggingface.co/TequilaYuen/vesuvius-ink-9um-cross-scroll) (never saw this scroll), Studio by Priyank Aranke in [AndreasHad04's picture](https://github.com/AndreasHad04/pherc139-unrolled) (CC BY-NC 4.0).</sub>
 
 ## Run it on a whole scroll
 
