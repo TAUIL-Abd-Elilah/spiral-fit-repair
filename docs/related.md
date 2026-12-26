@@ -17,7 +17,8 @@ sure, and writes winding lines for the fit. [HerculeX](https://github.com/adambe
 into one strip and reads the ink. [scrollturns](https://github.com/NikhilGogu/scrollturns) by Nikhil Gogu gives every place of a scroll one turn number, writes the surfaces of all
 turns (PHerc0332, PHerc1667 and five sixths of Scroll 1), and also rays, patches and turn numbers for villa's fit. With his rays and patches added, villa's fit of PHerc0332 brings 68.2 %
 of the points on hand-traced test lines within a quarter turn, against 60.0 % for the team's best published fit; his rays alone gave no gain there. Ours starts from the villa fit you have and gives it back repaired.
-Tools for single segments: [layercount](https://github.com/arandomhooman/layercount) numbers all sheets around one click and lays the clicked one flat, [layerslip](https://github.com/cwklurks/layerslip) finds and undoes sheet switches, [sheet-guard](https://github.com/archie-fox/sheet-guard)
+Tools for single segments: [layercount](https://github.com/arandomhooman/layercount) numbers all sheets around one click and lays the clicked one flat, [layerslip](https://github.com/cwklurks/layerslip) finds and undoes sheet switches, [turnsplice](https://github.com/NunoPais04/turnsplice)
+puts the right piece of the neighbouring segment where one has changed sheets, [sheet-guard](https://github.com/archie-fox/sheet-guard)
 repairs tifxyz segments, and [SheetSnap](https://github.com/Ranashubham19/vesuvius-sheetsnap) moves a finished mesh onto the papyrus
 without letting it cross itself, the same kind of step as our last one.
 
@@ -29,6 +30,8 @@ fit, ours after it. We have not tried them together. OneSheet also found that vi
 Related work, different place in the pipeline: [vesuvius-windsync](https://github.com/mevlanayalcin/vesuvius-windsync) turns
 rays into a smooth winding field that is given **to** the fit; [cohomowind](https://github.com/ScrollPrize/villa/issues/3098) solves
 windings on surface-prediction sheetlets; [windcon](https://github.com/praysimanjuntak/windcon) and
-[wsm-v3-bridge](https://github.com/ToukoUrsin/wsm-v3-bridge) make the rays such a fit needs. wsm-v3-bridge also read the winding direction of a scroll before any fit, four days before our `direction` command.
+[wsm-v3-bridge](https://github.com/ToukoUrsin/wsm-v3-bridge) make the rays such a fit needs. [winding-bridges](https://github.com/NicholasWierenga/vesuvius-winding-bridges)
+by NicholasWierenga proposes pairs of points that belong on one winding; in 30 villa fits on two slabs of PHerc0139 they put 5.4 and 6.0 points more of the withheld trace length within a quarter turn than horizontal
+traces alone. wsm-v3-bridge also read the winding direction of a scroll before any fit, four days before our `direction` command.
 It replaces the repair step of our October tool [winding-audit](https://github.com/TAUIL-Abd-Elilah/spiral-winding-audit), which moved
 single nodes onto the nearest predicted sheet without deciding which winding that sheet belongs to.
