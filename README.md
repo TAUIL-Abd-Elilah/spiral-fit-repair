@@ -4,7 +4,7 @@
 them again, moves the sheets onto the papyrus and writes one flat segment per winding for VC3D. It works on the inputs your fit already has: no training,
 no labels, no hand work.
 
-- **[Repair your own fit](#two-ways-to-use-it):** two commands. Or [try it first](#try-it-in-5-minutes), in 5 minutes.
+- **[Repair your own fit](#two-ways-to-use-it):** two commands. Or [try it first](#try-it-in-7-minutes), in 7 minutes.
 - **Two whole scrolls, ready to open in VC3D:** PHerc1451 (69 windings, 12.6 cm tall, 4,893 cm²) **and all of PHerc0139** (116 windings, 17.6 cm tall, 15,269 cm²).
   [Look at them in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/) · [download the segments and flat images](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) · [how to open them](#open-a-whole-scroll-in-vc3d)
 - **[Score any unroll](#two-ways-to-use-it),** made with any tool, on hand-traced fibres. Two other projects publish numbers from this scorer:
@@ -72,7 +72,7 @@ AndreasHad04 used the hand fibres of PHerc0139 to choose between settings, as he
 **Where AndreasHad04's unroll of PHerc1451 and ours disagree,** his is right more often. A rule picked 20 such places. He looked at all of them in the scan: his unroll stays on the sheet at 10 places, ours at 1, 9 are open.
 [The pictures](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/), [all answers](docs/places_PHerc1451.md#results), and [all other places where the two differ](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/), for both scrolls.
 
-## Try it in 5 minutes
+## Try it in 7 minutes
 
 A small piece of PHerc1451 (600 slices, 5.8 mm). It needs Python and one download of 78 MB, no villa and no graphics card:
 
@@ -83,7 +83,7 @@ pip install -r requirements.txt
 python -m spiralrepair example
 ```
 
-We tested this in an empty folder with a fresh Python 3.13 on Windows: 91 seconds to install, 201 seconds to run, 2.4 GB of memory. This is what should come out:
+We tested this in an empty folder with a fresh Python 3.13 on Windows: 25 seconds to clone, 113 to install, 267 for the example with its download, 2.4 GB of memory. This is what should come out:
 
 ```
                   on one winding    within 42 um   sheets on the line of the picture
