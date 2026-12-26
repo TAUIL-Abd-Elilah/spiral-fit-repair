@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where two unrolls disagree: PHerc1451 and PHerc0139</title>
+<style>
+:root { color-scheme: dark; --bg: #131416; --card: #1d1f22; --line: #34373c; --ink: #ecebe7; --dim: #a9a7a0; --p: #ffe13c; --his: #5ad7ff; --ours: #ff963c; --on: #2f4a6b; --edge: #6ea3e0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 1240px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 10px; text-wrap: balance; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+p { max-width: 110ch; margin: 0 0 10px; }
+b.p { color: var(--p); } .his { color: var(--his); } .ours { color: var(--ours); }
+a { color: #9cc7ff; }
+.dim { color: var(--dim); font-size: 14px; }
+button, select, input[type=number], input[type=text] { font: inherit; color: var(--ink); background: #2b2e33; border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; min-height: 40px; }
+button { cursor: pointer; } button:hover { background: #363a40; } button:disabled { opacity: .45; cursor: default; }
+button[aria-pressed=true] { background: var(--on); border-color: var(--edge); }
+:focus-visible { outline: 2px solid #9cc7ff; outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; margin-top: 16px; align-items: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+.side { display: grid; gap: 14px; }
+#where { font-variant-numeric: tabular-nums; margin: 10px 0; min-height: 3em; overflow-wrap: anywhere; }
+.view { position: relative; background: #000; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; aspect-ratio: 1; max-height: max(420px, 66vh); margin: 0 auto; }
+.view canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+#state { position: absolute; left: 10px; bottom: 10px; background: #000b; padding: 3px 9px; border-radius: 5px; font-size: 14px; pointer-events: none; }
+#state:empty { display: none; }
+#map { display: block; width: 100%; height: 260px; cursor: crosshair; }
+label.num { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; color: var(--dim); }
+label.num input { width: 84px; padding: 7px 8px; }
+label.tick { display: flex; gap: 8px; align-items: center; min-height: 32px; cursor: pointer; }
+#note { width: 100%; margin-top: 8px; }
+.ans { margin-top: 12px; }
+kbd { background: #2b2e33; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-size: 13px; }
+@media (max-width: 940px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<h1>Where two unrolls disagree</h1>
+<p>At <b class="p">P</b>, <a href="https://github.com/AndreasHad04">AndreasHad04's unroll</a> and <a href="https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair">Abd Elilah's</a> are on the same sheet. A little further along they are on different sheets. <b>Follow the sheet from P: whose mark is on it?</b></p>
+<p class="dim">A program found these places with one fixed rule; most have not been checked by anyone. On PHerc0139 between heights 42,800 and 76,800, Abd Elilah's unroll is known to lose windings. The pictures come live from the public 2.4 µm scans. <a href="../">The 20 places of PHerc1451 with ready pictures</a></p>
+
+<div class="row" id="scrolls" role="group" aria-label="Scroll"></div>
+
+<div class="cols">
+<div>
+  <div class="row">
+    <button id="rand">Random place</button><button id="back" disabled>Back</button>
+    <button id="prev" aria-label="previous place in the list">◀</button>
+    <label class="num">Place <input id="num" type="number" min="1" step="1"></label>
+    <button id="next" aria-label="next place in the list">▶</button>
+  </div>
+  <div id="where" class="dim" aria-live="polite">Loading the list…</div>
+  <div class="view"><canvas id="cut" role="img" aria-label="Cut through the scan with the marks"></canvas><div id="state"></div></div>
+  <div class="row" style="margin-top:10px">
+    <button id="marks" aria-pressed="true">Marks</button>
+    <button id="up">Slice up</button><button id="down">Slice down</button><button id="home">Back to its slice</button>
+    <button id="zin" aria-label="zoom in">+</button><button id="zout" aria-label="zoom out">−</button>
+    <span id="dz" class="dim"></span>
+  </div>
+  <div class="card ans">
+    <h2>Who stays on the sheet of P?</h2>
+    <div class="row" id="answers" role="group" aria-label="Your answer"></div>
+    <input id="note" type="text" maxlength="300" placeholder="Note (optional)" aria-label="Note">
+  </div>
+</div>
+
+<div class="side">
+  <div class="card">
+    <h2>All places of this scroll</h2>
+    <canvas id="map" role="img" aria-label="Map of the places: winding from left to right, height from bottom to top"></canvas>
+    <p class="dim" style="margin:6px 0 0">Left to right: winding, inside to outside. Bottom to top: height. Click to open the nearest place. Green: answered by you.</p>
+  </div>
+  <div class="card">
+    <h2>Show only</h2>
+    <label class="num">Height from <input id="z0" type="number" step="100"> to <input id="z1" type="number" step="100"></label>
+    <label class="num" style="margin-top:6px">Winding from <input id="w0" type="number"> to <input id="w1" type="number"></label>
+    <label class="tick"><input id="open" type="checkbox"> only places I have not answered</label>
+    <label class="tick"><input id="hide" type="checkbox"> hide the names while I look</label>
+    <p class="dim" id="count" style="margin:4px 0 0"></p>
+  </div>
+  <div class="card">
+    <h2>Your answers</h2>
+    <p class="dim" id="sum">None yet</p>
+    <div class="row"><button id="copy">Copy</button><button id="save">Download CSV</button></div>
+    <p class="dim" style="margin:8px 0 0">They stay in this browser until you share them.</p>
+  </div>
+  <div class="card dim">
+    Lists with z, y, x in the 2.4 µm scan: <a href="../PHerc1451_all_places.csv" download>PHerc1451</a>, <a href="../PHerc0139_all_places.csv" download>PHerc0139</a><br>
+    Keys: <kbd>R</kbd> random, <kbd>←</kbd> <kbd>→</kbd> place, <kbd>↑</kbd> <kbd>↓</kbd> slice, <kbd>M</kbd> marks, <kbd>1</kbd> to <kbd>4</kbd> answer. Wheel or + / − zooms, drag moves.<br>
+    Scans: Vesuvius Challenge, CC BY-NC 4.0
+  </div>
+</div>
+</div>
+</main>
+<script>
+const BASE = 'https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/';
+const SCROLLS = {
+  PHerc1451: { zarr: 'PHerc1451/volumes/20260319101107-2.399um-0.2m-78keV-masked.zarr', depth: 59944 },
+  PHerc0139: { zarr: 'PHerc0139/volumes/20260102150214-2.399um-0.2m-78keV-masked.zarr', depth: 76953 },
+};
+const UM = 2.399, C = 128, HIS = 'AndreasHad04', OURS = 'Abd Elilah', WHO = [HIS, OURS, 'neither', "can't tell"];
+const $ = id => document.getElementById(id), store = 'places-all-v1';
+let S = {}, name = 'PHerc1451', list = [], shown = [], at = null, dz = 0, marks = true, zoom = 1, pan = [0, 0], img = null, run = 0, abort = null, trail = [];
+try { S = JSON.parse(localStorage.getItem(store) || '{}') || {}; } catch (e) {}
+const keep = () => { try { localStorage.setItem(store, JSON.stringify(S)); } catch (e) {} };
+const id = p => name + ':' + p.n, swapped = p => (p.n * 2654435761 >>> 16) % 2 === 1;      // which mark is called A when the names are hidden
+const label = (p, who) => $('hide').checked && !S[id(p)]?.a ? ((who === HIS) !== swapped(p) ? 'A' : 'B') : who;
+
+async function load(n) {
+  if (SCROLLS[n].list) return SCROLLS[n].list;
+  const r = await fetch('../' + n + '_all_places.csv');
+  if (!r.ok) throw new Error('list ' + r.status);
+  const L = (await r.text()).trim().split(/\r?\n/), h = L[0].split(','), i = k => h.indexOf(k), M = new Map();
+  for (const l of L.slice(1)) {
+    const c = l.split(','), k = +c[0];
+    if (!M.has(k)) M.set(k, { n: k, z: +c[i('z')] });
+    const q = M.get(k), m = c[i('mark')];
+    q[m] = [+c[i('x')], +c[i('y')]];
+    if (m === 'P') { q.his = +c[i('turn_AndreasHad04')]; q.w = +c[i('winding_Abd_Elilah')]; }
+  }
+  return SCROLLS[n].list = [...M.values()];
+}
+
+// one slab of a few slices of every cube that touches the square: the cubes are not packed, so a slice is one stretch of bytes
+async function cut(p, level, z, signal, tell) {
+  const f = 2 ** level, m = [0, 1].map(i => ((p[HIS][i] + p[OURS][i]) / 2 + p.P[i]) / 2);
+  const half = Math.max(...['P', HIS, OURS].flatMap(k => [0, 1].map(i => Math.abs(p[k][i] - m[i])))) + 550 / UM;
+  const x0 = Math.floor((m[0] - half) / f), y0 = Math.floor((m[1] - half) / f), n = Math.ceil(2 * half / f), zz = Math.floor(z / f), cz = Math.floor(zz / C);
+  const thick = level === 1 ? 3 : 1, s = Math.min(Math.max(zz % C - (thick >> 1), 0), C - thick), A = new Float32Array(n * n), jobs = [];
+  for (let i = Math.max(0, Math.floor(y0 / C)); i <= Math.floor((y0 + n - 1) / C); i++) for (let j = Math.max(0, Math.floor(x0 / C)); j <= Math.floor((x0 + n - 1) / C); j++) jobs.push([i, j]);
+  let done = 0; const all = jobs.length;
+  const one = async ([i, j]) => {
+    const u = `${BASE}${SCROLLS[name].zarr}/${level}/${cz}/${i}/${j}`; let b = null;
+    for (let t = 0; ; t++) {
+      try {
+        const r = await fetch(u, { signal, headers: { Range: `bytes=${s * C * C}-${(s + thick) * C * C - 1}` } });
+        if (r.status === 404 || r.status === 403) break;      // no cube there: outside of the mask
+        if (r.status !== 206) throw new Error('scan ' + r.status);
+        b = new Uint8Array(await r.arrayBuffer()); break;
+      } catch (e) { if (signal.aborted || t > 2) throw e; await new Promise(q => setTimeout(q, 400 * (t + 1))); }
+    }
+    if (b) for (let y = Math.max(y0, i * C); y < Math.min(y0 + n, i * C + C); y++) for (let x = Math.max(x0, j * C); x < Math.min(x0 + n, j * C + C); x++) {
+      let v = 0; for (let k = 0; k < thick; k++) v += b[k * C * C + (y - i * C) * C + x - j * C];
+      A[(y - y0) * n + x - x0] = v / thick;
+    }
+    tell(++done, all);
+  };
+  await Promise.all(Array.from({ length: 12 }, async () => { while (jobs.length) await one(jobs.shift()); }));
+  const H = new Uint32Array(256); let c = 0; for (const v of A) if (v > 0) { H[v | 0]++; c++; }
+  const q = g => { let a = 0; for (let i = 0; i < 256; i++) if ((a += H[i]) >= g * c) return i; return 255; }, lo = c ? q(.02) : 0, hi = Math.max(lo + 1, c ? q(.997) : 1);
+  const o = document.createElement('canvas'); o.width = o.height = n; const g = o.getContext('2d'), D = g.createImageData(n, n);
+  for (let i = 0; i < A.length; i++) { const v = (A[i] - lo) / (hi - lo) * 255; D.data[4 * i] = D.data[4 * i + 1] = D.data[4 * i + 2] = v; D.data[4 * i + 3] = 255; }
+  g.putImageData(D, 0, 0); return { o, x0: x0 * f, y0: y0 * f, n: n * f, empty: !c };
+}
+
+async function show() {
+  const p = at, me = ++run, z = p.z + dz; abort?.abort(); abort = new AbortController(); const sig = abort.signal; img = null; draw(); $('state').textContent = 'Loading the scan…';
+  try {
+    for (const level of [2, 1]) {
+      const r = await cut(p, level, z, sig, (a, b) => { if (me === run && level === 1) $('state').textContent = `Sharper picture ${a} of ${b}`; });
+      if (me !== run) return;
+      img = r; draw();
+    }
+    $('state').textContent = img.empty ? 'No scan here' : '';
+  } catch (e) { if (me === run && !sig.aborted) $('state').textContent = 'The scan could not be loaded. Try the place again.'; }
+}
+
+const cv = $('cut'), box = () => { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1, w = Math.round(r.width * d), h = Math.round(r.height * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return [w, h, d]; };
+function draw() {
+  const [w, h, d] = box(), g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, w, h); if (!img) return;
+  const k = Math.min(w, h) / img.n * zoom, ox = w / 2 - img.n * k / 2 + pan[0] * d, oy = h / 2 - img.n * k / 2 + pan[1] * d;
+  g.imageSmoothingQuality = 'high'; g.drawImage(img.o, ox, oy, img.n * k, img.n * k);
+  const X = q => [(q[0] + .5 - img.x0) * k + ox, (q[1] + .5 - img.y0) * k + oy];
+  if (marks) {
+    const Q = { P: X(at.P), [HIS]: X(at[HIS]), [OURS]: X(at[OURS]) }, mid = [0, 1].map(i => (Q[HIS][i] + Q[OURS][i]) / 2), hid = label(at, HIS) !== HIS;
+    for (const [m, col] of [['P', '#ffe13c'], [HIS, '#5ad7ff'], [OURS, '#ff963c']]) {
+      const q = Q[m], o = m === 'P' ? mid : Q[m === HIS ? OURS : HIS]; let v = [q[0] - o[0], q[1] - o[1]]; const l = Math.hypot(...v) || 1; v = v.map(a => a / l);
+      const t = m === 'P' ? 'P' : label(at, m), c = m !== 'P' && hid ? (t === 'A' ? '#d9a7ff' : '#9be28a') : col, R = 7 * d, E = 38 * d;
+      for (const [s, lw] of [['#000', 5 * d], [c, 2.5 * d]]) { g.strokeStyle = s; g.lineWidth = lw; g.beginPath(); g.arc(q[0], q[1], R, 0, 7); g.moveTo(q[0] + v[0] * R, q[1] + v[1] * R); g.lineTo(q[0] + v[0] * E, q[1] + v[1] * E); g.stroke(); }
+      g.font = `700 ${16 * d}px system-ui, "Segoe UI", sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'center'; const tw = g.measureText(t).width / 2 + 6 * d;
+      const x = Math.min(Math.max(q[0] + v[0] * (E + 10 * d), tw), w - tw), y = Math.min(Math.max(q[1] + v[1] * (E + 10 * d), 12 * d), h - 12 * d);
+      g.strokeStyle = '#000'; g.lineWidth = 5 * d; g.lineJoin = 'round'; g.strokeText(t, x, y); g.fillStyle = c; g.fillText(t, x, y);
+    }
+  }
+  const mm = 200 / UM * k, x = w - 14 * d; g.fillStyle = '#000a'; g.fillRect(x - mm - 8 * d, h - 36 * d, mm + 16 * d, 30 * d); g.fillStyle = '#ecebe7'; g.fillRect(x - mm, h - 13 * d, mm, 3 * d); g.font = `${13 * d}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('0.2 mm', x - mm / 2, h - 24 * d);
+}
+
+const mp = $('map'); let ext = null;
+function drawMap() {
+  const r = mp.getBoundingClientRect(), d = devicePixelRatio || 1; mp.width = r.width * d; mp.height = r.height * d; const g = mp.getContext('2d'); if (!list.length) return;
+  const f = (p, w, z) => [(p.w - ext[0] + 1) / (ext[1] - ext[0] + 2) * w, h0 - (p.z - ext[2]) / (ext[3] - ext[2]) * (h0 - 12 * d) - 0], h0 = mp.height - 6 * d; SCROLLS[name].f = p => f(p, mp.width);
+  const on = new Set(shown); g.globalAlpha = .55;
+  for (const p of list) { const [x, y] = f(p, mp.width); g.fillStyle = S[id(p)]?.a ? '#7be08a' : on.has(p) ? '#b9b7b0' : '#3b3e43'; const s = (S[id(p)]?.a ? 5 : 2) * d; g.fillRect(x - s / 2, y - s / 2, s, s); }
+  g.globalAlpha = 1; if (at) { const [x, y] = f(at, mp.width); g.strokeStyle = '#ffe13c'; g.lineWidth = 2 * d; g.beginPath(); g.arc(x, y, 7 * d, 0, 7); g.stroke(); }
+}
+
+function filter() {
+  const v = k => $(k).value === '' ? null : +$(k).value, [z0, z1, w0, w1] = ['z0', 'z1', 'w0', 'w1'].map(v), o = $('open').checked;
+  shown = list.filter(p => (z0 === null || p.z >= z0) && (z1 === null || p.z <= z1) && (w0 === null || p.w >= w0) && (w1 === null || p.w <= w1) && (!o || !S[id(p)]?.a));
+  $('count').textContent = `${shown.length.toLocaleString('en')} of ${list.length.toLocaleString('en')} places`; for (const b of ['rand', 'prev', 'next']) $(b).disabled = !shown.length; drawMap();
+}
+
+function info() {
+  const p = at, a = S[id(p)]?.a, hid = label(p, HIS) !== HIS; $('num').value = p.n; const t = q => q.join(', ');
+  $('where').innerHTML = `${name}, height z ${p.z}. P ${t(p.P)} · ` + (hid ? `A ${t(p[swapped(p) ? OURS : HIS])} · B ${t(p[swapped(p) ? HIS : OURS])}` : `<span class="his">${HIS}</span> ${t(p[HIS])} · <span class="ours">${OURS}</span> ${t(p[OURS])}`) + ` (x, y). At P: ${HIS} turn ${p.his}, ${OURS} winding ${p.w}`;
+  const order = hid && swapped(p) ? [OURS, HIS, 'neither', "can't tell"] : WHO;
+  $('answers').replaceChildren(...order.map(w => { const b = document.createElement('button'); b.textContent = w === HIS || w === OURS ? label(p, w) : w; b.setAttribute('aria-pressed', a === w); b.onclick = () => answer(w); return b; }));
+  $('note').value = S[id(p)]?.t || ''; $('dz').textContent = dz ? `${dz > 0 ? '+' : '−'}${Math.abs(dz * UM / 1000).toFixed(2)} mm from its slice (z ${p.z + dz})` : ''; $('home').disabled = !dz; $('back').disabled = !trail.length;
+}
+function answer(w) { const k = id(at), was = S[k] || {}; if (was.a === w) delete was.a; else { was.h = was.a ? was.h : $('hide').checked; was.a = w; } if (was.a || was.t) S[k] = was; else delete S[k]; keep(); info(); draw(); total(); $('open').checked ? filter() : drawMap(); }
+function total() { const c = {}; let n = 0; for (const k in S) if (S[k].a) { c[S[k].a] = (c[S[k].a] || 0) + 1; n++; } $('sum').textContent = n ? `${n} answered: ` + WHO.filter(w => c[w]).map(w => `${w} ${c[w]}`).join(', ') : 'None yet'; $('copy').disabled = $('save').disabled = !n; }
+function go(p, back) { if (!p) return; if (at && !back && at !== p) trail.push(at.n); at = p; dz = 0; zoom = 1; pan = [0, 0]; history.replaceState(null, '', `#s=${name}&p=${p.n}`); info(); drawMap(); show(); }
+function step(d) { const later = d > 0 ? shown.find(p => p.n > at.n) || shown[0] : [...shown].reverse().find(p => p.n < at.n) || shown[shown.length - 1]; go(later); }
+function slice(d) { const z = at.z + dz + d * 8; if (z < 0 || z >= SCROLLS[name].depth) return; dz += d * 8; info(); show(); }
+
+async function open(n, k) {
+  name = n; for (const b of $('scrolls').children) b.setAttribute('aria-pressed', b.dataset.n === n);
+  let L; try { L = await load(n); } catch (e) { $('where').textContent = 'The list could not be loaded. Please reload the page.'; return; }
+  if (name !== n) return; list = L; trail = []; at = null; ext = [Infinity, -Infinity, Infinity, -Infinity]; for (const p of L) { ext[0] = Math.min(ext[0], p.w); ext[1] = Math.max(ext[1], p.w); ext[2] = Math.min(ext[2], p.z); ext[3] = Math.max(ext[3], p.z); }
+  for (const i of ['z0', 'z1', 'w0', 'w1']) $(i).value = ''; $('z0').placeholder = ext[2]; $('z1').placeholder = ext[3]; $('w0').placeholder = ext[0]; $('w1').placeholder = ext[1];
+  filter(); go(L.find(p => p.n === k) || shown[Math.random() * shown.length | 0] || L[0]);
+}
+
+const csv = () => { const e = v => /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; return 'scroll,place,answer,names_hidden,note\n' + Object.keys(S).filter(k => S[k].a).map(k => k.split(':')).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]).map(([s, n]) => { const q = S[s + ':' + n]; return [s, n, q.a, q.h ? 'yes' : 'no', e(q.t || '')].join(','); }).join('\n') + '\n'; };
+$('copy').onclick = async e => { let t = 'Copied'; try { await navigator.clipboard.writeText(csv()); } catch (x) { t = 'Use Download'; } e.target.textContent = t; setTimeout(() => e.target.textContent = 'Copy', 2000); };
+$('save').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv()], { type: 'text/csv' })); a.download = 'my_answers.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+$('rand').onclick = () => { const o = shown.filter(p => p !== at); go(o[Math.random() * o.length | 0]); };
+$('back').onclick = () => { const n = trail.pop(); go(list.find(p => p.n === n), true); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+$('num').onchange = e => { const p = list.find(q => q.n === +e.target.value); p ? go(p) : info(); };
+$('marks').onclick = e => { marks = !marks; $('marks').setAttribute('aria-pressed', marks); draw(); };
+$('up').onclick = () => slice(1); $('down').onclick = () => slice(-1); $('home').onclick = () => { dz = 0; info(); show(); };
+const scale = (f, x = 0, y = 0) => { const z = Math.min(Math.max(zoom * f, 1), 10), r = z / zoom; pan = z === 1 ? [0, 0] : [x - (x - pan[0]) * r, y - (y - pan[1]) * r]; zoom = z; cv.style.touchAction = z > 1 ? 'none' : 'pan-y'; draw(); };
+$('zin').onclick = () => scale(1.5); $('zout').onclick = () => scale(1 / 1.5);
+cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); scale(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); }, { passive: false });
+let grab = null; cv.onpointerdown = e => { if (zoom > 1) { grab = [e.clientX - pan[0], e.clientY - pan[1]]; cv.setPointerCapture(e.pointerId); } }; cv.onpointermove = e => { if (grab) { pan = [e.clientX - grab[0], e.clientY - grab[1]]; draw(); } }; cv.onpointerup = cv.onpointercancel = () => grab = null;
+mp.onclick = e => { const r = mp.getBoundingClientRect(), d = devicePixelRatio || 1, x = (e.clientX - r.left) * d, y = (e.clientY - r.top) * d, f = SCROLLS[name].f; let b = null, m = Infinity; for (const p of shown) { const [a, c] = f(p), q = (a - x) ** 2 + (c - y) ** 2; if (q < m) { m = q; b = p; } } go(b); };
+for (const i of ['z0', 'z1', 'w0', 'w1', 'open']) $(i).onchange = filter;
+$('hide').onchange = () => { if (at) { info(); draw(); } };
+$('note').onchange = e => { const k = id(at), q = S[k] || {}, t = e.target.value.trim(); if (t) q.t = t; else delete q.t; if (q.a || q.t) S[k] = q; else delete S[k]; keep(); };
+addEventListener('keydown', e => { if (!at || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const k = e.key, f = { r: () => $('rand').click(), ArrowLeft: () => step(-1), ArrowRight: () => step(1), ArrowUp: () => slice(1), ArrowDown: () => slice(-1), m: () => $('marks').click(), 1: () => $('answers').children[0].click(), 2: () => $('answers').children[1].click(), 3: () => $('answers').children[2].click(), 4: () => $('answers').children[3].click() }[k.length === 1 ? k.toLowerCase() : k]; if (f) { e.preventDefault(); f(); } });
+addEventListener('resize', () => { draw(); drawMap(); });
+$('scrolls').replaceChildren(...Object.keys(SCROLLS).map(n => { const b = document.createElement('button'); b.textContent = n; b.dataset.n = n; b.onclick = () => { if (n !== name || !at) open(n); }; return b; }));
+const h = new URLSearchParams(location.hash.slice(1)); total(); open(SCROLLS[h.get('s')] ? h.get('s') : 'PHerc1451', +h.get('p'));
+</script>
+</body>
+</html>
