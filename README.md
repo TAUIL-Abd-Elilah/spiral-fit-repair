@@ -6,6 +6,10 @@
 them again, moves the sheets onto the papyrus and writes one flat segment per winding for VC3D. It works on the inputs your fit already has: no training,
 no labels, no hand work.
 
+**It makes winding constraints automatically.** The challenge's page on [winding constraints](https://scrollprize.org/open_problems/winding_annotations) asks for constraints that are accurate, fast, easy to check and usable by the
+spiral fit. The crossings of the team's winding model partly contradict each other. This tool solves them, together with surface tracks and automatic fibre traces, into one numbering for the whole height of a scroll, and every segment
+comes with a map of the evidence behind it. The numbers can also [go back into villa's own fit](#better-input-for-villas-own-fit).
+
 - **[Repair your own fit](#two-ways-to-use-it):** two commands. Or [try it first](#try-it-in-7-minutes), in 7 minutes.
 - **Two whole scrolls, ready to open in VC3D:** PHerc1451 (69 windings, 12.6 cm tall, 4,893 cm²) **and all of PHerc0139** (116 windings, 17.6 cm tall, 15,269 cm²).
   [Look at them in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/) · [download the segments and flat images](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) · [how to open them](#open-a-whole-scroll-in-vc3d).
