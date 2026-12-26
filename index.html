@@ -67,8 +67,8 @@
 const $ = id => document.getElementById(id), view = $("view"), map = $("map"), g = view.getContext("2d"), m = map.getContext("2d");
 const hash = new URLSearchParams(location.hash.slice(1)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), num = v => Math.round(v).toLocaleString("en-US");
 const NOTES = {
-  "PHerc0139_z00900-16250": "Winding numbers here are 8 higher than the names of the team's segments: their w059 is winding 67. Beyond winding 72 the published counts of this scroll differ, and ours may be up to 5 too high. Known fault: from slice 10700 downwards our numbers are still wrong, 2 to 10 too few at the outside. The sheets are there, but do not rely on their numbers.",
-  "PHerc0139_z16250-19200": "Known fault: a separate set with winding numbers of its own. At the outside 9 to 14 windings are still missing, depending on the count we compare with. Do not rely on the numbers.",
+  "PHerc0139_z00900-16250": "Winding numbers here are mostly 8 or 9 higher than the names of the team's segments: most of their w059 is winding 67. Beyond winding 72 the published counts of this scroll differ, and ours may be up to 5 too high. Known fault: from slice 10700 downwards our numbers are still wrong, 2 to 10 too few at the outside. The sheets are there, but do not rely on their numbers.",
+  "PHerc0139_z16250-19200": "Known fault: a separate set with winding numbers of its own. At the outside 11 to 14 windings are still missing, depending on the count we compare with. Do not rely on the numbers.",
 };
 let S, dir, xyz, start, cx, cy, z, zMin, pin = null, on = { support: false, ink: false }, asked = false, tiles = new Map();
 
