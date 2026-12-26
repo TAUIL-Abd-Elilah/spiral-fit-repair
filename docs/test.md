@@ -34,6 +34,7 @@ were first renumbered as a whole, by 5 and by 4.
 |---|---|---|---|---|---|---|---|
 | PHerc0139, all other slices ★ | 34.8 m | 31.5 % | **39.6 %** | 46.1 % | 49.6 % | – | – |
 | PHercMANB, slices 4200–7200 ★ | 4.7 m | 54.8 % | **55.6 %** | 58.4 % | – | – | – |
+| Scroll 1 (PHercParis4), slices 11000–12500 ★ | 11.5 m | 33.5 % | **41.0 %** | 42.3 % | 50.4 % | – | – |
 | PHerc1451, slices 9000–12000 | 3.0 m | 30.2 % | **35.9 %** | 30.8 % | 42.8 % | 26.1 % | 16.3 % |
 | PHerc1451, all other slices | 27.0 m | 33.1 % | **38.4 %** | 37.1 % | 46.1 % | 27.6 % | 17.3 % |
 | PHerc0139, slices 8000–11000 | 3.6 m | 37.8 % | **51.5 %** | 49.6 % | 50.5 % | – | 17.5 % |
@@ -504,6 +505,45 @@ and scored once: 55.6 % with the repair, 54.8 % for the fit alone (+0.8 points, 
 56.8 % against 51.5 % (+5.3 points, 3.4 to 7.2): the repaired unroll has more windings, so a quarter of one is shorter.
 sheetwalk is better than ours here (58.4 % and 60.2 %).
 
+### Scroll 1
+
+PHercParis4, slices 11000–12500, 351 hand-traced fibres, 11.5 m. We never used anything of this scroll for the repair or its settings (the team's winding and surface models may have seen parts of it in training, which helps the fit and the repair alike). The part (most fibre length), the settings of version 1.2 and the rule were written down first. The one-command script made
+villa's fit from automatic inputs and repaired it; read once. **Within a quarter of a winding the repair helps** (+7.5 points, 95 % range 5.1 to 9.7), and so it does within 42 µm (+7.8 points, 95 % range 5.6 to 9.9).
+
+| % of the length within | 0.1 | 0.25 | 0.5 | 1 winding | 17 | 42 | 84 | 168 µm |
+|---|---|---|---|---|---|---|---|---|
+| villa's fit as it is | 14.3 | 33.5 | 57.5 | 80.5 | 20.5 | 45.4 | 70.2 | 87.4 |
+| villa's fit, moved onto the papyrus | 17.7 | 35.7 | 55.8 | 79.7 | 25.3 | 46.5 | 68.7 | 86.9 |
+| **fit + repair** | 21.7 | 41.0 | 60.3 | 81.3 | 30.9 | 53.2 | 74.2 | 87.8 |
+| sheetwalk (public unroll) | 19.0 | 42.3 | 65.9 | 85.0 | 27.5 | 57.2 | 79.5 | 90.6 |
+| AndreasHad04's unroll (1.1) | 24.4 | 50.4 | 70.5 | 82.5 | 35.4 | 64.1 | 79.7 | 85.3 |
+| the team's fit (gen 19) | 37.2 | 65.0 | 76.3 | 81.2 | 41.1 | 69.1 | 79.0 | 82.8 |
+| the team's fit + repair | 22.5 | 41.7 | 61.2 | 81.9 | 31.4 | 53.3 | 74.1 | 87.7 |
+
+AndreasHad04 compared versions of his unroll on the hand marks of this scroll, as he writes. The team's fit was made with these fibres as input, so its numbers are an upper mark and no test.
+
+**Sheets that people counted.** On the rows of points that the team numbered by hand there are 319 steps from one counted sheet to another in this window. villa's fit has 61 % of them right, the repaired fit 77 %,
+AndreasHad04's unroll 80 % and sheetwalk 88 %. A step is right when both points lie on a sheet of the unroll and the numbers differ by what people counted. The team's own fit, which was made with these counts, has 76 %, after the repair 78 %.
+
+**The repair makes the team's own fit worse.** We also ran it on the team's published fit of this scroll (gen 19): 65.0 → 41.7 % of the length within a quarter of a winding (-23.3 points, 95 % range
+-26.5 to -20.1). That fit was made with hand-traced fibres and hand counts. The repair reads rays and surface tracks only, and it gives the old winding numbers almost no weight, so it loses what people
+put into the fit. It ends where it also ends from the automatic fit. Use the repair on automatic fits; `init` warns when a fit was made with patches, fibres or point collections.
+
+**On the writing itself.** The team publishes a 3D prediction of the ink in this scan (student v12A, 26 September 2026; not our model). We drew 4,000 strokes from it, pieces of connected ink 0.5 to 6 mm across, on the same
+slices, and asked the same question as for the fibres: how much of a stroke stays on one winding? Written down first: passed when it is at least 3 points more within a quarter of a winding, with a 95 % range above 0. Read once.
+On villa's automatic fit the repair keeps less of the writing on one sheet (-3.3 points, 95 % range -4.1 to -2.5): **the test was not passed**. On the team's own fit the repair keeps less of the writing on one sheet (-4.7 points, 95 % range -7.7 to -2.0).
+
+| % of the strokes within | 0.1 | 0.25 | 0.5 winding | 42 µm | covered |
+|---|---|---|---|---|---|
+| villa's fit as it is | 29.6 | 59.3 | 81.0 | 70.9 | 96.1 |
+| **fit + repair** | 29.4 | 56.0 | 74.5 | 69.9 | 92.0 |
+| sheetwalk (public unroll) | 29.3 | 56.4 | 74.8 | 68.8 | 89.9 |
+| AndreasHad04's unroll (1.1) | 29.5 | 56.2 | 72.7 | 69.4 | 84.7 |
+| the team's fit (gen 19) | 29.3 | 55.2 | 73.4 | 63.5 | 89.0 |
+| the team's fit + repair | 26.7 | 50.5 | 67.0 | 63.0 | 83.4 |
+
+Part of the loss is coverage: villa's fit covers 96.1 % of the strokes, the repaired sheets 92.0 %. Villa's plain fit is even the best of all six here, and it is by far the smoothest. Before snapping, a sheet of the fit jumps by more than half the distance to the next sheet at 2 % of its nodes along the turn, a repaired
+sheet at 7 %. Our reading: a step cuts through a short stroke, while a long fibre gains more from right winding numbers than it loses at the steps. On whole lines of letters of PHerc0139 the repair came out ahead ([lines of writing](#lines-of-writing)).
 
 
 ## Same places on four unrolls

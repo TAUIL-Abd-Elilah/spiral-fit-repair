@@ -19,6 +19,13 @@ def scan_url(scroll, uuid):
     return BUCKET + v[0]
 
 
+def made_by_hand(manifest):
+    """how many patches, fibres and point collections a fit was made with, from villa's own list of inputs"""
+    kinds = {"patches": "surface", "fibres": "fiber", "point collections": "point_collection"}
+    s = manifest.get("object_store", {}).get("selection", {})
+    return {k: int(s.get(v, {}).get("count") or 0) for k, v in kinds.items()}
+
+
 def job_of_fit(checkpoint, tracks, villa, ct=None, scroll=None, fibres=None):
     """checkpoint = checkpoint_fitted.ckpt of the fit, tracks = output of extract_surface_tracks.py, villa = villa checkout"""
     import torch
@@ -64,4 +71,7 @@ def job_of_fit(checkpoint, tracks, villa, ct=None, scroll=None, fibres=None):
     )
     if fibres:
         j["fibres"] = p(fibres)
+    hand = {k: n for k, n in made_by_hand(m).items() if n}
+    if hand:
+        j["made_by_hand"] = hand
     return j

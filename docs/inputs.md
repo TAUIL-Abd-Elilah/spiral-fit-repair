@@ -25,6 +25,7 @@ voxels unless said otherwise.
 | `neighbour`, `borrowed_rays` or `lent_rays` | for a scroll in several windows, see below |
 | `papyrus_threshold`, `sheet_profile` | optional: measured from the CT when missing |
 | `largest_correction` | optional: how many windings a sheet may move. When missing it is the smallest of 2, 6, 12 and 24 that no more than 10 % of the solved points exceed |
+| `made_by_hand` | written by `init` when the fit was also made with patches, fibres or point collections. The repair does not read those, so check the result with `score`: on the team's fit of Scroll 1 it made things [worse](test.md#scroll-1) |
 | `weights` | optional: other link weights than `spiralrepair/weights.json`. `{"fit": 0.4, "scale": 4, "missed": 1, "twice": 1, "close": 0}` gives the weights of version 1.1 |
 | `volume` | optional: `scroll`, `volume` and `voxel_um` for the tifxyz segments, and `z_top_to_bottom` (true or false): does z run from the top of the scroll to its bottom? |
 

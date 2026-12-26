@@ -58,20 +58,22 @@ One program reads all four unrolls the same way. Higher is better.
 
 | | villa's fit | **villa's fit + repair** | sheetwalk | AndreasHad04 |
 |---|---|---|---|---|
-| **Is the number of windings right?** Lines with the right count | | | | |
-| PHerc0139, 17 windings between two of the team's segments ★ | 4.6 % | **95.5 %** | 92.5 % | – |
+| **Is the number of windings right?** Share with the right count | | | | |
+| PHerc0139, lines across 17 windings between two of the team's segments ★ | 4.6 % | **95.5 %** | 92.5 % | – |
+| Scroll 1, 319 steps from one sheet to another that people counted ★ | 61.4 % | **77.4 %** | 88.1 % | 79.9 % |
 | **Does a fibre stay on one winding?** Share of the length of hand-traced fibres within a quarter of a winding | | | | |
 | PHerc1451, most of the scroll (27.0 m) | 33.1 % | **38.4 %** | 37.1 % | 46.1 % |
 | PHerc1451, newest fibres (2.2 m) | 40.9 % | **49.7 %** | 42.2 % | 56.8 % |
 | PHerc0139, most of the scroll ★ (34.8 m) | 31.5 % | **39.6 %** | 46.1 % | 49.6 % |
 | PHerc0139, newest fibres (2.5 m) | 38.6 % | **50.1 %** | 50.5 % | 50.2 % |
 | PHercMANB, one window ★ (4.7 m) | 54.8 % | **55.6 %** | 58.4 % | – |
+| Scroll 1 (PHercParis4), one window ★ (11.5 m) | 33.5 % | **41.0 %** | 42.3 % | 50.4 % |
 
 ★ Clean test: the rule was written down first, we had never opened these fibres or segments before, and they were read once. The other rows are second looks, because version 1.1 was
 scored on the same fibres before; nothing was tuned on them. [sheetwalk](https://github.com/musicowololo-source/sheetwalk) and AndreasHad04's unrolls
 ([PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451), [PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled)) are public unrolls by other authors, made without a villa fit.
-AndreasHad04 used the hand fibres of PHerc0139 to choose between settings, as he writes. Two clean tests did not pass: on [PHercMANB](docs/test.md#a-third-scroll) (last row) and on
-[PHerc0125](#limits) the repair brought no gain. –: not measured. [All rows and all unrolls](docs/test.md#all-rows).
+AndreasHad04 used the hand fibres of PHerc0139 to choose between settings, as he writes. Clean tests that did not pass: on [PHercMANB](docs/test.md#a-third-scroll) and on [PHerc0125](#limits)
+the repair brought no gain; on [Scroll 1](docs/test.md#scroll-1) it cut short pieces of writing, and it made the team's hand-guided fit worse. –: not measured. [All rows and all unrolls](docs/test.md#all-rows).
 
 **It is not the best unroll of these scrolls.** The other two build a new unroll. This tool takes the villa fit you have and gives it back with more of its windings right, ready for villa's tools.
 
@@ -116,7 +118,8 @@ python -m spiralrepair run my_job.json                    # solve, sheets, snapp
 ```
 
 `init` reads the rest from the checkpoint. The fit must have used rays of the winding model (step 2 above, for example
-[LynnHenry's S4 recipe](https://huggingface.co/LynnHenry/s4-spiral-fit-PHerc0125)). If a result looks wrong, open an issue with the job file and what the tool
+[LynnHenry's S4 recipe](https://huggingface.co/LynnHenry/s4-spiral-fit-PHerc0125)). Use it on automatic fits: hand-traced fibres and checked
+patches that went into a fit are not read, and what they brought [can get lost](docs/test.md#scroll-1). If a result looks wrong, open an issue with the job file and what the tool
 printed. [Memory, time and all settings](#run-it-on-a-whole-scroll).
 
 **2. Score any unroll,** made with any tool. Give it the tifxyz segments, one folder per winding, and hand-traced fibres. It says how much of the fibre length stays on one
@@ -177,6 +180,7 @@ of a winding is in [the table above](#how-it-compares).
 
 - **Against the fit it starts from**, the repair helps on both scrolls it was built on: PHerc0139 +8.0 points, 95 % range 6.5 to 9.6, PHerc1451 +5.3 points, 95 % range 3.9 to 6.8.
 - **On PHercMANB, which is pressed much flatter, it cannot be shown to help** at a quarter of a winding (+0.8 points, 95 % range -1.1 to 2.6). Within 42 µm of the fibre's own sheet it is 56.8 % against 51.5 %. Version 1.0 even made that scroll worse; [what went wrong and what we changed](docs/test.md#a-third-scroll).
+- **On Scroll 1, which we had never used before, it helps** (+7.5 points, 95 % range 5.1 to 9.7). On the team's own fit of that scroll, which people guided by hand, it does harm: [use it on automatic fits only](#limits). [Details](docs/test.md#scroll-1).
 - [Every number, and how it was measured](docs/test.md). One scorer reads all unrolls the same way (`python -m spiralrepair.score`).
 
 ![One place of PHerc0139 on the team's segment, on villa's fit and on the repaired fit](images/letters_w056.jpg)
@@ -303,6 +307,10 @@ numbering. Plain fits of neighbouring windows do not fit together: in the overla
 
 ## Limits
 
+- **It is not for a fit that people guided by hand.** The team's published fit of Scroll 1 was made with hand-traced fibres. The repair does not read them and made it worse: 65.0 → 41.7 % of
+  their length within a quarter of a winding ([details](docs/test.md#scroll-1)). `init` warns when a fit used patches, fibres or point collections.
+- **It can cut short pieces of writing.** On 4,000 strokes of ink in Scroll 1, 0.5 to 6 mm across, villa's fit keeps 59.3 % within a quarter of a winding, the repaired fit 56.0 %: repaired sheets
+  have more steps ([details](docs/test.md#scroll-1)).
 - Most fibre length is still not on one winding. In the crushed parts the winding model itself loses count.
 - In the crushed core it does not help. The title of PHerc0139 lies there. With a public ink model (Argus V3) about half of its letter area
   shows up on the fit and on the repaired sheets alike: single letters, no word.
@@ -310,7 +318,7 @@ numbering. Plain fits of neighbouring windows do not fit together: in the overla
 - It corrects a fit, it does not replace one: a wrong umbilicus will not be saved by it. The number of windings you ask the fit for matters too. Count at a
   fixed angle around the umbilicus, not along the sheet normal: we got this wrong at first (119 windings on PHerc1451, where the fixed angle gives 75). Where the
   sheets are pressed together even the fixed angle gives too few; `rays` and `refit` write the number that the solve finds.
-- Tested on three scrolls. The settings were tuned on the middle parts of PHerc1451 and PHerc0139; the rule for corrections of more than two
+- Tested on five scrolls, on four of them with hand-traced fibres. The settings were tuned on the middle parts of PHerc1451 and PHerc0139; the rule for corrections of more than two
   windings was found on one part of PHercMANB.
 - On PHerc0125 (one window, slices 9580–12420, version 1.2, read once) it brought no gain. There are no public hand-traced fibres of it, so we asked how much of the area of
   154 automatic patches (ATLAS-15k) stays on one winding: 71.3 % on the fit and 70.4 % on the repaired sheets at a quarter winding, 37 % and 45 % at a tenth. The public

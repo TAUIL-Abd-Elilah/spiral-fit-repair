@@ -207,6 +207,15 @@ def main():
             f"this fit winds the scroll {'CW' if j['sense'] == 1 else 'ACW'}; not sure? python -m spiralrepair direction {a[4]}"
         )
         print(f"next: python -m spiralrepair run {a[4]}")
+        if j.get("made_by_hand"):
+            hand = ", ".join(f"{n} {k}" for k, n in j["made_by_hand"].items())
+            print(
+                f"WARNING: this fit was also made with {hand}. The repair does not read them and can undo what they brought:"
+            )
+            print(
+                "it made the team's fit of Scroll 1, which is based on hand-traced fibres, worse (docs/test.md#scroll-1)."
+            )
+            print("Compare the fit and the repaired fit with `score` before you use the repaired one.")
     elif a[0] == "join":
         from .join import join
 
