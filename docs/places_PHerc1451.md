@@ -41,6 +41,14 @@ Two sets of answers were saved while the key was closed. They are published toge
 | sheetwalk's published mesh: which mark does it put on the sheet of P? A program, not a person, and we compared our unroll with it while we made version 1.2 | 02:26 UTC | `b4bf870c4f6fe8dc64b66fd5744db149808e46bf1f20c1457dfd8de0541f3421` |
 | Claude, the AI assistant that works on this project, by eye from the pictures alone | 07:05 UTC | `5fcf93522a159901a667573edac3b2e027711cc2333709cf789bde99245ef3c3` |
 
+## The long lists
+
+Rules 1 to 4 without the look into the scan, as CSV files in the same format, with the winding numbers of both unrolls at every mark. Nobody has looked at these places by eye.
+
+- [PHerc1451](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/PHerc1451_all_places.csv): 1,195 places, the first 20 are the ones above. 9 of the 1,204 were left out because a mark was not clearly on its own unroll's sheet.
+- [PHerc0139](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/PHerc0139_all_places.csv): 9,811 places against [AndreasHad04's unroll of PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled), version 1.1. His meshes lie in the 9.362 µm volume,
+  so they were moved into the 2.4 µm scan first, and *together* means within 38 µm here. The file gives the positions in both volumes. 363 places were left out for the same reason as above.
+
 ## What will be counted
 
 For everyone who answers: at how many places our unroll kept the sheet, at how many AndreasHad04's did, and how many were left open. Each set of answers has its own row, they are not added up.
