@@ -617,6 +617,17 @@ On ten windings corrected with [layerslip](https://github.com/cwklurks/layerslip
 
 ## What did not help
 
+- **Hand-traced fibres as an extra input of the repair.** The sheets do follow the fibres they are given: 12 to 18 points more of those fibres stay on one winding. Does it also help the papyrus **beside** them?
+  For every scroll we split the fibres into two halves (by a hash of their names), gave the repair one half and scored it on the other, then the other way round. So no fibre in this table is scored in a run that had read it.
+
+  | Slices | hand-traced fibres | fit + repair | **with the other half of the fibres** | gain in points (95 % range) | within 42 µm of its own sheet | gain in points (95 % range) |
+  |---|---|---|---|---|---|---|
+  | Scroll 1 (PHercParis4), slices 11000–12500 | 351, 11.5 m | 41.0 % | **44.7 %** | +3.6 (2.0 to 5.6) | 53.2 → 56.3 % | +3.1 (1.6 to 4.8) |
+  | PHerc1451, slices 9000–12000 | 290, 10.6 m | 39.7 % | **39.9 %** | +0.2 (−0.2 to 0.6) | 48.1 → 48.2 % | +0.1 (−0.2 to 0.5) |
+  | PHerc0139, slices 8000–11000 | 421, 18.2 m | 50.1 % | **51.0 %** | +0.9 (0.3 to 1.6) | 62.2 → 63.1 % | +0.8 (0.3 to 1.4) |
+
+  Scroll 1 was the first try. The other two repeat it under a rule that we wrote down before: a clear gain on both, or the option stays out. PHerc0139 gains a little, on PHerc1451 the gain is within chance. So the option is not in the tool.
+  (These fibres had been scored with other unrolls before, so this is a second look. One fit per scroll.)
 - Feeding the automatic traces to the fit on top of the winding model's rays.
 - Giving villa's own fit fewer rays where the sheets are pressed together, with the right number of windings: it still counts 32 where 35 are right
   (PHerc0139, slices 5300–8300, one fit). The same weighting repairs the count in our solve.
