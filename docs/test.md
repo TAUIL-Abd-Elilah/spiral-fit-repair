@@ -529,6 +529,10 @@ AndreasHad04's unroll 80 % and sheetwalk 88 %. A step is right when both points 
 -26.5 to -20.1). That fit was made with hand-traced fibres and hand counts. The repair reads rays and surface tracks only, and it gives the old winding numbers almost no weight, so it loses what people
 put into the fit. It ends where it also ends from the automatic fit. Use the repair on automatic fits; `init` warns when a fit was made with patches, fibres or point collections.
 
+**A trial that also reads the hand-traced fibres comes out about level, which is not a pass.** We gave a trial version the same hand-traced fibres that went into gen 19. On these fibres it keeps 63.0 % within a quarter of a winding, gen 19 65.0 % (-1.9 points, 95 % range -4.4 to +0.3),
+and 73.6 % within 42 µm of the right sheet, gen 19 69.1 % (+4.5 points, 95 % range +2.6 to +6.4). Of the counted steps, which it did not get, 79.9 % are right (gen 19: 76.2 %).
+Our rule asked for a clear gain within a quarter of a winding. There is none, so the option is not in the tool.
+
 **On the writing itself.** The team publishes a 3D prediction of the ink in this scan (student v12A, 26 September 2026; not our model). We drew 4,000 strokes from it, pieces of connected ink 0.5 to 6 mm across, on the same
 slices, and asked the same question as for the fibres: how much of a stroke stays on one winding? Written down first: passed when it is at least 3 points more within a quarter of a winding, with a 95 % range above 0. Read once.
 On villa's automatic fit the repair keeps less of the writing on one sheet (-3.3 points, 95 % range -4.1 to -2.5): **the test was not passed**. On the team's own fit the repair keeps less of the writing on one sheet (-4.7 points, 95 % range -7.7 to -2.0).
@@ -544,6 +548,8 @@ On villa's automatic fit the repair keeps less of the writing on one sheet (-3.3
 
 Part of the loss is coverage: villa's fit covers 96.1 % of the strokes, the repaired sheets 92.0 %. Villa's plain fit is even the best of all six here, and it is by far the smoothest. Before snapping, a sheet of the fit jumps by more than half the distance to the next sheet at 2 % of its nodes along the turn, a repaired
 sheet at 7 %. Our reading: a step cuts through a short stroke, while a long fibre gains more from right winding numbers than it loses at the steps. On whole lines of letters of PHerc0139 the repair came out ahead ([lines of writing](#lines-of-writing)).
+
+A second public prediction (v3-78k-fullsup, 28 April), read as a check only: villa's fit 57.5 → 54.9 % (-2.7 points, 95 % range -3.4 to -1.9), the team's fit 53.3 → 49.8 % (-3.5 points, 95 % range -5.8 to -1.4).
 
 
 ## Same places on four unrolls
