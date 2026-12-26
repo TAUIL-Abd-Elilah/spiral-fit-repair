@@ -32,7 +32,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FIBRE_FIT = ("https://github.com/TAUIL-Abd-Elilah/fibre-fit", "1b54929")
+FIBRE_FIT = ("https://github.com/TAUIL-Abd-Elilah/fibre-fit", "b729c46")
 BUCKET = "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/"
 SCROLLS = {  # key in fibre-fit's scrolls.json, surface prediction (zarr level with 9.6 um voxels)
     "PHerc1451": (
