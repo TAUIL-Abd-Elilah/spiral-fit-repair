@@ -101,7 +101,7 @@ python -m spiralrepair layers PHerc0139_w044 w044_9um.zarr --part 5176 2484 1024
 uv run --extra models python -m vesuvius.ink_detection.inference.infer w044_9um.zarr argus-v3.pth w044_ink.tif --overlap 0.5 --blend-mode hann --direction both
 ```
 
-For this part (10 × 12 mm) the first command took us 40 seconds and the second 22 seconds per direction, on the processor (add `--device cpu` when there is no graphics card). Leave `--part` out for the whole winding: that is 70 times as
+For this part (10 × 12 mm) the first command took us 40 to 80 seconds (it waits for the download) and the second 22 seconds per direction, on the processor (add `--device cpu` when there is no graphics card). Leave `--part` out for the whole winding: that is 70 times as
 much. `w044_ink_reverse.tif` then shows this:
 
 ![The layers of the scan around a sheet of PHerc0139, and what an ink model sees in them](../images/path_ink.jpg)

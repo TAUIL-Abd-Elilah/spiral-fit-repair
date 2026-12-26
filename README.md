@@ -11,6 +11,10 @@ no training, no labels, no hand work. [The whole path](#the-whole-path), from th
 **Two whole scrolls, ready to open in VC3D:** PHerc1451 (69 windings, 12.6 cm tall, 4,893 cm²) **and all of PHerc0139** (116 windings, 17.6 cm tall, 15,269 cm²).
 [Look at them in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/) · [download the segments and flat images](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) · [how to open them](#open-a-whole-scroll-in-vc3d)
 
+**Ink map of slices 900–10752 of PHerc0139:** [open it in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=113900&y=430&z=0.9&ink=1) and press *Ink map* to switch it on and off. The ink model is not ours ([Argus V3](https://huggingface.co/ruiconte/argus-v3) by ruiconte) and it was trained on parts of this scroll, so this is not a new reading. It shows where the model sees ink on the repaired sheets; cracks and torn edges can turn dark too. Below are windings 60 to 65, the first six outside the segments that the team has published:
+
+![Ink map on windings 60 to 65 of PHerc0139, 45 cm of the unrolled scroll: rows of writing](images/ink_PHerc0139.jpg)
+
 > **Known fault: PHerc0139 still has wrong winding numbers on slices 10700–19200.** There it still counts too few windings. Compared with sheetwalk's count the outermost winding is 5 numbers behind on slices 10700–13700, 10 on 13400–16400 and 14 on 16100–19200
 > (villa's fit: 21, 28 and 46). The sheets themselves are there and can be opened, but do not rely on their numbers. Slices 16250–19200 are a separate set with numbers of their own.
 
@@ -105,6 +109,7 @@ The fibres are the team's, [on the data server](https://dl.ash2txt.org/other/ann
 
 AndreasHad04 scores his unrolls of [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451),
 [PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled) and [Paris 4](https://github.com/AndreasHad04/voluta-paris4) this way. He uses the scorer, not the repair: his unrolls are his own work.
+[sheetwalk](https://github.com/musicowololo-source/sheetwalk#how-right-is-it) shows our measurements of its windings on its own page.
 
 > **Correction (26 December, version 1.2).** The PHerc0139 numbers we showed before 25 December (36 → 46 %) were wrong: the tool misread the fit of
 > scrolls that are wound the other way round. It is fixed, every window has been solved and measured again, and this page shows only the new numbers
@@ -194,16 +199,22 @@ of PHerc0139, where the solve finds 85.
 Where a scroll is crushed, fit once as usual and take `refit` instead of `rays`: the first fit still helps the solve there. On one window of PHerc0139 the solve
 without it lost one winding of 108; on PHerc1451 both ways agree on 99.6 % of the rays (80 windings without a fit, 79 with it). [docs/inputs.md](docs/inputs.md#better-input-for-villas-own-fit) explains both.
 
-| PHerc0139, slices 5300–8300, one fit each | windings from w023 to w059 | lines with the right number (35) | hand fibres kept, quarter winding | within 42 µm |
-|---|---|---|---|---|
-| villa's fit | 32 | 0 % | 35 % | 42 % |
-| with our rays | 34 | 11 % | 40 % | 51 % |
-| with our rays and lines | 35 | 73 % | 27 % | 37 % |
-| villa's fit + repair (this tool, no second fit) | **35** | **91 %** | **48 %** | **58 %** |
+**What it brings, in four windows** (one fit each, same seed, villa's code unchanged):
 
-With our rays villa's fit finds 34 of the 35 windings, where it found 32, and on this window it also follows the hand fibres better (40 % of their length kept instead of 35 %). On a second window (slices 8000–11000, read on the fibres we develop with) most of the lost windings come back as well: at winding 114 villa's fit is 12 behind sheetwalk's count, with our rays 4. But there the fibres stay about where they were (35 % and 34 % within a quarter of a winding, 43 % and 44 % within 42 µm). On PHerc1451 (slices 9000–12000, 85 held-out fibres) villa's fit is 8 windings behind sheetwalk's count at winding 72, with our rays 5. The fibres gain a little there: 31.2 % within a quarter of a winding instead of 30.1 %, and 37.9 % within 42 µm instead of 35.4 %. That may still be chance. So expect the count to get better, and do not count on more than that.
+| villa's own fit: usual input → our rays | windings short at the outside | hand fibres kept, quarter winding | within 42 µm |
+|---|---|---|---|
+| PHerc0139, slices 5300–8300 | 3 → 1 | 35 → 40 % | 42 → 51 % |
+| PHerc0139, slices 8000–11000 | 12 → 4 | 35 → 34 % | 43 → 44 % |
+| PHerc0139, slices 10700–13700 | 21 → 9 | 33 → 29 % | 41 → 40 % ° |
+| PHerc1451, slices 9000–12000 | 8 → 5 | 30 → 31 % ° | 35 → 38 % ° |
 
-With our winding lines on top (`refit` writes them too) the count is right (35), but the strong pull of the lines costs exactness (27 %). Take them only where the number of windings is what you need. For segments, take the repaired unroll: it is the best of them on every measure. [All numbers](docs/test.md#villas-own-fit-with-the-solved-numbers).
+Windings short: in the first row between the team's segments w023 and w059 (35 windings), in the others compared with sheetwalk's count. ° = the difference may be chance (its 95 % range includes zero).
+
+So expect about half of the lost windings back (here 40 to 70 %), and do not count on more. The hand fibres are followed clearly better in the first window only. In the second and the fourth they stay about where they were. In the third fewer of them stay within a quarter of a winding, because the windings lie closer together there with our rays; measured in µm nothing changes. We wrote down a rule for the second, third and fourth window before each fit, and two of the three were not met ([all numbers](docs/test.md#villas-own-fit-with-the-solved-numbers)).
+
+For segments, take the repaired unroll. On slices 5300–8300 it needs no second fit and keeps 48 % (58 % within 42 µm), and 91 % of the lines from w023 to w059 have the right number of windings, 35; with our rays villa's fit gets 11 % of them right.
+
+`refit` also writes winding lines. With them on top villa's fit has the right number on 73 % of the lines, but the strong pull costs exactness (27 % of the fibres kept). Take them only where the number of windings is what you need.
 
 ## What you get
 
