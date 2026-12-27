@@ -2,6 +2,14 @@
 
 Everything behind the short [README](../README.md): all comparisons, the example, running a whole scroll, better input for villa's own fit, how it works, and all limits. Test by test it is in [test.md](test.md).
 
+## The two whole scrolls
+
+| PHerc0139, slices 900–16250: 116 windings, 9.9 m | PHerc1451: 69 windings, 3.7 m |
+|---|---|
+| ![PHerc0139 unrolled, windings side by side, outermost first](../images/PHerc0139_whole.jpg) | ![PHerc1451 unrolled, windings side by side, outermost first](../images/PHerc1451_whole.jpg) |
+
+Every winding is laid flat on its own. At the black seams one winding ends and the next begins.
+
 ## How it compares
 
 One program reads all four unrolls the same way. Higher is better.
