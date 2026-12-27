@@ -30,44 +30,45 @@ because an ink model can also turn fibres and dirt into marks.
 "Score" says how clearly the marks stand in rows (0 = no rows; the ten best places on our windings 23 to 59, all on published segments, reach 0.18 to 0.29). "Second model": the same measure for an ink model that has never seen this scroll,
 and how much of it chance reaches. "His sheet": share of the place where AndreasHad04's sheet lies within 42 µm of ours. "His ink": how alike his picture and ours are (1 = the same), and the most alike of 200 shifted pictures.
 "Fibres, cracks": marks on bright fibres and on dark cracks, 1 = as often as shifted marks. "Team's segment": the published segment that most of the place lies on, and the share of the place within 42 µm of any published segment.
+"Middle in the scan", under the table: where to look in VC3D, in full-resolution voxels of the scan 20260102150214.
 
-**1. Winding 92, slices 3120–6248** (passed)
+**1. Winding 92, slices 3120–6248** (passed). Middle in the scan: x 15530, y 19590, z 18730
 
 ![Winding 92: the scan, two ink models on our sheet, and AndreasHad04's picture](../images/rows/rows_01_w092.jpg)
 
-**2. Winding 71, slices 2600–5728** (passed)
+**2. Winding 71, slices 2600–5728** (passed). Middle in the scan: x 18340, y 15370, z 16650
 
 ![Winding 71: the scan, two ink models on our sheet, and AndreasHad04's picture](../images/rows/rows_02_w071.jpg)
 
-**3. Winding 67, slices 2080–5208** (passed)
+**3. Winding 67, slices 2080–5208** (passed). Middle in the scan: x 17070, y 15830, z 14580
 
 ![Winding 67: the scan, two ink models on our sheet, and AndreasHad04's picture](../images/rows/rows_03_w067.jpg)
 
-**4. Winding 66, slices 2080–5208** (not passed: the marks lie on fibres or cracks more often than at the known places)
+**4. Winding 66, slices 2080–5208** (not passed: the marks lie on fibres or cracks more often than at the known places). Middle in the scan: x 18800, y 13830, z 14580
 
 ![Winding 66: the scan, two ink models on our sheet, and AndreasHad04's picture](../images/rows/rows_04_w066.jpg)
 
-**5. Winding 90, slices 2080–5208** (passed)
+**5. Winding 90, slices 2080–5208** (passed). Middle in the scan: x 17420, y 16800, z 14580
 
 ![Winding 90: the scan, two ink models on our sheet, and AndreasHad04's picture](../images/rows/rows_05_w090.jpg)
 
-**6. Winding 74, slices 3640–6768** (not passed: the marks lie on fibres or cracks more often than at the known places)
+**6. Winding 74, slices 3640–6768** (not passed: the marks lie on fibres or cracks more often than at the known places). Middle in the scan: x 19390, y 14510, z 20820
 
 ![Winding 74: the scan, two ink models on our sheet, and AndreasHad04's picture](../images/rows/rows_06_w074.jpg)
 
-**7. Winding 94, slices 3120–6248** (not passed: the second model does not show the rows clearly enough, the marks lie on fibres or cracks more often than at the known places)
+**7. Winding 94, slices 3120–6248** (not passed: the second model does not show the rows clearly enough, the marks lie on fibres or cracks more often than at the known places). Middle in the scan: x 16390, y 19520, z 18730
 
 ![Winding 94: the scan, two ink models on our sheet, and AndreasHad04's picture](../images/rows/rows_07_w094.jpg)
 
-**8. Winding 70, slices 4160–7288** (passed)
+**8. Winding 70, slices 4160–7288** (passed). Middle in the scan: x 20360, y 10910, z 22890
 
 ![Winding 70: the scan, two ink models on our sheet, and AndreasHad04's picture](../images/rows/rows_08_w070.jpg)
 
-**9. Winding 75, slices 2080–5208** (passed)
+**9. Winding 75, slices 2080–5208** (passed). Middle in the scan: x 13040, y 19160, z 14580
 
 ![Winding 75: the scan, two ink models on our sheet, and AndreasHad04's picture](../images/rows/rows_09_w075.jpg)
 
-**10. Winding 89, slices 2600–5728** (not passed: the second model does not show the rows clearly enough)
+**10. Winding 89, slices 2600–5728** (not passed: the second model does not show the rows clearly enough). Middle in the scan: x 17500, y 17170, z 16650
 
 ![Winding 89: the scan, two ink models on our sheet, and AndreasHad04's picture](../images/rows/rows_10_w089.jpg)
 
