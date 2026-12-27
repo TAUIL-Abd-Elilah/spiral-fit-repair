@@ -15,6 +15,7 @@ and writes one flat segment per winding for VC3D. Two commands, on the inputs yo
 | **Repair your own fit** | [Two commands](#two-ways-to-use-it) |
 | **Use a whole scroll now** | PHerc1451 (69 windings, 4,861 cm²) **and all of PHerc0139** (116 windings, 15,266 cm²): [look at them in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/), [download](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases), [open in VC3D](#open-a-whole-scroll-in-vc3d) |
 | **Go on from the team's segments of PHerc0139** | [The next five windings](docs/start_PHerc0139.md), with a map of where to check first |
+| **Label the windings of a cube** | [Six ready cubes, 512³](docs/cubes.md), the sheets numbered through all slices, and one command for any other cube |
 | **Give villa's fit better input** | [Rays with corrected winding numbers](#better-input-for-villas-own-fit) for both scrolls, or one command for another scroll |
 | **Measure an unroll,** made with any tool | [The scorer](#two-ways-to-use-it), on hand-traced fibres |
 | **Test a tracer** | [11,006 places](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/) where two unrolls of a scroll go to different sheets |

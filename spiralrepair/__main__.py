@@ -20,6 +20,10 @@ layers SEGMENT OUT.zarr --ct URL_OR_FOLDER/LEVEL     the layers of the scan arou
     --layers 28              number of layers, one voxel apart, the sheet in the middle
     --part ROW COL ROWS COLS     only this part, in pixels (one pixel per voxel of that level)
     --inward                 first layer outside, last layer inside (without it: the other way round)
+cube SEGMENTS OUT Z Y X      a cube of the scan with the winding number of every sheet in it; Z Y X: its first voxel
+    --size 512 --level 2     edge in voxels, and the level of the scan these voxels belong to
+    --other DIR FACTOR       another unroll: labels.tif then keeps only sheets that all others follow too (several times if you like); FACTOR turns its voxels into voxels of level 0
+    --axis UMBILICUS.json    the axis of the scroll, needed for a comparison
 example [FOLDER]             the whole repair on a small piece of PHerc1451: one download, no villa, no graphics card
 test                         self-test of the exact solver"""
 
@@ -31,7 +35,7 @@ import time
 import numpy as np
 from .job import Job
 
-COMMANDS = "init run join export flatten pictures lines rays refit layers direction example test".split()
+COMMANDS = "init run join export flatten pictures lines rays refit layers cube direction example test".split()
 t0 = time.time()
 say = lambda *a: print(time.strftime("%H:%M:%S"), *a, f"({time.time() - t0:.0f} s)", flush=True)
 
@@ -195,7 +199,7 @@ def main():
         print(__doc__)
         return
     if a[0] == "test":
-        from . import flatten, layers, pictures, problem, refit, score, sheets, solver
+        from . import cube, flatten, layers, pictures, problem, refit, score, sheets, solver
 
         solver.self_test()
         problem.self_test()
@@ -204,6 +208,7 @@ def main():
         layers.self_test()
         flatten.self_test()
         pictures.self_test()
+        cube.self_test()
         score.self_test()
     elif a[0] == "example":
         from .example import example
@@ -216,6 +221,17 @@ def main():
         part = tuple(int(v) for v in a[i + 1 : i + 5]) if i else None
         o = layers(a[1], a[2], opt("--ct"), int(opt("--layers") or 28), part, "--inward" in a)
         say(f"{o['shape'][0]} layers of {o['shape'][1]} x {o['shape'][2]} pixels written to {a[2]}")
+    elif a[0] == "cube":
+        from . import cube
+        from .geometry import umbilicus
+
+        z, y, x = (int(v) for v in a[3:6])
+        size, level = int(opt("--size") or 512), int(opt("--level") or 2)
+        lo = np.array([x, y, z], float) * 2**level
+        others = [cube.nodes(a[i + 1], lo, lo + size * 2**level, float(a[i + 2])) for i, v in enumerate(a) if v == "--other"]
+        axis = umbilicus(opt("--axis"), 2) if others else None
+        n, crossed = cube.write(a[1], a[2], z, y, x, size, level, others, axis)
+        say(f"{n} sheets written to {a[2]}; two sheets touch at {100 * crossed:.1f} % of their voxels")
     elif a[0] == "flatten":
         from .flatten import folder
 
