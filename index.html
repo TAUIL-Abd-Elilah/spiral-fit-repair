@@ -75,15 +75,25 @@ let S, dir, xyz, start, cx, cy, z, zMin, pin = null, on = { support: false, ink:
 async function open(name, keep) {
   dir = `strips/${name}`; S = await (await fetch(`${dir}/strip.json`)).json(); xyz = null; pin = null; tiles.clear();
   let n = 0; start = S.windings.map(w => { const a = n; n += w.cols * S.rows; return a; });
-  const long = (S.width * S.um / 1e6).toFixed(1), tall = (S.height * S.um / 1e4).toFixed(1);
+  const long = S.length_m || (S.width * S.um / 1e6).toFixed(1), tall = S.tall_cm || (S.height * S.um / 1e4).toFixed(1);
   $("title").textContent = `${S.name}, unrolled`; document.title = `${S.name}, unrolled`;
-  $("lead").textContent = `${S.windings.length} windings side by side, ${long} m long and ${tall} cm tall. Outer end on the left, top of the scroll up. Drag to move, scroll to zoom.`;
+  $("lead").textContent = `${S.windings.length} windings side by side, each laid flat: ${long} m of papyrus, ${tall} cm tall. Outer end on the left, top of the scroll up. Drag to move, scroll to zoom.`;
   $("note").textContent = NOTES[name] || ""; $("note").hidden = !NOTES[name];
   $("wind").replaceChildren(...S.windings.map(w => new Option(`${w.k}`, w.k)));
   const ink = S.layers.some(l => l.id === "ink"); $("ink").hidden = !ink; if (keep && hash.get("ink")) on.ink = true; if (!ink) on.ink = false; $("ink").setAttribute("aria-pressed", on.ink); $("inknote").hidden = !on.ink; $("inkpart").textContent = S.ink_slices ? ` So far it covers slices ${S.ink_slices}.` : "";
   size(); const w = S.windings[Math.floor(S.windings.length / 4)];
   z = keep && +hash.get("z") || .92 * view.clientHeight / S.height; cx = keep && +hash.get("x") || w.x + (view.clientWidth / 2 - 30) / z; cy = keep && +hash.get("y") || S.height / 2; draw();
   const b = await (await fetch(`${dir}/xyz.bin`)).arrayBuffer(); xyz = S.wide ? new Int32Array(b) : new Int16Array(b);
+  if (keep && hash.get("x") && !hash.get("v")) await old(name);
+}
+async function old(name) {        // a link from before version 1.3, when the papyrus still stood slanted: go to the same place of the scan
+  try {
+    const d = `strips/old/${name}`, o = await (await fetch(`${d}/strip.json`)).json(), b = await (await fetch(`${d}/xyz.bin`)).arrayBuffer(), a = o.wide ? new Int32Array(b) : new Int16Array(b);
+    let n = 0; const st = o.windings.map(w => { const q = n; n += w.cols * o.rows; return q; }), q = at(+hash.get("x"), +hash.get("y"), o, a, st); if (!q || !q.p) return;
+    const i = S.windings.findIndex(w => w.k === q.k), w = S.windings[i]; if (!w) return; let best = 1e18, r = 0;
+    for (let c = 0; c < w.cols * S.rows; c++) { const j = 3 * (start[i] + c); if (xyz[j] > 0) { const e = (xyz[j] - q.p[0]) ** 2 + (xyz[j + 1] - q.p[1]) ** 2 + (xyz[j + 2] - q.p[2]) ** 2; if (e < best) { best = e; r = c; } } }
+    cx = w.x + (r % w.cols) / (w.cols - 1) * w.w; cy = Math.floor(r / w.cols) / (S.rows - 1) * S.height; draw();
+  } catch (e) { }
 }
 function size() {
   for (const c of [view, map]) { const r = devicePixelRatio || 1; c.width = Math.round(c.clientWidth * r); c.height = Math.round(c.clientHeight * r); }
@@ -109,6 +119,11 @@ function paint(ctx, layer, ox, oy, s, W, H, few) {        // ox, oy = strip posi
       }
   }
 }
+const spare = document.createElement("canvas");
+function sheet(layer, ox, oy, s, W, H) {        // the ink on a canvas of its own first: fine tiles must cover the coarse ones, not darken them
+  if (spare.width !== W || spare.height !== H) { spare.width = W; spare.height = H; }
+  const h = spare.getContext("2d"); h.fillStyle = "#fff"; h.fillRect(0, 0, W, H); h.imageSmoothingEnabled = s < 3; paint(h, layer, ox, oy, s, W, H); return spare;
+}
 function draw() { if (!asked) { asked = true; requestAnimationFrame(render); } }
 function render() {
   asked = false; if (!S) return;
@@ -116,7 +131,7 @@ function render() {
   z = clamp(z, zMin, 6); cx = clamp(cx, 0, S.width); cy = clamp(cy, 0, S.height);
   const ox = cx - W / 2 / s, oy = cy - H / 2 / s, of = id => S.layers.find(l => l.id === id);
   g.fillStyle = "#141414"; g.fillRect(0, 0, W, H); g.imageSmoothingEnabled = s < 3; paint(g, of("ct"), ox, oy, s, W, H);
-  if (on.ink) { g.globalCompositeOperation = "screen"; g.fillStyle = "#9a917d"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "multiply"; paint(g, of("ink"), ox, oy, s, W, H); g.globalCompositeOperation = "source-over"; }
+  if (on.ink) { g.globalCompositeOperation = "screen"; g.fillStyle = "#9a917d"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "multiply"; g.drawImage(sheet(of("ink"), ox, oy, s, W, H), 0, 0); g.globalCompositeOperation = "source-over"; }
   if (on.support) paint(g, of("support"), ox, oy, s, W, H, true);
   g.font = `${13 * r}px system-ui, sans-serif`; g.textBaseline = "top"; let last = -1e9;
   for (const w of S.windings) {
@@ -129,13 +144,16 @@ function render() {
   m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, map.width, map.height); m.save(); m.translate(0, y0); paint(m, of("ct"), 0, 0, k, map.width, h, true); m.restore();
   m.strokeStyle = "#e0a63a"; m.lineWidth = 2 * r; m.strokeRect(clamp(ox * k, 0, map.width - 6), y0 + 1, Math.max(5 * r, W / s * k), Math.max(4, h - 2));
   const w = S.windings.findLast(w => w.x <= cx) || S.windings[0]; if (document.activeElement !== $("wind")) $("wind").value = w.k;
-  clearTimeout(render.t); render.t = setTimeout(() => history.replaceState(null, "", `#s=${dir.slice(7)}&x=${Math.round(cx)}&y=${Math.round(cy)}&z=${z.toPrecision(3)}${on.ink ? "&ink=1" : ""}`), 400);
+  clearTimeout(render.t); render.t = setTimeout(() => history.replaceState(null, "", `#s=${dir.slice(7)}&x=${Math.round(cx)}&y=${Math.round(cy)}&z=${z.toPrecision(3)}${on.ink ? "&ink=1" : ""}&v=13`), 400);
 }
-function at(x, y) {       // scan position (level-0 voxels) of a strip position
-  const i = S.windings.findLastIndex(w => w.x <= x), w = S.windings[i]; if (!w || x >= S.width || y < 0 || y >= S.height || !xyz) return null;
-  const u = clamp((x - w.x) / w.w, 0, 1) * (w.cols - 1), v = y / S.height * (S.rows - 1), a = Math.min(Math.floor(u), w.cols - 2), b = Math.min(Math.floor(v), S.rows - 2), fu = u - a, fv = v - b, p = [0, 0, 0]; let n = 0;
-  for (const [da, db, f] of [[0, 0, (1 - fu) * (1 - fv)], [1, 0, fu * (1 - fv)], [0, 1, (1 - fu) * fv], [1, 1, fu * fv]]) { const j = 3 * (start[i] + (b + db) * w.cols + a + da); if (xyz[j] > 0) { n += f; for (const c of [0, 1, 2]) p[c] += f * xyz[j + c]; } }
-  return { k: w.k, mm: y * S.um / 1000, p: n > .2 ? p.map(c => Math.round(c / n)) : null };
+function at(x, y, T = S, A = xyz, B = start) {       // scan position (level-0 voxels) of a strip position; the ragged edges of neighbours lock together, so their boxes overlap: the one with a sheet there counts
+  const l = T.windings.findLastIndex(w => w.x <= x); if (l < 0 || x >= T.width || y < 0 || y >= T.height || !A) return null;
+  const q = [l, l - 1, l - 2].filter(i => i >= 0 && x < T.windings[i].x + T.windings[i].w).map(i => node(x, y, T, A, B, i)); return q.find(r => r.p) || q[0] || null;
+}
+function node(x, y, T, A, B, i) {
+  const w = T.windings[i], u = clamp((x - w.x) / w.w, 0, 1) * (w.cols - 1), v = y / T.height * (T.rows - 1), a = Math.min(Math.floor(u), w.cols - 2), b = Math.min(Math.floor(v), T.rows - 2), fu = u - a, fv = v - b, p = [0, 0, 0]; let n = 0;
+  for (const [da, db, f] of [[0, 0, (1 - fu) * (1 - fv)], [1, 0, fu * (1 - fv)], [0, 1, (1 - fu) * fv], [1, 1, fu * fv]]) { const j = 3 * (B[i] + (b + db) * w.cols + a + da); if (A[j] > 0) { n += f; for (const c of [0, 1, 2]) p[c] += f * A[j + c]; } }
+  return { k: w.k, mm: y * T.um / 1000, p: n > .2 ? p.map(c => Math.round(c / n)) : null };
 }
 function show(q) {
   if (!q) return; $("where").innerHTML = `Winding <b>${q.k}</b>, <b>${q.mm.toFixed(1)}</b> mm from the top of this part` + (q.p ? `, scan position x y z <b>${q.p.map(num).join("&ensp;")}</b> (full-resolution voxels)` : ", no sheet here");
