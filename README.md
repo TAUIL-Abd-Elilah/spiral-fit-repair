@@ -289,7 +289,7 @@ without it lost one winding of 108; on PHerc1451 both ways agree on 99.6 % of th
 | PHerc0139, slices 10700–13700 | 21 → 9 | 33 → 29 % | 41 → 40 % ° |
 | PHerc1451, slices 9000–12000 | 8 → 5 | 30 → 31 % ° | 35 → 38 % ° |
 
-Windings short: in the first row between the team's segments w023 and w059 (35 windings), in the others compared with sheetwalk's count. ° = the difference may be chance (its 95 % range includes zero).
+Windings short: in the first row between the team's segments w023 and w059 (35 windings), in the others compared with sheetwalk's count. ° = the difference may be chance (its 95 % range includes zero). The last row counts the 85 held-out fibres. On all 290 hand-traced fibres of that window it is 34.9 → 35.1 % (may be chance) and 39.8 → 41.3 % (a small gain).
 
 So expect about half of the lost windings back (here 40 to 70 %), and do not count on more. The hand fibres are followed clearly better in the first window only. In the second and the fourth they stay about where they were. In the third fewer of them stay within a quarter of a winding, because the windings lie closer together there with our rays; measured in µm nothing changes. We wrote down a rule for the second, third and fourth window before each fit, and two of the three were not met ([all numbers](docs/test.md#villas-own-fit-with-the-solved-numbers)). On the first window the lines of writing hold together better too, by 2.8 points (95 % range 0.9 to 5.3), nearly all of it in the outer windings ([pictures](docs/test.md#lines-of-writing)).
 
