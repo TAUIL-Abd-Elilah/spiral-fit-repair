@@ -85,8 +85,17 @@ the repair brought no gain; on [Scroll 1](docs/test.md#scroll-1) it cut short pi
 
 **It is not the best unroll of these scrolls.** The other two build a new unroll. This tool takes the villa fit you have and gives it back with more of its windings right, ready for villa's tools.
 
-**Compared with hand work, on one window.** On PHerc1451 (slices 9000–12000) we also gave villa's fit half of the team's hand-traced fibres and scored it on the other half. It keeps 36.8 % of their length on one winding, 34.9 % without the fibres.
-The repair, which reads none of them, keeps 39.7 % (+2.9 points, 95 % range 0.6 to 5.2); within half a winding instead of a quarter the two are about equal. The fibres do not bring the lost windings back: compared with sheetwalk's count, villa's fit lacks 7.8 windings at winding 72 without the fibres and 7.9 with them, the repaired fit 1.6 ([the test](docs/test.md#what-did-not-help)).
+**Which input brings lost windings back?** We gave villa's own fit the team's fibre traces, hand-traced fibres or our rays. One window of PHerc1451 (slices 9000–12000), one fit each, same seed, villa's code unchanged:
+
+| Input of villa's fit | windings short at the outside | hand-traced fibres on one winding |
+|---|---|---|
+| usual: winding model v3, surface tracks | 7.8 | 34.9 % |
+| usual + 296 traces of the team's automatic fibre follower (10 m) | 8.2 | 35.1 % |
+| usual + half of the team's hand-traced fibres | 7.9 | 36.8 % |
+| our corrected rays in place of the model's | 4.8 | 35.1 % |
+| *for comparison: the usual fit after our repair* | 1.6 | 39.7 % |
+
+Only our rays bring more than one winding back. On the hand-traced fibres neither our rays (+0.3 points, 95 % range −0.8 to 1.4) nor the follower's traces (+0.3 points, 95 % range −1.0 to 1.5) are clearly better than the usual input. Windings short: compared with sheetwalk's count, at its winding 72. Hand-traced fibres: 290 of them, 10.6 m, the share of their length within a quarter of a winding; in the third row every fibre is scored in a fit that had not read it. Within half a winding it is 61.1 % for the third row and 59.7 % for the repair, no clear difference. [All numbers](docs/test.md#compared-with-the-teams-own-inputs).
 
 **Side by side.** The same 15 × 15 mm of papyrus on all four unrolls, at nine places where villa's fit and the repair lie on different sheets. A rule picked the places, and all nine are shown.
 The number is the share of a hand-traced fibre that stays on one winding.

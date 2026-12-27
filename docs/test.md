@@ -457,6 +457,22 @@ read the automatic traces, so they favour every row that uses its numbers.
 
 (First slice of each window. All fits on this page were made with the usual count.)
 
+### Compared with the team's own inputs
+
+The usual input of villa's fit is the team's winding model v3 with surface tracks. The team has two more: traces of its automatic fibre follower, and fibres traced by hand. We gave villa's fit each of them on PHerc1451, slices 9000–12000, villa's code unchanged, one fit per row, seed 1, 10,000 steps:
+
+| Input of villa's fit | windings short | .25 winding | .5 | 1.0 | 17 µm | 42 µm | 84 µm |
+|---|---|---|---|---|---|---|---|
+| usual: winding model v3, surface tracks | 7.8 | 34.9 % | 58.7 % | 80.4 % | 17.4 % | 39.8 % | 64.3 % |
+| usual + 296 traces of the team's automatic fibre follower (10 m) | 8.2 | 35.1 % | 59.2 % | 80.3 % | 17.5 % | 39.9 % | 64.7 % |
+| usual + half of the team's hand-traced fibres | 7.9 | 36.8 % | 61.1 % | 82.0 % | 18.4 % | 41.6 % | 66.2 % |
+| our corrected rays in place of the model's | 4.8 | 35.1 % | 59.4 % | 80.8 % | 18.2 % | 41.3 % | 66.2 % |
+| *for comparison: the usual fit after our repair* | 1.6 | 39.7 % | 59.7 % | 78.9 % | 25.3 % | 48.1 % | 68.2 % |
+
+Only our rays bring more than one winding back. On the hand-traced fibres neither our rays (+0.3 points, 95 % range −0.8 to 1.4) nor the follower's traces (+0.3 points, 95 % range −1.0 to 1.5) are clearly better than the usual input. Our rays against the follower's traces: 0.0 points, 95 % range −1.3 to 1.4. Within 42 µm our rays are ahead of the usual input (+1.5 points, 95 % range 0.3 to 2.8). The repair against the fit with the follower's traces: +4.6 points, 95 % range 2.5 to 6.6; against the fit with our rays: +4.6 points, 95 % range 2.7 to 6.4.
+
+Windings short: our number minus sheetwalk's at its winding 72, middle value over all places. The columns with % are shares of the length of 290 hand-traced fibres (10.6 m); in the third row every fibre is scored in a fit that had not read it. The 296 traces (10.0 m) come from the team's follower at confidence .1, the best of the settings we had tried before ([fibre-fit](https://github.com/TAUIL-Abd-Elilah/fibre-fit)). We looked at these hand-traced fibres for the third time here. The fit with our rays is a second run of the one [above](#villas-own-fit-with-the-solved-numbers), where it was scored on the 85 held-out fibres. The test decides nothing about the tool, and it was written down before the fits.
+
 ## Lines of writing
 
 ![One place of PHerc0139 on the team's segment, on villa's fit and on the repaired fit](../images/letters_w056.jpg)
