@@ -180,7 +180,7 @@ use no villa fit either, but the same winding model as ours. [jury](https://gith
 **How far you can trust the numbers.** On PHerc1451 sheetwalk and AndreasHad04 agree all the way out, so the 1 to 4 windings we are behind there are most likely our mistake. On slices 900–11000 of PHerc0139 sheetwalk's, AndreasHad04's and our numbers are the same up to our winding 72.
 Further out they drift apart: against jury's joined count our numbers run up to 3 too high and sheetwalk's up to 4. As far as we know nobody has counted these windings by hand, so do not rely on a number beyond winding 72. [Every window](docs/test.md#which-count-is-right)
 
-Our winding numbers on PHerc0139 are mostly 8 or 9 higher than the names of the team's segments, which begin at other angles than ours: most of their w059 is our w067 ([how the numbers of all projects relate](docs/test.md#which-count-is-right)).
+Our winding numbers on PHerc0139 are mostly 8 or 9 higher than the names of the team's segments, which begin at other angles than ours: most of their w059 is our w067 ([segment by segment](docs/names_PHerc0139.csv); [how the numbers of all projects relate](docs/test.md#which-count-is-right)).
 
 Place by place, the repaired unroll and sheetwalk are at most one winding apart on 89 % of PHerc1451 (slices 9000–12000) and 94 % of PHerc0139 (slices 900–5600), villa's fit on 24 % and 25 %. (The curve of PHerc0139 is from slices 8000–11000, where sheetwalk's count helped us to choose one setting. PHerc1451 is independent.)
 

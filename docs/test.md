@@ -613,7 +613,7 @@ The table gives the outermost three windings with at least 200 places; − means
 On ten windings corrected with [layerslip](https://github.com/cwklurks/layerslip): 77.0, 77.7, 80.1, 68.9 and 80.8 %. Ours is third of the four.
 
 **Numbering on PHerc0139, up to our winding 72.** Our numbers are 8 higher than sheetwalk's. They are 9 higher than AndreasHad04's turn numbers on three quarters of the turn and 8 higher on the rest, because his turns begin at another angle. The team's segments are pieces of the spiral that begin at different angles, and [w050 is only part of a turn](#counting-windings),
-  so our numbers are mostly 8 or 9 higher than their names. Most of w059 lies on our w067.
+  so our numbers are mostly 8 or 9 higher than their names. Most of w059 lies on our w067. [Segment by segment](names_PHerc0139.csv), for slices 5320–7480: 92 to 97 % of every segment lie within 42 µm of one of our sheets.
 
 ## What did not help
 
