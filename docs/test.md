@@ -532,7 +532,7 @@ put into the fit. It ends where it also ends from the automatic fit. Use the rep
 **A trial that also reads the hand-traced fibres comes out about level, which is not a pass.** We gave a trial version the same hand-traced fibres that went into gen 19. On these fibres it keeps 63.0 % within a quarter of a winding, gen 19 65.0 % (-1.9 points, 95 % range -4.4 to +0.3),
 and 73.6 % within 42 µm of the right sheet, gen 19 69.1 % (+4.5 points, 95 % range +2.6 to +6.4). Of the counted steps, which it did not get, 79.9 % are right (gen 19: 76.2 %).
 Our rule asked for a clear gain within a quarter of a winding. There is none, so the option is not in the tool.
-On the automatic fit the traced fibres also help the papyrus beside them. We gave the repair one half of the fibres and looked at the other half: it goes from 41.0 to 44.7 % within a quarter of a winding (+3.6 points, 95 % range +2.0 to +5.6) and from 53.2 to 56.3 % within 42 µm of the right sheet (+3.1 points, 95 % range +1.6 to +4.8).
+On the automatic fit the traced fibres also help the papyrus beside them. We gave the repair one half of the fibres and looked at the other half: it goes from 41.0 to 44.7 % within a quarter of a winding (+3.6 points, 95 % range +2.0 to +5.6) and from 53.2 to 56.3 % within 42 µm of the right sheet (+3.1 points, 95 % range +1.6 to +4.8). On two more scrolls the gain was small or within chance ([the repeat](#what-did-not-help)).
 
 **On the writing itself.** The team publishes a 3D prediction of the ink in this scan (student v12A, 26 September 2026; not our model). We drew 4,000 strokes from it, pieces of connected ink 0.5 to 6 mm across, on the same
 slices, and asked the same question as for the fibres: how much of a stroke stays on one winding? Written down first: passed when it is at least 3 points more within a quarter of a winding, with a 95 % range above 0. Read once.
@@ -628,6 +628,22 @@ On ten windings corrected with [layerslip](https://github.com/cwklurks/layerslip
 
   Scroll 1 was the first try. The other two repeat it under a rule that we wrote down before: a clear gain on both, or the option stays out. PHerc0139 gains a little, on PHerc1451 the gain is within chance. So the option is not in the tool.
   (These fibres had been scored with other unrolls before, so this is a second look. One fit per scroll.)
+- **Hand-traced fibres in villa's fit instead.** villa's own fit can take them too. PHerc1451, slices 9000–12000, the same 290 fibres (10.6 m) and the same halves as above, every fibre scored in a run that had not read it:
+
+  | Unroll | who gets the hand-traced fibres | on one winding | within 42 µm of its own sheet |
+  |---|---|---|---|
+  | villa's fit | nobody | 34.9 % | 39.8 % |
+  | villa's fit, moved onto the papyrus | nobody | 35.2 % | 40.5 % |
+  | villa's fit | the fit | 36.8 % | 41.6 % |
+  | villa's fit, moved onto the papyrus | the fit | 37.4 % | 42.4 % |
+  | **villa's fit + repair** | **nobody** | **39.7 %** | **48.1 %** |
+  | villa's fit + repair | the repair | 39.9 % | 48.2 % |
+  | villa's fit + repair | the fit and the repair | 39.5 % | 48.0 % |
+
+  The repair without any hand-traced fibre keeps more of the length on one winding than villa's fit that had read half of the fibres (+2.9 points, 95 % range 0.6 to 5.2; against the same fit moved onto the papyrus +2.3 points, 95 % range 0.2 to 4.6). The fibres changed villa's fit itself by +1.9 points, 95 % range 1.1 to 2.9. By our rule, written down before: the fibres bring more in the repair than in villa's fit.
+  With wider limits the picture changes: within half a winding there is no clear difference between villa's fit with the fibres and the repair without them (61.1 and 59.7 %), within a whole winding villa's fit is ahead (82.0 and 78.9 %).
+  The fibres do not bring the lost windings back: compared with sheetwalk's count, villa's fit lacks 7.8 windings at winding 72 without the fibres and 7.9 with them, the repaired fit 1.6.
+  One scroll, one fit per row, and a second look at these fibres.
 - Feeding the automatic traces to the fit on top of the winding model's rays.
 - Giving villa's own fit fewer rays where the sheets are pressed together, with the right number of windings: it still counts 32 where 35 are right
   (PHerc0139, slices 5300–8300, one fit). The same weighting repairs the count in our solve.
