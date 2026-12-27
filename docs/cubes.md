@@ -32,7 +32,7 @@ We tested on 24 other cubes, 12 per scroll, at random places that have hand-trac
 | yellow | 30 cm | 57 % | 80 % |
 | red | 16 cm | 40 % | 63 % |
 
-**So use the green sheets, and check the others.** We first wanted to offer all sheets as labels, but only if their numbers stayed within a quarter of a winding for 60 % of the fibre length. On the whole of PHerc1451 it was 49 % (58 % where our sheets reach the fibre), so we do not.
+**So use the green sheets, and check the others.** We first wanted to offer all sheets as labels, but only if their numbers stayed within a quarter of a winding for 60 % of the fibre length. It was 49 % on the whole of PHerc1451 and 58 % on PHerc0139 (58 % and 64 % where our sheets reach the fibre), so we do not.
 
 All these fibres had been used before in this project. One of the two other unrolls uses the same winding model as ours, so the two can share a mistake; the other, sheetwalk, does not.
 
