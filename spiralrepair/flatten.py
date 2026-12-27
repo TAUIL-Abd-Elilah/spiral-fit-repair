@@ -3,7 +3,9 @@ the sheet is right, so papyrus fibres and letters stand slanted, by 40 degrees w
 with as little stretch as possible:
 
 1. straight columns: from row to row a column goes on at a right angle to the row, and along a row it counts the length (least squares);
-2. as rigid as possible (Sorkine and Alexa 2007, Liu et al. 2008): small triangles keep their shape, only the way they are laid side by side changes.
+2. as rigid as possible (Sorkine and Alexa 2007, Liu et al. 2008): small triangles keep their shape, only the way they are laid side by side changes;
+3. where the sheet jumps to and fro between two layers of papyrus, the flat layout can fold over itself and show a place twice. Then it is made again
+   from a smoothed copy of the sheet, as little smoothed as needed.
 
 The surface does not move. Rows are no slices any more; x.tif, y.tif and z.tif say where every point lies.
 """
@@ -22,6 +24,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import splu
 
 WEAK = 1e-3  # weight of the springs that hold the grid together where there is no papyrus
+SMOOTH = (0, 2, 3, 5, 8, 12)  # steps of the grid over which the sheet is smoothed for the layout, until nothing folds
 
 
 def _factor(i, j, w, n):
@@ -165,10 +168,43 @@ def _finer(U, rows, cols, R, K):
     return (U[i][:, j] * (1 - b) + U[i][:, j + 1] * b) * (1 - a) + (U[i + 1][:, j] * (1 - b) + U[i + 1][:, j + 1] * b) * a
 
 
+def area(G):
+    """area of a grid of points"""
+    return float(np.nansum(np.linalg.norm(np.cross(np.diff(G, axis=1)[:-1], np.diff(G, axis=0)[:, :-1]), axis=-1)))
+
+
+def folds(P):
+    """share of the cells of a new grid that run backwards on the old one, or jump there"""
+    a, b = np.diff(P, axis=1)[:-1], np.diff(P, axis=0)[:, :-1]
+    ok = np.isfinite(a).all(-1) & np.isfinite(b).all(-1)
+    turn = b[..., 0] * a[..., 1] - b[..., 1] * a[..., 0]
+    far = np.maximum(np.abs(a).max(-1), np.abs(b).max(-1))
+    return float(((turn <= 0.05) | (far > 5))[ok].mean())
+
+
+def _smooth(G, s):
+    """the sheet smoothed over s steps, with the same holes"""
+    ok = np.isfinite(G[..., 0])
+    w = np.maximum(gaussian_filter(ok.astype(float), s), 1e-6)
+    m = G[ok].mean(0)
+    out = np.stack([gaussian_filter(np.where(ok, G[..., i] - m[i], 0), s) / w + m[i] for i in range(3)], -1)
+    out[~ok] = np.nan
+    return out
+
+
 def places(G, step, grids=((12, 60), (4, 8))):
     """G: grid of points, nan where there is no sheet; step: distance between its points. Returns for every point of the new grid
     its place (row, column) on the old one, nan outside. grids: spacing of the points that are laid out, in steps,
     and rounds on this grid, coarse to fine"""
+    whole = area(G)
+    for s in SMOOTH:
+        P = _places(_smooth(G, s) if s else G, step, grids)
+        if area(take(G, P[..., 0], P[..., 1])) <= 1.012 * whole and folds(P) <= 0.01:
+            break
+    return P
+
+
+def _places(G, step, grids):
     H, C = G.shape[:2]
     ok = np.isfinite(G[..., 0])
     u = straight(G / step)
@@ -307,5 +343,11 @@ def self_test():
     P = places(G, step, ((8, 60), (4, 10)))
     q0, q1 = quality(G, step), quality(take(G, P[..., 0], P[..., 1]), step)
     assert q0["angle90"] > 15 and q1["angle90"] < 1.5 and q1["stretch90"] < 0.02, (q0, q1)
-    area = np.isfinite(P[..., 0]).sum() / np.isfinite(G[..., 0]).sum()
-    print(f"flattening: angle off by up to {q0['angle90']} -> {q1['angle90']} degrees, stretch {q0['stretch90']:.1%} -> {q1['stretch90']:.1%}, points x {area:.2f}")
+    more = np.isfinite(P[..., 0]).sum() / np.isfinite(G[..., 0]).sum()
+    print(f"flattening: angle off by up to {q0['angle90']} -> {q1['angle90']} degrees, stretch {q0['stretch90']:.1%} -> {q1['stretch90']:.1%}, points x {more:.2f}")
+    # the same sheet with a piece that lies 30 steps further out: the plain layout folds, the one that is used must not
+    out = np.stack([x - x.mean(), y - y.mean(), np.zeros_like(x)], -1)
+    G[40:80, 60:110] += (30 * step * out / np.linalg.norm(out, axis=-1, keepdims=True))[40:80, 60:110]
+    plain, used = folds(_places(G, step, ((8, 60), (4, 10)))), folds(places(G, step, ((8, 60), (4, 10))))
+    assert plain > 0.02 and used < 0.005, (plain, used)
+    print(f"a sheet with a jump: {plain:.1%} of the cells folded, {used:.1%} as it is laid out")

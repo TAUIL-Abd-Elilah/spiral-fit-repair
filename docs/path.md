@@ -98,7 +98,7 @@ python -m spiralrepair pictures PHerc1451_segments PHerc1451_pictures \
 ```
 
 **The segments are laid out flat.** A sheet that is only cut into slices (rows) and scroll angles (columns) lies in the right place, but the papyrus stands slanted on it. Our files up to version 1.2 are like that: on the window above rows and columns are 10 degrees
-off a right angle, 32 in the worst tenth. Now every sheet gets a grid with as little stretch as possible, 2 and 7 degrees there. The sheet itself does not move. It takes half a minute for 70 windings. The method is known ([as rigid as possible](https://igl.ethz.ch/projects/ARAP/arap_web.pdf),
+off a right angle, 32 in the worst tenth. Now every sheet gets a grid with as little stretch as possible, 2 and 7 degrees there. The sheet itself does not move. Where a sheet jumps to and fro between two layers of papyrus the layout could fold over itself and show a place twice; there it is made from a slightly smoothed copy of the sheet. The method is known ([as rigid as possible](https://igl.ethz.ch/projects/ARAP/arap_web.pdf),
 [here](https://github.com/SCDO-MEL/tifxyz-remesh) as a tool of its own by SCDO-MEL). It also helps the ink model: with the same sheets of PHerc0139 and the same model (step 7), 62.2 % of the letters of known writing stay together on one winding instead of 59.9 %
 (35 places, gain 1.7 to 3.1 points).
 
