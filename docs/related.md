@@ -36,6 +36,8 @@ repairs tifxyz segments, and [SheetSnap](https://github.com/Ranashubham19/vesuvi
 without letting it cross itself, the same kind of step as our snapping. [tifxyz-remesh](https://github.com/SCDO-MEL/tifxyz-remesh) by SCDO-MEL (26 December) gives a tifxyz segment an even grid with an as-rigid-as-possible layout. Our `flatten` does the same with the same known method, and theirs was out first.
 [REFINA](https://github.com/abrahambohorquez/refina-vesuvius) by Abraham Bohorquez (26 December) solves that step exactly, as one minimum cut, and tested it on two scrolls we have never worked on: the share of ATLAS-15k points within 2 voxels of the surface
 goes from 40.4 to 57.5 % on PHerc1203 and from 37.8 to 55.0 % on PHerc1218. It leaves the winding numbers as they are, takes any tifxyz and could therefore also run on repaired sheets; we have not tried that.
+Three more that work on surfaces: [sheetlock](https://github.com/Lishishui/sheetlock) by Lishishui (25 December) traces several neighbouring windings together so that they cannot cross, [scroll-logismos](https://github.com/bianhai-111/scroll-logismos) by bianhai-111 (27 December)
+mends holes, crossings and doubled windings of tifxyz segments, and [SheetFlow](https://github.com/James-Dunn/SheetFlow) by James-Dunn (26 December) grows a patch from one point and shows the second candidate beside it.
 
 **Several counts joined into one.** [jury](https://github.com/RaduGoga/jury) by RaduGoga (26 December) lets published winding counts vote on the steps between neighbouring points: four counts of Scroll 1, and four of PHerc0139, **where our unroll is one of them**. On five slabs of Scroll 1 that had no part in its settings
 the joined count is right on 87.9 % of the pairs in rows that people counted and on 92.1 % on verified patches, each better than the best single count (85.3 and 85.4 %). On PHerc0139 the gain is less than a point. It also publishes how many turns to add at every point of our sheets, and
@@ -54,6 +56,7 @@ rays into a smooth winding field that is given **to** the fit; [cohomowind](http
 windings on surface-prediction sheetlets; [windcon](https://github.com/praysimanjuntak/windcon) and
 [wsm-v3-bridge](https://github.com/ToukoUrsin/wsm-v3-bridge) make the rays such a fit needs. [winding-bridges](https://github.com/NicholasWierenga/vesuvius-winding-bridges)
 by NicholasWierenga proposes pairs of points that belong on one winding; in 30 villa fits on two slabs of PHerc0139 they put 5.4 and 6.0 points more of the withheld trace length within a quarter turn than horizontal
-traces alone. wsm-v3-bridge also read the winding direction of a scroll before any fit, four days before our `direction` command.
+traces alone. [curlwind](https://github.com/Lishishui/curlwind) by Lishishui (25 December) makes such rays on the processor, without a neural model, from the surface prediction and the scan. In villa's fit of 256 slices of Scroll 1 (three seeds),
+its rays mixed half and half with the team's got 32.7 % of the winding steps that people counted exactly right, the team's alone 31.5 %. wsm-v3-bridge also read the winding direction of a scroll before any fit, four days before our `direction` command.
 It replaces the repair step of our October tool [winding-audit](https://github.com/TAUIL-Abd-Elilah/spiral-winding-audit), which moved
 single nodes onto the nearest predicted sheet without deciding which winding that sheet belongs to.

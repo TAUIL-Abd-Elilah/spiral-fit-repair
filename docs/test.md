@@ -692,7 +692,7 @@ Compare unrolls only on the same fibres and the same slices. A fibre that was us
 ## Make the numbers again
 
 ```
-unzip PHerc1451_inputs_z09000.zip -d data          # from the release page
+unzip PHerc1451_inputs_z09000.zip -d data          # from https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases/tag/v1.2
 python -m spiralrepair run jobs/PHerc1451_z09000.json
 python -m spiralrepair.score objects-hosted-v21.vcobj umbilicus/PHerc1451.json 9000 12000 \
     ours=work/PHerc1451_z09000/snapped.npz --only results/heldout_PHerc1451.json

@@ -12,8 +12,8 @@ comes with a map of the evidence behind it. The numbers can also [go back into v
 The team's own [vc_wgraph](https://github.com/ScrollPrize/villa/blob/main/vesuvius/docs/wgraph-quickstart.md) solves windings for the traced fibres of a whole scan; this tool starts from a fit you already have ([how they differ](docs/related.md)).
 
 - **[Repair your own fit](#two-ways-to-use-it):** two commands. Or [try it first](#try-it-in-7-minutes), in 7 minutes.
-- **Two whole scrolls, ready to open in VC3D:** PHerc1451 (69 windings, 12.6 cm tall, 4,893 cm²) **and all of PHerc0139** (116 windings, 17.6 cm tall, 15,269 cm²).
-  [Look at them in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/) · [download the segments and flat images](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) · [how to open them](#open-a-whole-scroll-in-vc3d).
+- **Two whole scrolls, ready to open in VC3D:** PHerc1451 (69 windings, 12.6 cm tall, 4,861 cm²) **and all of PHerc0139** (116 windings, 17.6 cm tall, 15,266 cm²).
+  [Look at them in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/) · [download the segments and pictures](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) · [how to open them](#open-a-whole-scroll-in-vc3d).
   [jury](https://github.com/RaduGoga/jury) by RaduGoga joins our PHerc0139 with three other unrolls into one winding count.
 - **[Score any unroll](#two-ways-to-use-it),** made with any tool, on hand-traced fibres. Two other projects publish numbers from this scorer:
   [AndreasHad04](https://github.com/AndreasHad04/voluta-pherc1451) and [sheetwalk](https://github.com/musicowololo-source/sheetwalk#how-right-is-it).
@@ -24,8 +24,10 @@ The team's own [vc_wgraph](https://github.com/ScrollPrize/villa/blob/main/vesuvi
 |---|---|
 | ![PHerc0139 unrolled, windings side by side, outermost first](images/PHerc0139_whole.jpg) | ![PHerc1451 unrolled, windings side by side, outermost first](images/PHerc1451_whole.jpg) |
 
+Every winding is laid flat on its own. At the black seams one winding ends and the next begins.
 
-**Ink map of all of PHerc0139:** [open it in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=113900&y=430&z=0.9&ink=1) and press *Ink map* to switch it on and off, or [download it](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases), one picture per winding (`PHerc0139_ink.zip`). The ink model is not ours ([Argus V3](https://huggingface.co/ruiconte/argus-v3) by ruiconte) and it was trained on parts of this scroll, so this is not a new reading. It shows where the model sees ink on the repaired sheets; cracks and torn edges can turn dark too. Below are our windings 68 to 73, the first six outside the segments that the team has published (their last one, w059, is our w067; [until 26 December](docs/rows.md) we showed windings 60 to 65 here and wrongly said the same of them):
+
+**Ink map of all of PHerc0139:** [open it in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=114642&y=546&z=0.9&ink=1&v=13) and press *Ink map* to switch it on and off, or [download it](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases), one picture per winding (`PHerc0139_ink_..._v1.3.zip`, two files). The ink model is not ours ([Argus V3](https://huggingface.co/ruiconte/argus-v3) by ruiconte) and it was trained on parts of this scroll, so this is not a new reading. It shows where the model sees ink on the repaired sheets; cracks and torn edges can turn dark too. Below are our windings 68 to 73, the first six outside the segments that the team has published (their last one, w059, is our w067; [until 26 December](docs/rows.md) we showed windings 60 to 65 here and wrongly said the same of them):
 
 ![Ink map on windings 68 to 73 of PHerc0139, 51 cm of the unrolled scroll: rows of writing](images/ink_PHerc0139.jpg)
 
@@ -298,23 +300,23 @@ see above: corrected rays bring windings back, but do little for where the sheet
   [Which end of PHerc1451 is up?](docs/test.md#which-end-of-pherc1451-is-up)
 - `support.tif` next to it: how much evidence stands behind each place of the sheet. Use it to see where to trust the unroll. On
   PHerc1451, 55 % of the hand-fibre length stays on its winding where the support is strongest and 27 % where it is weakest.
-- A flat picture of the papyrus on every winding.
-- **The files of version 1.2 on the release page are not yet laid flat:** the papyrus stands slanted on them, by about 10 degrees. Sheets, winding numbers and scores are the same.
-  `python -m spiralrepair flatten SEGMENTS OUT` straightens them in a few minutes, and version 1.3 will bring new files.
+- A flat picture of the papyrus on every winding, 38.4 µm a pixel, same layout as the segment.
+- **Did you download the segments of version 1.2?** Take those of 1.3. The sheets, their numbers and the scores are the same, but on the old ones the papyrus stands slanted, by about 10 degrees.
+  `python -m spiralrepair flatten SEGMENTS OUT` straightens segments that you made with an older version yourself.
 - Only windings with evidence are written, and they end where the papyrus ends. The crushed core within 2 mm of the centre is left out.
 
 ## Open a whole scroll in VC3D
 
 1. In VC3D: `File` → `Open Data Catalog…`, choose the scroll, `Create Project...`, tick the scan (20260319101107 for PHerc1451, 20260102150214 for
    PHerc0139) and name a new `.vcobj` file. Then close VC3D.
-2. Unzip the segments and the winding lines from the [release page](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) and import them with villa's own tool (4 minutes and 3 GB for PHerc1451, 19 minutes and 8 GB for the large part of PHerc0139 on a busy PC):
+2. Unzip the segments and the winding lines from the [release page](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases) and import them with villa's own tool (2 minutes for PHerc1451, 7 for the large part of PHerc0139; the project file grows to 4 and 11 GB):
 
 ```
 vc_object_ingest --db my_project.vcobj --author YOU --derive-uuids NAMESPACE --volume-uuid 20260319101107 --scale-factor 1 \
-    --surface PHerc1451_segments --point-collections PHerc1451_winding_lines.json
+    --surface PHerc1451_segments_v1.3 --point-collections PHerc1451_winding_lines.json
 ```
 
-`NAMESPACE` is any UUID. For PHerc0139 take volume 20260102150214, the folder `PHerc0139_segments_z00900-16250` (both zips unpack into it) and
+`NAMESPACE` is any UUID. For PHerc0139 take volume 20260102150214, the folder `PHerc0139_segments_z00900-16250_v1.3` (its three zips unpack into one folder) and
 `PHerc0139_winding_lines_z00900-16250.json`. The segments and the winding numbers then lie on the scan, and you can correct them there or go on tracing from them.
 
 All our segments lie in the 2.4 µm scans. They do not fit the 9.4 µm volumes of PHerc0139 as they are, neither the older ones nor the new one of 23 December. For the step from an older 9.4 µm
@@ -372,7 +374,7 @@ LynnHenry's S4 (MIT) and OR-tools. Solving whole winding numbers exactly was don
 the sheets of finished villa fits in folded parts, without changing their numbers. What is different here: it starts from the villa fit you have and gives it back repaired,
 it solves rays, tracks, fibre traces and the fit together, and it is tested on hand-traced fibres. [Related work, tool by tool](docs/related.md).
 
-MIT licence for the code. The segments, flat images and input files on the release page are made from the scans and data of the
+MIT licence for the code. The segments, pictures and input files on the release page are made from the scans and data of the
 [Vesuvius Challenge](https://scrollprize.org/data) and stay under their licence, CC BY-NC 4.0.
 
 Generated with help of [Claude Code](https://claude.com/claude-code) under my direction.

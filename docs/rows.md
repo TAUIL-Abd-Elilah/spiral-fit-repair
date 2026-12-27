@@ -3,7 +3,7 @@
 > **Correction (26 December, evening).** Until today this page said that all ten places lie outside the team's published segments. **Two of them do not.** Our winding numbers are mostly 8 or 9 higher than the names of the team's segments, and we had compared the two
 > without noticing: the team's last segment, w059, is our winding 67. Our windings 66 and 67 lie on the team's w058 and w059 (85 % and 90 % of the two places). The other eight places are outside every published segment. The rule, the places, the scores and the checks are as they were.
 
-The team's published segments of PHerc0139 end at w059, our winding 67. Our repaired sheets go on to winding 126, and the [ink map in the viewer](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=113900&y=430&z=0.9&ink=1) covers
+The team's published segments of PHerc0139 end at w059, our winding 67. Our repaired sheets go on to winding 126, and the [ink map in the viewer](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=114642&y=546&z=0.9&ink=1&v=13) covers
 all of them. This page shows the ten places from our winding 60 outward where that map has the clearest rows, picked by a rule and not by eye, with every check, whether it passed or not. Winding numbers here are ours.
 
 **What this is not.** It is not a new reading, and we were not the first to show ink here. AndreasHad04 published [ink pictures of the whole scroll](https://github.com/AndreasHad04/pherc139-unrolled) on 23 December, on an unroll
@@ -12,20 +12,24 @@ because an ink model can also turn fibres and dirt into marks.
 
 **Six of the ten places passed all checks that have a limit (1, 3 and 4):** w092, w071, w067, w090, w070, w075. Five of these six lie outside the published segments; w067 lies on the team's w059.
 
+![The ten places on the flat segments of version 1.3](../images/rows_flat.jpg)
+
+The ten places on the flat segments of version 1.3: the ink map (Argus V3, dark = ink), 6 × 3 cm around the middle of every place. The checks and the pictures below were made on the segments of version 1.2, which have the same sheets but stand slanted.
+
 ## The ten places
 
 | | Winding | Slices | Score | Line spacing | Second model (chance) | His sheet | His ink (shifted) | Fibres, cracks | Team's segment | Passed |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | [w092](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=63142&y=473&z=1.6&ink=1) | 3120–6248 | 0.35 | 4.2 mm | 0.051 (0.022) | 79 % | 0.63 (0.37) | 0.942, 0.937 | none | yes |
-| 2 | [w071](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=89815&y=408&z=1.6&ink=1) | 2600–5728 | 0.33 | 4.5 mm | 0.029 (0.022) | 82 % | 0.66 (0.29) | 0.917, 0.930 | none | yes |
-| 3 | [w067](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=94203&y=343&z=1.6&ink=1) | 2080–5208 | 0.30 | 4.6 mm | 0.034 (0.015) | 92 % | 0.60 (0.34) | 0.966, 0.969 | w059 (90 %) | yes |
-| 4 | [w066](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=95121&y=343&z=1.6&ink=1) | 2080–5208 | 0.28 | 4.5 mm | 0.037 (0.025) | 88 % | 0.61 (0.34) | 0.982, 0.988 | w058 (85 %) | **no** |
-| 5 | [w090](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=65914&y=343&z=1.6&ink=1) | 2080–5208 | 0.25 | 4.7 mm | 0.017 (0.008) | 82 % | 0.62 (0.26) | 0.886, 0.891 | none | yes |
-| 6 | [w074](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=86377&y=538&z=1.6&ink=1) | 3640–6768 | 0.22 | 4.3 mm | 0.015 (0.007) | 60 % | 0.50 (0.33) | 0.988, 1.007 | none | **no** |
-| 7 | [w094](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=60172&y=473&z=1.6&ink=1) | 3120–6248 | 0.21 | 4.5 mm | 0.012 (0.009) | 67 % | 0.59 (0.30) | 0.977, 0.966 | none | **no** |
-| 8 | [w070](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=90802&y=603&z=1.6&ink=1) | 4160–7288 | 0.21 | 4.5 mm | 0.026 (0.006) | 87 % | 0.61 (0.40) | 0.971, 0.971 | none | yes |
-| 9 | [w075](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=85462&y=343&z=1.6&ink=1) | 2080–5208 | 0.21 | 4.6 mm | 0.025 (0.007) | 48 % | 0.46 (0.26) | 0.958, 0.957 | none | yes |
-| 10 | [w089](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=67344&y=408&z=1.6&ink=1) | 2600–5728 | 0.20 | 4.5 mm | 0.005 (0.006) | 86 % | 0.57 (0.32) | 0.932, 0.948 | none | **no** |
+| 1 | [w092](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=58187&y=585&z=1.6&ink=1&v=13) | 3120–6248 | 0.35 | 4.2 mm | 0.051 (0.022) | 79 % | 0.63 (0.37) | 0.942, 0.937 | none | yes |
+| 2 | [w071](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=87900&y=546&z=1.6&ink=1&v=13) | 2600–5728 | 0.33 | 4.5 mm | 0.029 (0.022) | 82 % | 0.66 (0.29) | 0.917, 0.930 | none | yes |
+| 3 | [w067](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=92792&y=468&z=1.6&ink=1&v=13) | 2080–5208 | 0.30 | 4.6 mm | 0.034 (0.015) | 92 % | 0.60 (0.34) | 0.966, 0.969 | w059 (90 %) | yes |
+| 4 | [w066](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=93873&y=468&z=1.6&ink=1&v=13) | 2080–5208 | 0.28 | 4.5 mm | 0.037 (0.025) | 88 % | 0.61 (0.34) | 0.982, 0.988 | w058 (85 %) | **no** |
+| 5 | [w090](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=61204&y=455&z=1.6&ink=1&v=13) | 2080–5208 | 0.25 | 4.7 mm | 0.017 (0.008) | 82 % | 0.62 (0.26) | 0.886, 0.891 | none | yes |
+| 6 | [w074](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=84023&y=663&z=1.6&ink=1&v=13) | 3640–6768 | 0.22 | 4.3 mm | 0.015 (0.007) | 60 % | 0.50 (0.33) | 0.988, 1.007 | none | **no** |
+| 7 | [w094](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=54990&y=585&z=1.6&ink=1&v=13) | 3120–6248 | 0.21 | 4.5 mm | 0.012 (0.009) | 67 % | 0.59 (0.30) | 0.977, 0.966 | none | **no** |
+| 8 | [w070](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=88978&y=741&z=1.6&ink=1&v=13) | 4160–7288 | 0.21 | 4.5 mm | 0.026 (0.006) | 87 % | 0.61 (0.40) | 0.971, 0.971 | none | yes |
+| 9 | [w075](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=82945&y=455&z=1.6&ink=1&v=13) | 2080–5208 | 0.21 | 4.6 mm | 0.025 (0.007) | 48 % | 0.46 (0.26) | 0.958, 0.957 | none | yes |
+| 10 | [w089](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=62764&y=520&z=1.6&ink=1&v=13) | 2600–5728 | 0.20 | 4.5 mm | 0.005 (0.006) | 86 % | 0.57 (0.32) | 0.932, 0.948 | none | **no** |
 
 "Score" says how clearly the marks stand in rows (0 = no rows; the ten best places on our windings 23 to 59, all on published segments, reach 0.18 to 0.29). "Second model": the same measure for an ink model that has never seen this scroll,
 and how much of it chance reaches. "His sheet": share of the place where AndreasHad04's sheet lies within 42 µm of ours. "His ink": how alike his picture and ours are (1 = the same), and the most alike of 200 shifted pictures.

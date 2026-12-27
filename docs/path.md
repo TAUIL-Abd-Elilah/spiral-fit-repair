@@ -102,6 +102,8 @@ off a right angle, 32 in the worst tenth. Now every sheet gets a grid with as li
 [here](https://github.com/SCDO-MEL/tifxyz-remesh) as a tool of its own by SCDO-MEL). It also helps the ink model: with the same sheets of PHerc0139 and the same model (step 7), 62.2 % of the letters of known writing stay together on one winding instead of 59.9 %
 (35 places, gain 1.7 to 3.1 points).
 
+![Winding 60 of PHerc1451, cut into slices and angles as in version 1.2, and laid flat](../images/flat_w060.jpg)
+
 For segments that you have already, from version 1.2 or from any other tool, there is `python -m spiralrepair flatten SEGMENTS OUT`.
 
 How right is the result? [Score it](test.md#score-your-own-unroll) on hand-traced fibres.
@@ -119,15 +121,15 @@ vc_object_ingest --db PHerc1451.vcobj --author YOU --derive-uuids NAMESPACE --vo
 ## 7 Ink
 
 Two commands for one segment. `layers` is ours and has the geometry of villa's `vc_render_tifxyz`: one pixel per voxel of the scan level (here level 2 = 9.6 µm, which the 9 µm ink models expect), 28 layers one voxel apart, the
-sheet in the middle. The second command is villa's, started in its folder `vesuvius/`. One winding to try it with: [PHerc0139_w044.zip](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases/download/v1.2/PHerc0139_w044.zip) (22 MB).
+sheet in the middle. The second command is villa's, started in its folder `vesuvius/`. One winding to try it with: [PHerc0139_w044_v1.3.zip](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases/download/v1.3/PHerc0139_w044_v1.3.zip) (34 MB).
 
 ```
-python -m spiralrepair layers PHerc0139_w044 w044_9um.zarr --part 5176 2484 1024 1280 \
+python -m spiralrepair layers PHerc0139_w044 w044_9um.zarr --part 5863 2695 1024 1280 \
     --ct https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/volumes/20260102150214-2.399um-0.2m-78keV-masked.zarr/2
 uv run --extra models python -m vesuvius.ink_detection.inference.infer w044_9um.zarr argus-v3.pth w044_ink.tif --overlap 0.5 --blend-mode hann --direction both
 ```
 
-For this part (10 × 12 mm) the first command took us 40 to 80 seconds (it waits for the download) and the second 22 seconds per direction, on the processor (add `--device cpu` when there is no graphics card). Leave `--part` out for the whole winding: that is 70 times as
+For this part (10 × 12 mm) the first command took us 40 to 80 seconds (it waits for the download) and the second 20 to 30 seconds per direction, on the processor (add `--device cpu` when there is no graphics card). Leave `--part` out for the whole winding: that is 95 times as
 much. `w044_ink_reverse.tif` then shows this:
 
 ![The layers of the scan around a sheet of PHerc0139, and what an ink model sees in them](../images/path_ink.jpg)
