@@ -57,7 +57,7 @@ The repair keeps more of the fibre than villa's fit at 4 places and less at 5, a
 
 **Where AndreasHad04's unroll and ours disagree,** his looks right more often, but hand-traced fibres call it about even. A rule picked 20 such places of PHerc1451. He looked at all of them in the scan: his unroll stays on the sheet at 10 places, ours at 1, 9 are open.
 At all 1,195 such places we also asked a third unroll, sheetwalk's: it goes his way at 559, ours at 291, and can't tell at 345.
-At 94 places of PHerc1451 and PHerc0139 a fibre that people traced runs from the common point to one of the two sheets: 51 times to his, 43 times to ours.
+At 94 places of PHerc1451 and PHerc0139 a fibre that people traced runs from the common point to one of the two sheets: 51 times to his, 43 times to ours. praysimanjuntak [checked 78 of them](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#a-referee-between-two-unrollings): at 21 the scan shows a gap between the common point and the fibre, so these decide nothing; at the 28 where both clearly lie on one sheet it is 16 to 12.
 [The pictures](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/), [all answers](places_PHerc1451.md#results), and [all other places where the two differ](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/), for both scrolls.
 
 ## Try it in 7 minutes

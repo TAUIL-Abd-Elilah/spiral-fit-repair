@@ -14,6 +14,7 @@ and writes one flat segment per winding for VC3D. Two commands, on the inputs yo
 | **See it work** | [Try it in 7 minutes](#try-it-in-7-minutes): one download of 78 MB, no graphics card |
 | **Repair your own fit** | [Two commands](#two-ways-to-use-it) |
 | **Use a whole scroll now** | PHerc1451 (69 windings, 4,861 cm²) **and all of PHerc0139** (116 windings, 15,266 cm²): [look at them in the browser](https://tauil-abd-elilah.github.io/spiral-fit-repair/), [download](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases), [open in VC3D](#open-a-whole-scroll-in-vc3d) |
+| **Go on from the team's segments of PHerc0139** | [The next five windings](docs/start_PHerc0139.md), with a map of where to check first |
 | **Give villa's fit better input** | [Rays with corrected winding numbers](#better-input-for-villas-own-fit) for both scrolls, or one command for another scroll |
 | **Measure an unroll,** made with any tool | [The scorer](#two-ways-to-use-it), on hand-traced fibres |
 | **Test a tracer** | [11,006 places](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/) where two unrolls of a scroll go to different sheets |
@@ -74,7 +75,7 @@ One program reads all four unrolls the same way. Higher is better.
 - **Clean tests that did not pass:** on PHercMANB and PHerc0125 the repair brought no gain, on Scroll 1 it cut short pieces of writing, and it made the team's hand-guided fit worse. [Limits](#limits)
 - **More input did not do it:** on one window of PHerc1451 villa's fit got no lost windings back from the team's automatic fibre traces, nor from half of the hand-traced fibres. Our corrected rays brought some back, the repair most. [The table](docs/details.md#how-it-compares)
 - <a id="villas-fits-lose-windings"></a>**The error adds up on the way out:** at the outside villa's fit ends 6 to 11 windings short of sheetwalk's count on PHerc1451, the repair 1 to 4. [Every window and both scrolls](docs/details.md#villas-fits-lose-windings)
-- **Where AndreasHad04's unroll and ours disagree,** he looked at 20 places picked by a rule: his stays on the sheet at 10, ours at 1, 9 are open. At 94 places a hand-traced fibre decides: 51 for his, 43 for ours. [Pictures](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/)
+- **Where AndreasHad04's unroll and ours disagree,** he looked at 20 places picked by a rule: his stays on the sheet at 10, ours at 1, 9 are open. At 94 other places a hand-traced fibre leads to one of the two sheets: 51 times his, 43 times ours. praysimanjuntak [checked 78 of them](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#a-referee-between-two-unrollings): at 21 the scan shows a gap before the fibre, so they decide nothing; at the 28 cleanest it is 16 to 12. [Pictures](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/)
 
 [All rows, all unrolls and how it was measured](docs/test.md) · [the same nine places on all four unrolls](docs/side_by_side.md)
 

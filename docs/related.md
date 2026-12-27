@@ -22,7 +22,8 @@ weights measured from the data; it corrects a villa fit, so every winding stays 
 team's surface and density maps with exact minimum cuts, on 19 scrolls, gives a confidence with it, and also writes numbered patches and lines for villa's
 fit. [turncount](https://github.com/YKZidan/turncount) by Youssef Zidan numbers the pieces of the surface prediction with minimum cuts, tests which numbers are
 sure, and writes winding lines for the fit. [HerculeX](https://github.com/adambetka2/herculex) by Adam Betka solves whole winding numbers slab by slab, stitches them
-into one strip and reads the ink. [scrollturns](https://github.com/NikhilGogu/scrollturns) by Nikhil Gogu gives every place of a scroll one turn number, writes the surfaces of all
+into one strip and reads the ink. [SpiraFolia](https://github.com/saksham-loonker/SpiraFolia) by saksham-loonker (25 December) numbers patches of the surface prediction with a minimum cut, writes flat pieces and winding constraints for
+villa's fit. By its own rule 91.5 % of the points it covers on the team's traces of PHerc0139 lie on the right turn, against 88.8 % for sheetwalk; it has not measured ours. [scrollturns](https://github.com/NikhilGogu/scrollturns) by Nikhil Gogu gives every place of a scroll one turn number, writes the surfaces of all
 turns (PHerc0332, PHerc1667 and five sixths of Scroll 1), and also rays, patches and turn numbers for villa's fit. With its rays and patches added, villa's fit of PHerc0332 brings 68.2 %
 of the points on hand-traced test lines within a quarter turn, against 60.0 % for the team's best published fit; its rays alone gave no gain there.
 [windvote](https://github.com/Polymindefinitivo/windvote) by Polymindefinitivo (26 December) gives every place a winding number by an exact vote of the winding maps and fibres, on two processor cores, lays the whole sheet of
@@ -60,3 +61,6 @@ traces alone. [curlwind](https://github.com/Lishishui/curlwind) by Lishishui (25
 its rays mixed half and half with the team's got 32.7 % of the winding steps that people counted exactly right, the team's alone 31.5 %. wsm-v3-bridge also read the winding direction of a scroll before any fit, four days before our `direction` command.
 It replaces the repair step of our October tool [winding-audit](https://github.com/TAUIL-Abd-Elilah/spiral-winding-audit), which moved
 single nodes onto the nearest predicted sheet without deciding which winding that sheet belongs to.
+
+**Other tools that score a fit.** [spiralfiteval](https://github.com/jo-tud/spiralfiteval) by Johannes Pfeffer (October, MIT) scores finished spiral fits from their meshes: slips to a neighbouring winding on the winding chains that people marked on Paris 4,
+two windings on one sheet, and the distance to the team's evaluation fibres. Our scorer reads any unroll, also one made without a spiral fit, and measures along hand-traced fibres of any scroll that has them.
