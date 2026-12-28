@@ -15,7 +15,7 @@ winding a sheet belongs to; that is the part we solve.
 [wraplink](https://github.com/rotem4997/wraplink) by rotem4997 solves winding steps between surface pieces and gives them **to** the fit.
 [winding-field](https://github.com/LimeGS/winding-field) by LimeGS and [HercUnwrap](https://github.com/jimmylomro/hercUNet) by JaimeLomRo go from a
 continuous winding field to sheets instead of fitting a spiral, and AndreasHad04 numbers the tiles of the winding model with minimum
-cuts ([PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled), [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451)); on the hand fibres his unrolls are ahead of ours. What is different here: the solve uses winding-model rays, tracks, fibre traces and the fit together, with
+cuts ([PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled), [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451)); on the hand fibres these unrolls are ahead of ours. What is different here: the solve uses winding-model rays, tracks, fibre traces and the fit together, with
 weights measured from the data; it corrects a villa fit, so every winding stays one whole sheet; and it is tested on hand-traced fibres.
 
 **Tools of this month that count windings without a spiral fit.** [sheetwalk](https://github.com/musicowololo-source/sheetwalk) works without a fit: it cuts a winding field out of the

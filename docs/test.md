@@ -43,14 +43,14 @@ were first renumbered as a whole, by 5 and by 4.
 | PHerc0139, new fibres | 2.5 m | 38.6 % | **50.1 %** | 50.5 % | 50.2 % | – | – |
 | PHercMANB, slices 7300–10300, version 1.0 | 5.4 m | 51.8 % | **47.5 %** | 52.8 % | – | – | – |
 
-Slices 9000–12000 and 8000–11000: mean of three fits with different seeds; the other rows: one fit. –: no public mesh there. ★: clean test of version 1.2. AndreasHad04: his unrolls of 25 December, scored after our clean tests; on PHerc0139 (his version 1.1) he used these hand fibres to choose between settings, as he writes. New fibres: traced by the team between 16 and 23 December, first opened when the settings of our first version were fixed; for version 1.2 they are a second look, and no setting was chosen on them.
+Slices 9000–12000 and 8000–11000: mean of three fits with different seeds; the other rows: one fit. –: no public mesh there. ★: clean test of version 1.2. AndreasHad04: the unrolls of 25 December, scored after our clean tests; on PHerc0139 (version 1.1) AndreasHad04 used these hand fibres to choose between settings, as their page says. New fibres: traced by the team between 16 and 23 December, first opened when the settings of our first version were fixed; for version 1.2 they are a second look, and no setting was chosen on them. On 28 December the team's public files held one more fibre of PHerc1451 (0.2 m) and none of PHerc0139, too little for a new test.
 
 - **Clean test on PHerc0139** (all hand fibres outside slices 5300–11000, 35 m): the repair helps (+8.0 points, 95 % range 6.5 to 9.6). sheetwalk is ahead of it there (-6.5 points, 95 % range -7.6 to -5.4).
 - **Clean test on PHercMANB** (slices 4200–7200, 4.7 m): we cannot say that the repair helps (+0.8 points, 95 % range -1.1 to 2.6). sheetwalk is ahead of it (-2.8 points, 95 % range -4.4 to -1.2).
 - On PHerc1451 and PHerc0139 every repaired unroll is better than every fit it came from (the rows with three fits).
 - On the rest of PHerc1451 (all hand fibres outside slices 9000–12000, 27 m) our unroll keeps 38.4 %, the fit as it is 33.1 %, GreenTomato5 27.6 %, ufsm 17.3 %. The repair adds 5.3 points (95 % range 3.9 to 6.8). [sheetwalk](https://github.com/musicowololo-source/sheetwalk), published on 24 December, keeps 37.1 % there.
-- PHerc0139 has another good public unroll, [AndreasHad04's](https://github.com/AndreasHad04/pherc139-unrolled). In the clean test its version 1.0 keeps 44.3 % of the length and ours 39.6 %: it is ahead of ours there (-4.7 points, 95 % range -6.2 to -3.1). On slices 5320–7980 it keeps 46.3 % and ours 48.4 %, a difference that can be chance (+2.1 points, 95 % range -1.6 to 5.8). It has a sheet on 78 % and 77 % of the length, ours on 90 % and 91 %; where it has one, it is the more exact of the two. His version 1.1 came out on 25 December, after our test: it keeps 49.6 % and 55.1 % on these two parts and is clearly ahead (-10.0 points, 95 % range -11.2 to -8.8). He used the hand fibres to choose between settings, as he writes.
-- His [unroll of PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451), also of 25 December, is ahead of ours too: 42.8 % against 35.9 % on slices 9000–12000 and 46.1 % against 38.4 % on the rest (-7.7 points, 95 % range -8.9 to -6.5).
+- PHerc0139 has another good public unroll, [AndreasHad04's](https://github.com/AndreasHad04/pherc139-unrolled). In the clean test its version 1.0 keeps 44.3 % of the length and ours 39.6 %: it is ahead of ours there (-4.7 points, 95 % range -6.2 to -3.1). On slices 5320–7980 it keeps 46.3 % and ours 48.4 %, a difference that can be chance (+2.1 points, 95 % range -1.6 to 5.8). It has a sheet on 78 % and 77 % of the length, ours on 90 % and 91 %; where it has one, it is the more exact of the two. AndreasHad04's version 1.1 came out on 25 December, after our test: it keeps 49.6 % and 55.1 % on these two parts and is clearly ahead (-10.0 points, 95 % range -11.2 to -8.8). AndreasHad04 used the hand fibres to choose between settings, as their page says.
+- AndreasHad04's [unroll of PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451), also of 25 December, is ahead of ours too: 42.8 % against 35.9 % on slices 9000–12000 and 46.1 % against 38.4 % on the rest (-7.7 points, 95 % range -8.9 to -6.5).
 - PHercMANB is a third scroll on which nothing was tuned (5.4 m of hand fibres, scored once): there version 1.0 made the fit worse (-4.3 points, 95 % range -6.4 to -2.6). [What went wrong and what we changed](#a-third-scroll).
 - On the new fibres together (80 fibres, 4.7 m) the repair adds 10.2 points (95 % range 6.6 to 13.7).
 - The gain is an average, not a promise for every place: on PHerc0139, slices 8000–11000, 58 of the 101 fibre pieces got better and 43 worse, on the rest of PHerc1451 358 of 687 better and 317 worse.
@@ -100,9 +100,9 @@ What each step adds, on slices 9000–12000 of PHerc1451 and 8000–11000 of PHe
 ## All scores
 
 Share of the held-out length within 0.1, 0.25, 0.5 and 1 winding, and the share that lies between two sheets at all (coverage).
-The public unrolls are read whole. AndreasHad04 marks 17 % of his PHerc1451 surface as doubtful himself (over a hole, stretched, or the number in doubt); these places are included.
-He reports 41.4 % and 45.0 % for the same two sets of PHerc1451 (41.8 % and 45.3 % with his second layers), read with the released program, and with that program we get his 41.4 % too.
-Our tables read his sheets on a finer grid, which closes small gaps between his nodes and gives him about one point more.
+The public unrolls are read whole. AndreasHad04's own files mark 17 % of their PHerc1451 surface as doubtful (over a hole, stretched, or the number in doubt); these places are included.
+Their page reports 41.4 % and 45.0 % for the same two sets of PHerc1451 (41.8 % and 45.3 % with the second layers), read with the released program, and with that program we get the same 41.4 %.
+Our tables read these sheets on a finer grid, which closes small gaps between the nodes and gives AndreasHad04 about one point more.
 
 **PHerc1451, slices 9000–12000** (85 held-out fibres, 3.0 m; three numbers = the three seeds)
 
@@ -303,6 +303,9 @@ Why windings get lost: between w030 and w036, where the scroll is crushed, the w
 | fit as it is | 0 % (32) | 0 % (32) | 0 % (32) | 0 % (32) |
 | **fit + repair** | 97 % (35) | 91 % (35) | 82 % (35) | 91 % (35) |
 | sheetwalk, public | 97 % (35) | 91 % (35) | 82 % (35) | 91 % (35) |
+| fit + repair, this window solved alone ° | 4 % (34) | 11 % (34) | 16 % (34) | 10 % (34) |
+
+° Our unroll solves neighbouring windows one after the other, and each takes over the winding numbers of the one before. Slices 5300–8300 got them from slices 8000–11000. Solved alone, with the same program and settings, this window loses one winding between w023 and w059 (tried on 28 December).
 
 | slices 5320–7480, used for choosing: w023 to w040, 17 windings | 5320–6040 | 6040–6760 | 6760–7480 | 5320–7480 |
 |---|---|---|---|---|
@@ -536,7 +539,7 @@ villa's fit from automatic inputs and repaired it; read once. **Within a quarter
 | the team's fit (gen 19) | 37.2 | 65.0 | 76.3 | 81.2 | 41.1 | 69.1 | 79.0 | 82.8 |
 | the team's fit + repair | 22.5 | 41.7 | 61.2 | 81.9 | 31.4 | 53.3 | 74.1 | 87.7 |
 
-AndreasHad04 compared versions of his unroll on the hand marks of this scroll, as he writes. The team's fit was made with these fibres as input, so its numbers are an upper mark and no test.
+AndreasHad04 compared versions of their unroll on the hand marks of this scroll, as their page says. The team's fit was made with these fibres as input, so its numbers are an upper mark and no test.
 
 **Sheets that people counted.** On the rows of points that the team numbered by hand there are 319 steps from one counted sheet to another in this window. villa's fit has 61 % of them right, the repaired fit 77 %,
 AndreasHad04's unroll 80 % and sheetwalk 88 %. A step is right when both points lie on a sheet of the unroll and the numbers differ by what people counted. The team's own fit, which was made with these counts, has 76 %, after the repair 78 %.
@@ -617,10 +620,12 @@ The table gives the outermost three windings with at least 200 places; − means
 
 - **villa's fit loses 8 to 12 windings on PHerc1451 and 11 to 46 on PHerc0139,** against sheetwalk's count 6 to 11 and 15 to 46.
 - **The repaired fit** is 0 to 5 behind on PHerc1451. On slices 900–11000 of PHerc0139 it has the same numbers up to our winding 72 and then runs up to 5 too high; on slices 10700–19200 it is 2 to 11 behind.
-- **Corrected the same evening:** our first reading of AndreasHad04's unrolls had used only half of each of his turns. It said 1 to 3 behind on PHerc1451 and 2 to 9 on slices 10700–19200 of PHerc0139, so we had looked better than we are. The table above uses all of his turns.
+- **Corrected the same evening:** our first reading of AndreasHad04's unrolls had used only half of each turn. It said 1 to 3 behind on PHerc1451 and 2 to 9 on slices 10700–19200 of PHerc0139, so we had looked better than we are. The table above uses the whole turns.
 - **On PHerc1451 the two other counts agree** (at most one winding apart at 95 to 99 % of the places), although one uses the winding model and the other does not. So what we are missing there is most likely our mistake.
-- **On PHerc0139 they do not.** From about our winding 73 on, sheetwalk's numbers and ours are both higher than AndreasHad04's, first by one, further out by up to 5. jury leaves 96 % of his numbers as they are. As far as we know nobody has counted these windings by hand: the team's published segments end at our winding 67.
-- His unrolls use the same winding model as ours, so they are no independent witness for mistakes of that model.
+- **On PHerc0139 they do not.** From about our winding 73 on, sheetwalk's numbers and ours are both higher than AndreasHad04's, first by one, further out by up to 5. jury leaves 96 % of AndreasHad04's numbers as they are. As far as we know nobody has counted these windings by hand: the team's published segments end at our winding 67.
+- AndreasHad04's unrolls use the same winding model as ours, so they are no independent witness for mistakes of that model.
+- **Added on 28 December.** AndreasHad04 has since written where these numbers do not hold. [PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled): one or two too low on turns 91 to 118 above slice 16,500, about two too low on turns 1 to 10 above slice 18,000, and on turns 71 to 90 below slice 9,000 about one fibre in three is one too high.
+  [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451): one or two too high on turns 20 to 61 in the lower part. So at the top of PHerc0139 we may be one or two windings further behind than the table says. We have not checked this ourselves.
 - sheetwalk's author looked for the reason of its drift the same evening and comes to the same end: beyond w059 nobody can tell which count is right until people have marked something there ([docs/drift.md](https://github.com/musicowololo-source/sheetwalk/blob/main/docs/drift.md)).
 - **We tried hand-traced fibres for that, and they cannot decide it.** Once around along a fibre is exactly one winding, and people traced about 150 turns beyond w059 on which all four unrolls have a number. villa's fit comes out lowest there, 0.33 windings too few per turn, but its 95 % range (−0.85 to +0.21) includes zero. We had written down before that it must lie below zero, or the test does not count.
   The other three lie between +0.19 and +0.50, with ranges just as wide: about two thirds of these fibres change by half a winding or more between their two ends, in every unroll. (Read twice with the same rule, because the first time half of AndreasHad04's turns were missing. The control failed both times.)
@@ -628,7 +633,7 @@ The table gives the outermost three windings with at least 200 places; − means
 **jury's own check** uses pairs of points on the segments that the team has finished, and counts a pair without an answer as wrong. Right number of windings between points side by side: ours 63.8 %, sheetwalk 64.8 %, AndreasHad04 66.2 %, turncount 45.5 %, the four joined 67.1 %.
 On ten windings corrected with [layerslip](https://github.com/cwklurks/layerslip): 77.0, 77.7, 80.1, 68.9 and 80.8 %. Ours is third of the four.
 
-**Numbering on PHerc0139, up to our winding 72.** Our numbers are 8 higher than sheetwalk's. They are 9 higher than AndreasHad04's turn numbers on three quarters of the turn and 8 higher on the rest, because his turns begin at another angle. The team's segments are pieces of the spiral that begin at different angles, and [w050 is only part of a turn](#counting-windings),
+**Numbering on PHerc0139, up to our winding 72.** Our numbers are 8 higher than sheetwalk's. They are 9 higher than AndreasHad04's turn numbers on three quarters of the turn and 8 higher on the rest, because those turns begin at another angle. The team's segments are pieces of the spiral that begin at different angles, and [w050 is only part of a turn](#counting-windings),
   so our numbers are mostly 8 or 9 higher than their names. Most of w059 lies on our w067. [Segment by segment](names_PHerc0139.csv), for slices 5320–7480: 92 to 97 % of every segment lie within 42 µm of one of our sheets.
 
 ## What did not help

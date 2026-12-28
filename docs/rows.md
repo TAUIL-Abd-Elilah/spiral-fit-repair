@@ -7,7 +7,7 @@ The team's published segments of PHerc0139 end at w059, our winding 67. Our repa
 all of them. This page shows the ten places from our winding 60 outward where that map has the clearest rows, picked by a rule and not by eye, with every check, whether it passed or not. Winding numbers here are ours.
 
 **What this is not.** It is not a new reading, and we were not the first to show ink here. AndreasHad04 published [ink pictures of the whole scroll](https://github.com/AndreasHad04/pherc139-unrolled) on 23 December, on an unroll
-of his own, and [scrollread](https://github.com/phantom755/scrollread) by phantom755 read the ink on all of sheetwalk's windings (25 December). His pictures show the same marks at all ten places. As far as we know nobody has read these rows. We say *rows of writing* and not *letters*,
+of their own, and [scrollread](https://github.com/phantom755/scrollread) by phantom755 read the ink on all of sheetwalk's windings (25 December). AndreasHad04's pictures show the same marks at all ten places. As far as we know nobody has read these rows. We say *rows of writing* and not *letters*,
 because an ink model can also turn fibres and dirt into marks.
 
 **Six of the ten places passed all checks that have a limit (1, 3 and 4):** w092, w071, w067, w090, w070, w075. Five of these six lie outside the published segments; w067 lies on the team's w059.
@@ -18,7 +18,7 @@ The ten places on the flat segments of version 1.3: the ink map (Argus V3, dark 
 
 ## The ten places
 
-| | Winding | Slices | Score | Line spacing | Second model (chance) | His sheet | His ink (shifted) | Fibres, cracks | Team's segment | Passed |
+| | Winding | Slices | Score | Line spacing | Second model (chance) | Their sheet | Their ink (shifted) | Fibres, cracks | Team's segment | Passed |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | [w092](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=58187&y=585&z=1.6&ink=1&v=13) | 3120–6248 | 0.35 | 4.2 mm | 0.051 (0.022) | 79 % | 0.63 (0.37) | 0.942, 0.937 | none | yes |
 | 2 | [w071](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=87900&y=546&z=1.6&ink=1&v=13) | 2600–5728 | 0.33 | 4.5 mm | 0.029 (0.022) | 82 % | 0.66 (0.29) | 0.917, 0.930 | none | yes |
@@ -32,7 +32,7 @@ The ten places on the flat segments of version 1.3: the ink map (Argus V3, dark 
 | 10 | [w089](https://tauil-abd-elilah.github.io/spiral-fit-repair/#s=PHerc0139_z00900-16250&x=62764&y=520&z=1.6&ink=1&v=13) | 2600–5728 | 0.20 | 4.5 mm | 0.005 (0.006) | 86 % | 0.57 (0.32) | 0.932, 0.948 | none | **no** |
 
 "Score" says how clearly the marks stand in rows (0 = no rows; the ten best places on our windings 23 to 59, all on published segments, reach 0.18 to 0.29). "Second model": the same measure for an ink model that has never seen this scroll,
-and how much of it chance reaches. "His sheet": share of the place where AndreasHad04's sheet lies within 42 µm of ours. "His ink": how alike his picture and ours are (1 = the same), and the most alike of 200 shifted pictures.
+and how much of it chance reaches. "Their sheet": share of the place where AndreasHad04's sheet lies within 42 µm of ours. "Their ink": how alike the picture of AndreasHad04 and ours are (1 = the same), and the most alike of 200 shifted pictures.
 "Fibres, cracks": marks on bright fibres and on dark cracks, 1 = as often as shifted marks. "Team's segment": the published segment that most of the place lies on, and the share of the place within 42 µm of any published segment.
 "Middle in the scan", under the table: where to look in VC3D, in full-resolution voxels of the scan 20260102150214.
 
@@ -93,7 +93,7 @@ Written down before the ink map of these windings was finished, and tried out on
 
 1. **An ink model that has never seen this scroll.** [TequilaYuen's models](https://huggingface.co/TequilaYuen/vesuvius-ink-9um-cross-scroll) (three seeds, mean; CC BY-NC 4.0) were trained on PHerc1667, Scroll 1 and PHerc0814 only. The
    rows must show at the spacing and position that the first model gave: above 95 % of 200 shifted copies of the same picture, and at least half as strongly as on the ten known places. **Eight of ten passed.** On the known places the measure is 0.028 in the middle, so at least 0.014 was needed. All ten known places pass the same test.
-2. **Another unroll.** AndreasHad04's unroll was made in another way, and his ink pictures come from another model (Studio, by Priyank Aranke) on a new reconstruction of the scan. That model has seen parts of this scroll too. This one has no limit to pass; we tell what it shows. His sheet lies within 42 µm of ours on 48 to 92 % of each place, and at all ten his picture is more like ours than any of 200 shifted pictures.
+2. **Another unroll.** AndreasHad04's unroll was made in another way, and the ink pictures of it come from another model (Studio, by Priyank Aranke) on a new reconstruction of the scan. That model has seen parts of this scroll too. This one has no limit to pass; we tell what it shows. AndreasHad04's sheet lies within 42 µm of ours on 48 to 92 % of each place, and at all ten their picture is more like ours than any of 200 shifted pictures.
 3. **Fibres and cracks.** Marks that sit on bright fibres or dark cracks of the papyrus more often than the marks at the known places fail. **Seven of ten passed.** The known places lie between 0.882 and 0.971 for fibres and between 0.873 and 0.992 for cracks. w070 passed right at the limit.
    We also looked at the marks over the scan at full size, in the middle of every place (this does not change who passed). They are patches of 0.5 to 3 mm that cross several fibres in both directions; none is a single fibre or a single
    crack. Some have one edge along a bundle of fibres (w075, w090, w094), and a few touch a crack or a hole (w074, w089).

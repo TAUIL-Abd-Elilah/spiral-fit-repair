@@ -30,7 +30,7 @@ One program reads all four unrolls the same way. Higher is better.
 ★ Clean test: the rule was written down first, we had never opened these fibres or segments before, and they were read once. The other rows are second looks, because version 1.1 was
 scored on the same fibres before; nothing was tuned on them. [sheetwalk](https://github.com/musicowololo-source/sheetwalk) and AndreasHad04's unrolls
 ([PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451), [PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled)) are public unrolls by other authors, made without a villa fit.
-AndreasHad04 used the hand fibres of PHerc0139 to choose between settings, as he writes. Clean tests that did not pass: on [PHercMANB](test.md#a-third-scroll) and on [PHerc0125](#limits)
+AndreasHad04 used the hand fibres of PHerc0139 to choose between settings, as their page says. Clean tests that did not pass: on [PHercMANB](test.md#a-third-scroll) and on [PHerc0125](#limits)
 the repair brought no gain; on [Scroll 1](test.md#scroll-1) it cut short pieces of writing, and it made the team's hand-guided fit worse. –: not measured. [All rows and all unrolls](test.md#all-rows).
 
 **It is not the best unroll of these scrolls.** The other two build a new unroll. This tool takes the villa fit you have and gives it back with more of its windings right, ready for villa's tools.
@@ -55,9 +55,9 @@ The number is the share of a hand-traced fibre that stays on one winding.
 The repair keeps more of the fibre than villa's fit at 4 places and less at 5, and one of the two new unrolls is ahead of it at 8. After the repair the sheets run through fewer gaps (black), because its last step pulls them onto the papyrus.
 [All nine with the cuts through the scan, and how they were picked](side_by_side.md).
 
-**Where AndreasHad04's unroll and ours disagree,** his looks right more often, but hand-traced fibres call it about even. A rule picked 20 such places of PHerc1451. He looked at all of them in the scan: his unroll stays on the sheet at 10 places, ours at 1, 9 are open.
-At all 1,195 such places we also asked a third unroll, sheetwalk's: it goes his way at 559, ours at 291, and can't tell at 345.
-At 94 places of PHerc1451 and PHerc0139 a fibre that people traced runs from the common point to one of the two sheets: 51 times to his, 43 times to ours. praysimanjuntak [checked 78 of them](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#a-referee-between-two-unrollings): at 21 the scan shows a gap between the common point and the fibre, so these decide nothing; at the 28 where both clearly lie on one sheet it is 16 to 12.
+**Where AndreasHad04's unroll and ours disagree,** theirs looks right more often, but hand-traced fibres call it about even. A rule picked 20 such places of PHerc1451. AndreasHad04 looked at all of them in the scan: their unroll stays on the sheet at 10 places, ours at 1, 9 are open.
+At all 1,195 such places we also asked a third unroll, sheetwalk's: it goes their way at 559, ours at 291, and can't tell at 345.
+At 94 places of PHerc1451 and PHerc0139 a fibre that people traced runs from the common point to one of the two sheets: 51 times to theirs, 43 times to ours. praysimanjuntak [checked 78 of them](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#a-referee-between-two-unrollings): at 21 the scan shows a gap between the common point and the fibre, so these decide nothing; at the 28 where both clearly lie on one sheet it is 16 to 12.
 [The pictures](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/), [all answers](places_PHerc1451.md#results), and [all other places where the two differ](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/), for both scrolls.
 
 ## Try it in 7 minutes
@@ -111,8 +111,8 @@ python -m spiralrepair.score FIBRES.vcobj umbilicus.json 9000 12000 mine=path/to
 The fibres are the team's, [on the data server](https://dl.ash2txt.org/other/annotators/fibers_db/), the umbilicus files lie in [umbilicus/](../umbilicus). Try it on the result of the example:
 `python -m spiralrepair.score example/hand_fibres.npz umbilicus/PHerc1451.json 10200 10800 mine=example/work/segments`. [What you need and what the numbers mean](test.md#score-your-own-unroll).
 
-AndreasHad04 scores his unrolls of [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451),
-[PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled) and [Paris 4](https://github.com/AndreasHad04/voluta-paris4) this way. He uses the scorer, not the repair: his unrolls are his own work.
+AndreasHad04 scores their unrolls of [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451),
+[PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled) and [Paris 4](https://github.com/AndreasHad04/voluta-paris4) this way. They use the scorer, not the repair: the unrolls are their own work.
 [sheetwalk](https://github.com/musicowololo-source/sheetwalk#how-right-is-it) shows our measurements of its windings on its own page.
 
 > **Correction (26 December, version 1.2).** The PHerc0139 numbers we showed before 25 December (36 → 46 %) were wrong: the tool misread the fit of
@@ -317,6 +317,9 @@ numbering. Plain fits of neighbouring windows do not fit together: in the overla
 - It corrects a fit, it does not replace one: a wrong umbilicus will not be saved by it. The number of windings you ask the fit for matters too. Count at a
   fixed angle around the umbilicus, not along the sheet normal: we got this wrong at first (119 windings on PHerc1451, where the fixed angle gives 75). Where the
   sheets are pressed together even the fixed angle gives too few; `rays` and `refit` write the number that the solve finds.
+- **One window on its own can still lose a winding.** On slices 5300–8300 of PHerc0139 there are 35 windings between the team's segments w023 and w059. Solved alone, the window counts 34
+  (10 % of the lines are right). In our unroll it takes over the numbers of the next window, slices 8000–11000, and counts 35 (91 %). So solve more than one window, begin where the
+  sheets are least pressed together, and [tie the next one to it](inputs.md#a-scroll-in-several-windows).
 - Tested on five scrolls, on four of them with hand-traced fibres. The settings were tuned on the middle parts of PHerc1451 and PHerc0139; the rule for corrections of more than two
   windings was found on one part of PHercMANB.
 - On PHerc0125 (one window, slices 9580–12420, version 1.2, read once) it brought no gain. There are no public hand-traced fibres of it, so we asked how much of the area of

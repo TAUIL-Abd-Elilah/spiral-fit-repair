@@ -55,7 +55,8 @@ wound the same way seen from their top, and PHerc1451 winds the other way round 
 
 ## A scroll in several windows
 
-Fit windows that overlap (ours share 300 fit voxels, 2.9 mm). Solve one window first. For the next one, put the neighbour's rays of
+Fit windows that overlap (ours share 300 fit voxels, 2.9 mm). Solve one window first, the one whose sheets are least pressed together:
+[a window solved on its own can lose a winding](test.md#counting-windings). For the next one, put the neighbour's rays of
 the overlap into its ray store instead of its own, list their numbers in the neighbour's store in an `.npy` file (`borrowed_rays`), and
 name the neighbour's job file (`neighbour`). Those rays then keep the winding numbers found in the neighbour, and the whole fit is
 shifted to match. If you solve the windows in the other order, so that the neighbour's store ends with copies of this window's rays, give
