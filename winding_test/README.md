@@ -34,7 +34,7 @@ Does the test notice when a model gets better?  The team has published three ver
 | PHercParis4 | 7,449 | 5,473 | 4,211 | 4,397 | −4 % (−8 % to −1 %) | +24 % (+9 % to +41 %) |
 | PHercParis4, crushed places | 317 | 570 | 343 | 368 | −7 % (−14 % to −1 %) | +55 % (+40 % to +74 %) |
 
-**Only partly.**  v1 makes clearly more mistakes than v2 and v3.  But v2 counts as well as v3: on PHerc0172 the two are not told apart, and on Scroll 1 v2 makes slightly fewer mistakes.  "Told apart" means that the whole 95 % range lies on one side of zero; this rule was written down before the reading.  PHerc0343P has only a few bad spots and decides nothing.
+**Only partly.**  v1 makes clearly more mistakes than v2 and v3.  But v2 counts as well as v3: on PHerc0172 the two are not told apart, and on Scroll 1, where the segments are only a rough key (see above), v2 makes slightly fewer mistakes.  "Told apart" means that the whole 95 % range lies on one side of zero; this rule was written down before the reading.  PHerc0343P has only a few bad spots and decides nothing.
 
 So across 4 to 8 windings the step from v1 to v2 brought a lot, and the step from v2 to v3 nothing that this test can see.  What v3 got on top was mainly training on traced fibres.  Fibres run along the sheets, and this test counts across them.
 

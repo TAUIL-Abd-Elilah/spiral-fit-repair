@@ -8,6 +8,19 @@ from pathlib import Path
 import numpy as np
 from .geometry import TW, angle, axis
 
+VILLAS_PYTHON = "villa's own code reads the fit: start init and run in the environment of villa's spiral-fitting, with our packages added to it (README, Two ways to use it)"
+
+
+def can_read_fits(job):
+    """can this Python load villa's own code? Asked first, so that nobody waits for minutes to read that a package is missing"""
+    if job.fit_grid:
+        return
+    code = "import sys; sys.path[:0] = sys.argv[1:]; import find_inconsistent_windings, fit_spiral, sample_spiral"
+    where = ([str(job.site)] if job.site else []) + [str(Path(job.villa) / "spiral-fitting")]
+    r = subprocess.run([sys.executable, "-c", code, *where], capture_output=True, text=True, env={**os.environ, "PYTHONUTF8": "1"})
+    if r.returncode:
+        sys.exit(r.stderr.strip().split("\n")[-1] + "\n" + VILLAS_PYTHON)
+
 
 def grid(job):
     """`fit_grid`: the winding of a fit on a grid of radius, height and scroll angle, as `volume` makes it. Needs neither villa nor the checkpoint."""

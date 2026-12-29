@@ -43,11 +43,12 @@ say = lambda *a: print(time.strftime("%H:%M:%S"), *a, f"({time.time() - t0:.0f} 
 
 def solve_step(job):
     from .problem import Problem
-    from .spiral import check_reading, villa_nodes, volume, winding
+    from .spiral import can_read_fits, check_reading, villa_nodes, volume, winding
 
     f = job.path("solution.pkl")
     if f.exists():
         return
+    can_read_fits(job)
     p = Problem(job)
     say("links ready")
     F = winding(job, p.X)
@@ -336,4 +337,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ModuleNotFoundError as e:
+        how = "ours: pip install -r requirements.txt\nvilla's own (torch and others): start init and run in the environment of villa's spiral-fitting, with ours added to it"
+        sys.exit(f"The package {e.name} is missing in {sys.executable}\n{how} (README, Two ways to use it)")

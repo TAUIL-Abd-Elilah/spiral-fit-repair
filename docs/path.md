@@ -76,7 +76,7 @@ Out comes `checkpoint_fitted.ckpt`.
 
 ## 4 Repair
 
-Ours. `init` reads the job from the checkpoint, `run` solves the winding numbers, moves the sheets, pulls them onto the papyrus and writes the segments.
+Ours, in [villa's environment with our packages in it](../README.md#two-ways-to-use-it). `init` reads the job from the checkpoint, `run` solves the winding numbers, moves the sheets, pulls them onto the papyrus and writes the segments.
 
 ```
 python -m spiralrepair init out/RUN/checkpoint_fitted.ckpt tracks/PHerc1451_z09000.dbm path/to/villa PHerc1451_z09000.json
@@ -151,7 +151,7 @@ python scan_to_ink.py PHerc0139 --z 5400 6000 --villa path/to/villa --work runs/
 It downloads the public inputs, starts villa's programs and ours one after the other, and keeps everything in the work folder. A step whose result is there is skipped, so a run that was stopped goes on with the same command. Before the
 fit it checks [which way the scroll is wound](#2-evidence-for-the-fit) and stops when the settings say something else. `--until tracks` (or another step) stops early, `python scan_to_ink.py --help` lists the rest.
 
-- **You need** a villa checkout of 18 December 2026 or later in whose `spiral-fitting` folder the fit runs ([villa's tutorial](https://scrollprize.org/tutorial_spiral)), its import tool `vc_object_ingest`, git, a graphics card with 9 GB free and
+- **You need** a villa checkout of 18 December 2026 or later in whose `spiral-fitting` folder the fit runs ([villa's tutorial](https://scrollprize.org/tutorial_spiral)); start the script in [villa's environment with our packages in it](../README.md#two-ways-to-use-it). Also its import tool `vc_object_ingest`, git, a graphics card with 9 GB free and
   32 GB of memory (the winding model alone took 11 of them). A window of 600 slices left 5 GB on the disk; plan with 20 for 3,000 slices.
   Our test used villa 3f7e0de5 for the tracks, the fit and the ink, and villa 4aedfb2 for the winding model (`--villa-wsm`).
 - **Scrolls:** PHerc0139 and PHerc1451. PHercParis4 (Scroll 1) is set up but not tested yet. For another one, copy an entry of `scrolls.json` in [fibre-fit](https://github.com/TAUIL-Abd-Elilah/fibre-fit) and add its surface prediction at the

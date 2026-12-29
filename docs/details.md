@@ -71,7 +71,7 @@ pip install -r requirements.txt
 python -m spiralrepair example
 ```
 
-We tested this in an empty folder with a fresh Python 3.13 on Windows: 25 seconds to clone, 113 to install, 267 for the example with its download, 2.4 GB of memory. GitHub runs the same lines on [Linux and Windows](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/workflows/quick-start.yml) with Python 3.11, 3.13 and 3.14 whenever the code changes. On [a Mac](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/runs/51938697913) they passed on 26 December. This is what should come out:
+We tested this in an empty folder with a fresh Python 3.13 on Windows: 25 seconds to clone, 113 to install, 267 for the example with its download, 2.4 GB of memory. GitHub runs the same lines on [Linux and Windows](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/workflows/quick-start.yml) with Python 3.11, 3.13 and 3.14 whenever the code changes. On [a Mac](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/runs/52608161647) they passed on 29 December. This is what should come out:
 
 ```
                   on one winding    within 42 um   sheets on the line of the picture
@@ -89,7 +89,14 @@ onto the papyrus, because that step reads the scan.
 
 ## Two ways to use it
 
-**1. Repair your own villa fit.** You need the checkpoint, the surface tracks and a villa checkout:
+**1. Repair your own villa fit.** You need the checkpoint, the surface tracks and the villa checkout. villa's own code reads the checkpoint, so work in the environment in which your fit ran, and add our few packages to it once:
+
+```
+source path/to/villa/spiral-fitting/.venv/bin/activate    # Windows: path\to\villa\spiral-fitting\.venv\Scripts\activate
+uv pip install -r requirements.txt                        # once
+```
+
+Then two commands:
 
 ```
 python -m spiralrepair init checkpoint_fitted.ckpt tracks.dbm path/to/villa my_job.json

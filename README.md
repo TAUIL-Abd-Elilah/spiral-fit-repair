@@ -119,7 +119,14 @@ It needs 2.4 GB of memory. Tested from an empty folder on Windows, Linux and a M
 
 ## Two ways to use it
 
-**1. Repair your own villa fit.** You need the checkpoint, the surface tracks and a villa checkout:
+**1. Repair your own villa fit.** You need the checkpoint, the surface tracks and the villa checkout. villa's own code reads the checkpoint, so work in the environment in which your fit ran, and add our few packages to it once:
+
+```
+source path/to/villa/spiral-fitting/.venv/bin/activate    # Windows: path\to\villa\spiral-fitting\.venv\Scripts\activate
+uv pip install -r requirements.txt                        # once
+```
+
+Then two commands:
 
 ```
 python -m spiralrepair init checkpoint_fitted.ckpt tracks.dbm path/to/villa my_job.json
