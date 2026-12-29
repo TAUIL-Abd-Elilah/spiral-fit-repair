@@ -26,8 +26,13 @@ def number(col):
     return np.array([float(v) if v else np.nan for v in col])
 
 
+def ratio(old, new):
+    """change of the number of errors; none at all in both: no change, only in the new one: no limit"""
+    return np.where(old > 0, new / np.maximum(old, 1), np.where(new > 0, 1e9, 1.0)) - 1
+
+
 def percent(v):
-    return f"{v:+.0%}" if v < 99 else "no limit"  # the old model makes no error in some draws
+    return f"{v:+.0%}" if v < 99 else "no limit"
 
 
 def compare(right, old, new, block, draws=10000):
@@ -39,13 +44,13 @@ def compare(right, old, new, block, draws=10000):
     blocks, i = np.unique(block[k], return_inverse=True)
     x, y = np.bincount(i, a), np.bincount(i, b)
     w = np.random.default_rng(1).multinomial(len(blocks), np.ones(len(blocks)) / len(blocks), draws)
-    z = (w @ y) / np.maximum(w @ x, 1e-9) - 1
+    z = ratio(w @ x, w @ y)
     return dict(
         places=int(k.sum()),
         blocks=len(blocks),
         old=int(a.sum()),
         new=int(b.sum()),
-        change=float(b.sum() / max(a.sum(), 1e-9) - 1),
+        change=float(ratio(a.sum(), b.sum())),
         low=float(np.quantile(z, 0.025)),
         high=float(np.quantile(z, 0.975)),
     )
@@ -69,6 +74,8 @@ def main():
     else:
         name, new = None, None
     for sc in dict.fromkeys(scroll):
+        if new is not None and not np.isfinite(new[scroll == sc]).any():
+            continue
         print(f"\n{sc}")
         for what, k in (
             ("all places", (scroll == sc) & (part != "crushed")),
@@ -88,7 +95,7 @@ def main():
                 if r:
                     print(
                         f"  {what:15s} v3 by its {way:6s} -> {name}: {r['places']:6d} places in {r['blocks']:3d} blocks,"
-                        f" errors {r['old']:5d} -> {r['new']:5d}, {r['change']:+.0%} ({percent(r['low'])} to {percent(r['high'])})"
+                        f" errors {r['old']:5d} -> {r['new']:5d}, {percent(r['change'])} ({percent(r['low'])} to {percent(r['high'])})"
                     )
 
 
