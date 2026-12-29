@@ -24,7 +24,7 @@ number of windings on slices 1000–5300 of PHerc0139 ([below](#counting-winding
 its gain over the fit within a quarter of a winding, from drawing whole fibres again, lies above zero. The first and the last came out for the repair, the other two did not.
 
 **The fits.** villa's `fit_spiral.py` at commit 3f7e0de5 with rays of the winding surface model v3 (LynnHenry's S4 recipe), surface tracks
-and the outer shell; 10,000 steps on PHerc1451, 20,000 on PHerc0139. Exact settings: `jobs/fit_config_*.json`. The rule for the largest correction (step 4 in the README) gave 6 windings in
+and the outer shell; 10,000 steps on PHerc1451, 20,000 on PHerc0139. Exact settings: `jobs/fit_config_*.json`. The rule for the largest correction (step 4 of [how it works](details.md#how-it-works)) gave 6 windings in
 every window of PHerc1451, 12 in those of PHerc0139 and 24 in its lowest one (slices 16100–19200). Two fits of PHerc0139 (from slices 2600 and 16100 on)
 were first renumbered as a whole, by 5 and by 4.
 

@@ -101,6 +101,12 @@ pip install -r requirements.txt
 python -m spiralrepair example
 ```
 
+With [uv](https://docs.astral.sh/uv/), which villa uses too, the last two lines become one. It needs no environment and brings the right Python along:
+
+```
+uv run --python 3.13 --with-requirements requirements.txt python -m spiralrepair example
+```
+
 This is what should come out, with the segments for VC3D and a picture in the folder `example`:
 
 ```

@@ -33,3 +33,15 @@ jobs:
           set -o pipefail
           python -m spiralrepair example | tee example.txt
           grep -q "This is the expected result" example.txt
+
+  with-uv:  # the one line for uv, on a machine where nothing was set up
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - run: pipx install uv
+      - name: Example
+        run: |
+          set -o pipefail
+          uv run --python 3.13 --with-requirements requirements.txt python -m spiralrepair example | tee example.txt
+          grep -q "This is the expected result" example.txt
