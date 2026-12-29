@@ -29,7 +29,11 @@ def made_by_hand(manifest):
 def job_of_fit(checkpoint, tracks, villa, ct=None, scroll=None, fibres=None):
     """checkpoint = checkpoint_fitted.ckpt of the fit, tracks = output of extract_surface_tracks.py, villa = villa checkout"""
     import torch
+    from .evidence import has_tracks
 
+    assert Path(checkpoint).is_file(), f"no checkpoint at {checkpoint}"
+    assert has_tracks(tracks), f"no surface tracks at {tracks}"
+    assert (Path(villa) / "spiral-fitting").is_dir(), f"no villa checkout at {villa}: the folder spiral-fitting is not in it"
     c = torch.load(checkpoint, map_location="cpu", weights_only=False, mmap=True)
     m, cfg = c.get("input_manifest"), c.get("cfg")
     assert m and cfg, "this checkpoint does not name its inputs: write the job file by hand, see docs/inputs.md"

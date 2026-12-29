@@ -36,6 +36,7 @@ import numpy as np
 from .job import Job
 
 COMMANDS = "init run join export flatten pictures lines rays refit layers cube direction example test".split()
+NEEDS = dict(init=4, run=1, join=2, export=3, flatten=2, pictures=2, lines=2, rays=2, refit=2, layers=2, cube=5, direction=1)
 t0 = time.time()
 say = lambda *a: print(time.strftime("%H:%M:%S"), *a, f"({time.time() - t0:.0f} s)", flush=True)
 
@@ -195,9 +196,12 @@ def picture_step(job):
 def main():
     a = sys.argv[1:]
     opt = lambda k: a[a.index(k) + 1] if k in a else None
-    if not a or a[0] not in COMMANDS:
+    if not a or a[0] not in COMMANDS or "--help" in a or "-h" in a:
         print(__doc__)
         return
+    if len(a) - 1 < NEEDS.get(a[0], 0):
+        use = [v for v in __doc__.split("\n") if v.split(" ")[0] == a[0]]
+        sys.exit("\n".join(["Something is missing. This is how it goes:", "python -m spiralrepair " + use[0]]))
     if a[0] == "test":
         from . import cube, flatten, layers, pictures, problem, refit, score, sheets, solver
 

@@ -164,6 +164,11 @@ def packed_tracks(folder, lmin):
     )
 
 
+def has_tracks(path):
+    """is there anything read_tracks can open: villa's packed folder, or a dbm file in any of the forms Python knows (some are two or three files with other endings)"""
+    return Path(path).is_dir() or Path(str(path) + ".vctracks").is_dir() or dbm.whichdb(str(path)) is not None
+
+
 def read_tracks(path, lmin=120.0):
     """villa's extract_surface_tracks.py output: points x y z (fit voxels), track number, and for every track whether it lies in a horizontal cut"""
     packed = Path(path) if Path(path).is_dir() else Path(str(path) + ".vctracks")

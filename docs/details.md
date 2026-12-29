@@ -62,7 +62,7 @@ At 94 places of PHerc1451 and PHerc0139 a fibre that people traced runs from the
 
 ## Try it in 7 minutes
 
-A small piece of PHerc1451 (600 slices, 5.8 mm). It needs Python and one download of 78 MB, no villa and no graphics card:
+A small piece of PHerc1451 (600 slices, 5.8 mm). It needs Python 3.11 to 3.14 (OR-tools has no package for 3.15 yet) and one download of 78 MB, no villa and no graphics card:
 
 ```
 git clone --depth 1 https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair
@@ -71,7 +71,7 @@ pip install -r requirements.txt
 python -m spiralrepair example
 ```
 
-We tested this in an empty folder with a fresh Python 3.13 on Windows: 25 seconds to clone, 113 to install, 267 for the example with its download, 2.4 GB of memory. GitHub runs the same lines on [Linux and Windows](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/workflows/quick-start.yml) whenever the code changes. On [a Mac](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/runs/51938697913) they passed on 26 December. This is what should come out:
+We tested this in an empty folder with a fresh Python 3.13 on Windows: 25 seconds to clone, 113 to install, 267 for the example with its download, 2.4 GB of memory. GitHub runs the same lines on [Linux and Windows](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/workflows/quick-start.yml) with Python 3.11, 3.13 and 3.14 whenever the code changes. On [a Mac](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/runs/51938697913) they passed on 26 December. This is what should come out:
 
 ```
                   on one winding    within 42 um   sheets on the line of the picture
@@ -96,7 +96,7 @@ python -m spiralrepair init checkpoint_fitted.ckpt tracks.dbm path/to/villa my_j
 python -m spiralrepair run my_job.json                    # solve, sheets, snapping, tifxyz
 ```
 
-`init` reads the rest from the checkpoint. The fit must have used rays of the winding model (step 2 above, for example
+`init` reads the rest from the checkpoint. The fit must have used rays of the winding model ([step 2 of the path](path.md#2-evidence-for-the-fit), for example
 [LynnHenry's S4 recipe](https://huggingface.co/LynnHenry/s4-spiral-fit-PHerc0125)). Use it on automatic fits: hand-traced fibres and checked
 patches that went into a fit are not read, and what they brought [can get lost](test.md#scroll-1). If a result looks wrong, open an issue with the job file and what the tool
 printed. [Memory, time and all settings](#run-it-on-a-whole-scroll).
@@ -111,8 +111,8 @@ python -m spiralrepair.score FIBRES.vcobj umbilicus.json 9000 12000 mine=path/to
 The fibres are the team's, [on the data server](https://dl.ash2txt.org/other/annotators/fibers_db/), the umbilicus files lie in [umbilicus/](../umbilicus). Try it on the result of the example:
 `python -m spiralrepair.score example/hand_fibres.npz umbilicus/PHerc1451.json 10200 10800 mine=example/work/segments`. [What you need and what the numbers mean](test.md#score-your-own-unroll).
 
-AndreasHad04 scores their unrolls of [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451),
-[PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled) and [Paris 4](https://github.com/AndreasHad04/voluta-paris4) this way. They use the scorer, not the repair: the unrolls are their own work.
+AndreasHad04 scores their unrolls of [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451#how-i-measured), [PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled/blob/main/NOTES.md#how-i-measured),
+[Paris 4](https://github.com/AndreasHad04/voluta-paris4/blob/main/NOTES.md#how-i-measured) and [PHercMANB](https://github.com/AndreasHad04/voluta-phercmanb#how-good-is-it) this way. They use the scorer, not the repair: the unrolls are their own work.
 [sheetwalk](https://github.com/musicowololo-source/sheetwalk#how-right-is-it) shows our measurements of its windings on its own page.
 
 > **Correction (26 December, version 1.2).** The PHerc0139 numbers we showed before 25 December (36 → 46 %) were wrong: the tool misread the fit of
