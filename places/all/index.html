@@ -256,6 +256,7 @@ $('note').onchange = e => { const k = id(at), q = S[k] || {}, t = e.target.value
 addEventListener('keydown', e => { if (!at || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const k = e.key, f = { r: () => $('rand').click(), ArrowLeft: () => step(-1), ArrowRight: () => step(1), ArrowUp: () => slice(1), ArrowDown: () => slice(-1), m: () => $('marks').click(), 1: () => $('answers').children[0].click(), 2: () => $('answers').children[1].click(), 3: () => $('answers').children[2].click(), 4: () => $('answers').children[3].click() }[k.length === 1 ? k.toLowerCase() : k]; if (f) { e.preventDefault(); f(); } });
 addEventListener('resize', () => { draw(); drawMap(); });
 $('scrolls').replaceChildren(...Object.keys(SCROLLS).map(n => { const b = document.createElement('button'); b.textContent = n; b.dataset.n = n; b.onclick = () => { if (n !== name || !at) open(n); }; return b; }));
+addEventListener('hashchange', () => location.reload());      // another link pasted into the open page
 const h = new URLSearchParams(location.hash.slice(1)); total(); open(SCROLLS[h.get('s')] ? h.get('s') : 'PHerc1451', +h.get('p'));
 </script>
 </body>
