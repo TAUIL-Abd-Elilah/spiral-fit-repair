@@ -22,7 +22,7 @@ and writes one flat segment per winding for VC3D. Two commands, on the inputs yo
 | **Test a tracer** | [11,006 places](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/) where two unrolls of a scroll go to different sheets |
 
 **Five other projects use these results.** [jury](https://github.com/RaduGoga/jury) by RaduGoga joins our PHerc0139 with three other unrolls into one winding count.
-AndreasHad04 ([PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451), [Scroll 1](https://github.com/AndreasHad04/voluta-paris4)) and [sheetwalk](https://github.com/musicowololo-source/sheetwalk#how-right-is-it) publish numbers from the scorer (their unrolls are their own work, not repaired by this tool).
+AndreasHad04 measures four unrolled scrolls with the scorer ([PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451#how-i-measured), [PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled/blob/main/NOTES.md#how-i-measured), [Scroll 1](https://github.com/AndreasHad04/voluta-paris4/blob/main/NOTES.md#how-i-measured), [PHercMANB](https://github.com/AndreasHad04/voluta-phercmanb#how-good-is-it)), and [sheetwalk](https://github.com/musicowololo-source/sheetwalk#how-right-is-it) publishes numbers from it, too (their unrolls are their own work, not repaired by this tool).
 With its functions AndreasHad04 also found [how high up the wrong numbers reach](https://github.com/AndreasHad04/voluta-paris4/blob/main/NOTES.md#the-lower-part-of-the-scroll) on the outer turns of their Scroll 1, and cut those parts off.
 [OneSheet](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#a-referee-between-two-unrollings) by praysimanjuntak and
 [papyrus-ridge-tracer](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/contact139/branch_review) by AnonymousCat work with the list of places.
@@ -74,13 +74,21 @@ One program reads all four unrolls the same way. Higher is better.
 ★ Clean test: the rule was written down first, we had never opened these fibres or segments before, and they were read once. The other rows are second looks; nothing was tuned on them. –: not measured.
 [sheetwalk](https://github.com/musicowololo-source/sheetwalk) and AndreasHad04's unrolls ([PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451), [PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled)) are public unrolls by other authors, made without a villa fit.
 
+**The same papyrus on four unrolls,** 15 × 15 mm at nine places of three scrolls. A rule picked the places where villa's fit and the repair lie on different sheets, and all nine are shown. The number is the share of a hand-traced fibre that stays on one winding: the repair keeps more than villa's fit at 4 places and less at 5, and one of the two new unrolls is ahead of it at 8. After the repair the sheets run through fewer gaps (black), because its last step pulls them onto the papyrus.
+
+![Nine places of three scrolls on four unrolls: villa's fit, villa's fit after the repair, sheetwalk and AndreasHad04](images/side_by_side.jpg)
+
+One of them with the cut through the scan: PHerc0139, place 2, one of the two places where the repair gains much. Orange is the winding shown above, blue are its neighbours. The dashed line is the hand-traced fibre, pink where the unroll has moved on to another sheet. [All nine with their cuts](docs/side_by_side.md)
+
+![PHerc0139, place 2: the surface laid flat and the cut through the scan on four unrolls](images/side/PHerc0139_2.jpg)
+
 - **It is not the best unroll of these scrolls.** The other two build a new unroll. This tool takes the villa fit you have and gives it back with more of its windings right, ready for villa's tools.
 - **Clean tests that did not pass:** on PHercMANB and PHerc0125 the repair brought no gain, on Scroll 1 it cut short pieces of writing, and it made the team's hand-guided fit worse. [Limits](#limits)
 - **More input did not do it:** on one window of PHerc1451 villa's fit got no lost windings back from the team's automatic fibre traces, nor from half of the hand-traced fibres. Our corrected rays brought some back, the repair most. [The table](docs/details.md#how-it-compares)
 - <a id="villas-fits-lose-windings"></a>**The error adds up on the way out:** at the outside villa's fit ends 6 to 11 windings short of sheetwalk's count on PHerc1451, the repair 1 to 4. [Every window and both scrolls](docs/details.md#villas-fits-lose-windings)
 - **Where AndreasHad04's unroll and ours disagree,** they looked at 20 places picked by a rule: theirs stays on the sheet at 10, ours at 1, 9 are open. At 94 other places a hand-traced fibre leads to one of the two sheets: 51 times theirs, 43 times ours. praysimanjuntak [checked 78 of them](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#a-referee-between-two-unrollings): at 21 the scan shows a gap before the fibre, so they decide nothing; at the 28 cleanest it is 16 to 12. [Pictures](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/)
 
-[All rows, all unrolls and how it was measured](docs/test.md) · [the same nine places on all four unrolls](docs/side_by_side.md)
+[All rows, all unrolls and how it was measured](docs/test.md)
 
 ## Try it in 7 minutes
 

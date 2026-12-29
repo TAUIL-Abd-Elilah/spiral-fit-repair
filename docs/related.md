@@ -15,7 +15,7 @@ winding a sheet belongs to; that is the part we solve.
 [wraplink](https://github.com/rotem4997/wraplink) by rotem4997 solves winding steps between surface pieces and gives them **to** the fit.
 [winding-field](https://github.com/LimeGS/winding-field) by LimeGS and [HercUnwrap](https://github.com/jimmylomro/hercUNet) by JaimeLomRo go from a
 continuous winding field to sheets instead of fitting a spiral, and AndreasHad04 numbers the tiles of the winding model with minimum
-cuts ([PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled), [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451)); on the hand fibres these unrolls are ahead of ours. What is different here: the solve uses winding-model rays, tracks, fibre traces and the fit together, with
+cuts ([PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled), [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451)); on the hand fibres these unrolls are ahead of ours. Since 29 December there is one of [PHercMANB](https://github.com/AndreasHad04/voluta-phercmanb), too, 48 turns: with our scorer AndreasHad04 finds 65.1 % of the hand-traced fibre length within a quarter of a winding (whole scroll, settings chosen with these fibres; we have not measured it). What is different here: the solve uses winding-model rays, tracks, fibre traces and the fit together, with
 weights measured from the data; it corrects a villa fit, so every winding stays one whole sheet; and it is tested on hand-traced fibres.
 
 **Tools of this month that count windings without a spiral fit.** [sheetwalk](https://github.com/musicowololo-source/sheetwalk) works without a fit: it cuts a winding field out of the
@@ -46,7 +46,7 @@ the joined count is right on 87.9 % of the pairs in rows that people counted and
 
 **Patches for the fit that nobody had to check by hand.** [OneSheet](https://github.com/praysimanjuntak/onesheet) by praysimanjuntak grows patches from the team's surface tracks, leaves out those that lie
 on two sheets and numbers the windings between the others with lattice-unroll. On three windows of Scroll 1 villa's fit then has 66 to 80 % of the points that people marked on the right winding, against 56 to 75 % with
-patches checked by people. [sheetvote](https://github.com/samvsnvsn/sheetvote) by samvsnvsn traces every place several times, cuts the traces where they disagree, and reports 68 % on the first of these windows. Both work before the
+patches checked by people. [sheetvote](https://github.com/samvsnvsn/sheetvote) by samvsnvsn traces every place several times and cuts the traces where they disagree. In the mean of the same three windows it reports 76.5 % with sheetwalk's winding numbers and 71.3 % with a count of its own, against 68.3 % with patches checked by people, and it has such an input ready for all 13 prize scrolls. Both work before the
 fit, ours after it. We have not tried them together. Its `follow_sheet.py` follows one sheet from a point; the author [ran it on our 20 places](places_PHerc1451.md#results), where it mostly goes with AndreasHad04's unroll and not with ours. OneSheet also found that villa's fit throws away the surface tracks near every patch unless `track_exclusion_radius` is set to 0.
 
 **Better settings and patches for villa's own fit.** [protonjls](https://github.com/protonjls/villa/tree/pherc0332-flow-resolution/wsm_v3/patch_snap) (26 December) fits PHerc0332 with a finer flow lattice (16 instead of 32) and moves the patches by at most 5 voxels onto the ridges of the winding model before the fit: 57 → 64 % of the points
