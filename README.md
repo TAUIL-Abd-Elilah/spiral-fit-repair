@@ -92,7 +92,7 @@ One of them with the cut through the scan: PHerc0139, place 2, one of the two pl
 
 ## Try it in 7 minutes
 
-A small piece of PHerc1451 (600 slices, 5.8 mm). It needs Python and one download of 78 MB, no villa and no graphics card:
+A small piece of PHerc1451 (600 slices, 5.8 mm). It needs Python 3.11 to 3.14 (OR-tools has no package for 3.15 yet) and one download of 78 MB, no villa and no graphics card:
 
 ```
 git clone --depth 1 https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair
