@@ -21,6 +21,25 @@ Not all of this is v3's fault.  On Scroll 1 (PHercParis4) the segments come from
 
 Four places where v3 and the segments disagree, drawn by lot: at two v3 counts less, at two it counts more.  Above, the numbers of the team's segments, below, what v3 counts.  The segments are not always right either: in the first picture a sheet between 45 and 46 has no number.
 
+## The team's three versions
+
+Does the test notice when a model gets better?  The team has published three versions of its model: [v1](https://huggingface.co/scrollprize/winding_surface_model) on 9 December, [v2](https://huggingface.co/scrollprize/winding_surface_model_v2) on 15 December and [v3](https://huggingface.co/scrollprize/winding_surface_model_v3) on 18 December.  I let all three count the same places, by their phase:
+
+| | places | errors of v1 | errors of v2 | errors of v3 | v2 against v3 (95 % range) | v1 against v3 (95 % range) |
+|---|---|---|---|---|---|---|
+| PHerc0172 | 25,495 | 8,867 | 6,596 | 6,844 | −4 % (−8 % to +0 %) | +30 % (+19 % to +42 %) |
+| PHerc0172, without the strips | 20,254 | 5,517 | 3,390 | 3,610 | −6 % (−13 % to +0 %) | +53 % (+33 % to +78 %) |
+| PHerc0172, crushed places | 1,060 | 587 | 380 | 359 | +6 % (−13 % to +39 %) | +64 % (+7 % to +162 %) |
+| PHerc0343P | 1,156 | 101 | 70 | 72 | −3 % (−13 % to +0 %) | +40 % (−37 % to +129 %) |
+| PHercParis4 | 7,449 | 5,473 | 4,211 | 4,397 | −4 % (−8 % to −1 %) | +24 % (+9 % to +41 %) |
+| PHercParis4, crushed places | 317 | 570 | 343 | 368 | −7 % (−14 % to −1 %) | +55 % (+40 % to +74 %) |
+
+**Only partly.**  v1 makes clearly more mistakes than v2 and v3.  But v2 counts as well as v3: on PHerc0172 the two are not told apart, and on Scroll 1 v2 makes slightly fewer mistakes.  "Told apart" means that the whole 95 % range lies on one side of zero; this rule was written down before the reading.  PHerc0343P has only a few bad spots and decides nothing.
+
+So across 4 to 8 windings the step from v1 to v2 brought a lot, and the step from v2 to v3 nothing that this test can see.  What v3 got on top was mainly training on traced fibres.  Fibres run along the sheets, and this test counts across them.
+
+Before the reading I had guessed 0 to 15 % more errors for v2 and 30 to 100 % more for v1; neither came out.  Two things can help v3 here: the ends of a place had to lie where v3 sees a sheet, and a newer version may have seen more of these scrolls (by the settings in the files, v1 was trained on other patches than v2 and v3).  So v1 may look worse here than it is, but this cannot explain why v2 does as well as v3.  All three are read in the same way, at the resolution of the scans.  v1 is built differently; I took the phase of its winding head.
+
 ## Use it
 
 ```
@@ -29,7 +48,7 @@ git clone https://github.com/ScrollPrize/villa && cd villa/vesuvius && uv sync -
 .venv/bin/python PATH/TO/winding_test/score.py counts.csv.gz
 ```
 
-The reader needs villa's environment, because the model class is villa's.  It fetches the cubes from the public scans, lets the model read them, and writes one count for every place.  `score.py` needs only numpy, compares the counts with the right numbers and with v3, and gives a 95 % range.  Everything together is 8,228 cubes; `--scroll` and `--layer` read a part.  On an RTX 3090 a cube took 1.4 to 2.2 seconds with the download, so everything takes 3 to 5 hours, and 6.5 GB of graphics memory is enough.  Checked on one layer of each scroll: the reader gives exactly the stored counts of v3.
+The reader needs villa's environment, because the model class is villa's.  It fetches the cubes from the public scans, lets the model read them, and writes one count for every place.  `score.py` needs only numpy, compares the counts with the right numbers and with v3, and gives a 95 % range.  Everything together is 8,228 cubes; `--scroll` and `--layer` read a part.  On an RTX 3090 a cube took 1.4 to 2.2 seconds with the download, so everything takes 3 to 5 hours, and 6.5 GB of graphics memory is enough.  Checked on one layer of each scroll and on all extra crushed lines: the reader gives exactly the stored counts of v3.
 
 `python score.py` alone shows what is stored: v3 against [a version I trained further](../docs/winding_model.md), which did not pass on all scrolls.
 
@@ -37,6 +56,7 @@ The reader needs villa's environment, because the model class is villa's.  It fe
 
 - `lines.csv.gz`: 5,479 straight lines.  Start and step in voxels of the scan (z, y, x), 384 samples, 9.596 um apart.
 - `stretches.csv.gz`: the places.  Both ends as sample numbers of the line, the numbers of the two segments there, what v3 counts, and how close the sheets lie around the place (`around_um`).  `trained_phase` and `trained_sheets` are the counts of the version trained further, `strip` is explained under Limits.
+- `counts_v1.csv.gz`, `counts_v2.csv.gz`: what the team's two older versions count, one row for every row of `stretches.csv.gz`.  `python score.py counts_v2.csv.gz` compares them with v3.  v1 is built differently: `read_model_v1.py` reads it and needs 9 GB of graphics memory.
 - `miscounts_v3.csv`: 1,113 spots where v3 counts wrong by its phase and by its sheets, in voxels of the scan.  378 times it skips a winding, 735 times it counts one too many.  `rays` says how many lines show the same mistake, `same_mistake_trained` at what share of them the version trained further makes it, too.
 - `strips_PHerc0172.csv`: strips of PHerc0172 where a segment number is probably wrong (see Limits).  `papyrus_in_sheets` is the papyrus along `seven_steps`, in sheets, with its range `low` to `high`; seven would fit the numbers.
 
