@@ -261,9 +261,9 @@ class _Unroll:  # one set of sheets on its way through the layers of the CT
         os.remove(s.tmp)
         c = np.array(list(s.cnt.values())).sum(0)
         res = dict(
-            on_papyrus_before=round(c[1] / c[0], 4),
-            on_papyrus_after=round(c[2] / c[0], 4),
-            mean_shift_voxels=round(c[3] / c[0], 2),
+            on_papyrus_before=round(float(c[1] / c[0]), 4),
+            on_papyrus_after=round(float(c[2] / c[0]), 4),
+            mean_shift_voxels=round(float(c[3] / c[0]), 2),
             crossing_before_ordering=round(cross, 5),
         )
         print(f"   {os.path.basename(s.out)}: windings {min(s.cnt)}-{max(s.cnt)}, {res}", flush=True)

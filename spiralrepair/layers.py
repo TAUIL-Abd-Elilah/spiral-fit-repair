@@ -8,7 +8,6 @@ points out of the scroll; `inward` turns the order round (villa: --flip-normals)
 import json
 import os
 import re
-import warnings
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import tifffile
@@ -22,9 +21,8 @@ def slope(P, axis):
     """step from point to point along an axis: the mean of the steps before and after a point, or the one that exists"""
     d = np.diff(P, axis=axis)
     gap = np.full_like(np.take(P, [0], axis), np.nan)
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")  # points without a neighbour give nan
-        return np.nanmean([np.concatenate([d, gap], axis), np.concatenate([gap, d], axis)], 0)
+    after, before = np.concatenate([d, gap], axis), np.concatenate([gap, d], axis)
+    return np.where(np.isnan(after), before, np.where(np.isnan(before), after, (after + before) / 2))  # points without a neighbour give nan
 
 
 class Segment:
