@@ -22,6 +22,8 @@ In every zip:
 - `segments/`: the same sheets as surfaces for VC3D
 - `windings.csv`, a picture, and a README with the three lines of Python that load the matching scan
 
+**Need more cubes?** [KOLLEMA 2](https://github.com/AndreasHad04/kollema/blob/main/kollema2/README.md) by AndreasHad04 (26 December) has 100 of them, the same size, from 29 papyri. There the winding model numbers the sheets inside each cube, and every step where the count may be one off is marked. Ours are cut out of a whole scroll, so a sheet has the same number in the cube and in the [segments](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases).
+
 ## How good are they?
 
 We tested on 24 other cubes, 12 per scroll, at random places that have hand-traced fibres, with the rule written down before. A fibre lies on one sheet, so its number should not change inside a cube. The test was: green has to reach 70 % and 90 %.

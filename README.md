@@ -18,15 +18,17 @@ and writes one flat segment per winding for VC3D. Two commands, on the inputs yo
 | **Label the windings of a cube** | [Six ready cubes, 512³](docs/cubes.md), the sheets numbered through all slices, and one command for any other cube |
 | **Give villa's fit better input** | [Rays with corrected winding numbers](#better-input-for-villas-own-fit) for both scrolls, or one command for another scroll |
 | **Measure an unroll,** made with any tool | [The scorer](#two-ways-to-use-it), on hand-traced fibres |
+| **Test a winding model** | [34,412 places](winding_test/) on three scrolls, the number of windings taken from the team's segments, with a reader for any checkpoint and a scorer |
 | **Test a tracer** | [11,006 places](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/) where two unrolls of a scroll go to different sheets |
 
 **Five other projects use these results.** [jury](https://github.com/RaduGoga/jury) by RaduGoga joins our PHerc0139 with three other unrolls into one winding count.
-[AndreasHad04](https://github.com/AndreasHad04/voluta-pherc1451) and [sheetwalk](https://github.com/musicowololo-source/sheetwalk#how-right-is-it) publish numbers from the scorer (their unrolls are their own work, not repaired by this tool).
+AndreasHad04 ([PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451), [Scroll 1](https://github.com/AndreasHad04/voluta-paris4)) and [sheetwalk](https://github.com/musicowololo-source/sheetwalk#how-right-is-it) publish numbers from the scorer (their unrolls are their own work, not repaired by this tool).
+With its functions AndreasHad04 also found [how high up the wrong numbers reach](https://github.com/AndreasHad04/voluta-paris4/blob/main/NOTES.md#the-lower-part-of-the-scroll) on the outer turns of their Scroll 1, and cut those parts off.
 [OneSheet](https://github.com/praysimanjuntak/onesheet/blob/main/docs/unwrapping.md#a-referee-between-two-unrollings) by praysimanjuntak and
 [papyrus-ridge-tracer](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/contact139/branch_review) by AnonymousCat work with the list of places.
 
 **It makes winding constraints automatically,** one of the challenge's [open problems](https://scrollprize.org/open_problems/winding_annotations). The crossings of the team's winding model partly contradict each other. This tool solves them, together with surface tracks and
-automatic fibre traces, into one numbering for the whole height of a scroll, and every segment comes with a map of the evidence behind it. The team's own [vc_wgraph](https://github.com/ScrollPrize/villa/blob/main/vesuvius/docs/wgraph-quickstart.md) solves windings for the traced fibres of a whole scan; this tool starts from a fit you already have ([how they differ](docs/related.md)).
+automatic fibre traces, into one numbering for the whole height of a scroll, and every segment comes with a map of the evidence behind it. The team's own [fibre pipeline](https://github.com/ScrollPrize/villa/blob/main/vesuvius/docs/wgraph-unwrap-pipeline.md), in villa since 29 December, numbers the traced fibres of a whole scan; this tool starts from a fit you already have and ends with flat segments ([how they differ](docs/related.md)).
 
 ## The whole path
 

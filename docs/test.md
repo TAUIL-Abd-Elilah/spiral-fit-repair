@@ -665,6 +665,10 @@ On ten windings corrected with [layerslip](https://github.com/cwklurks/layerslip
   With wider limits the picture changes: within half a winding there is no clear difference between villa's fit with the fibres and the repair without them (61.1 and 59.7 %), within a whole winding villa's fit is ahead (82.0 and 78.9 %).
   The fibres do not bring the lost windings back: compared with sheetwalk's count, villa's fit lacks 7.8 windings at winding 72 without the fibres and 7.9 with them, the repaired fit 1.6.
   One scroll, one fit per row, and a second look at these fibres.
+- **Training the team's winding model v3 further** on crushed and split sheets, tested twice, each time against a rule written down before. The first version (28 December, crushed places of six scrolls) passed on PHerc0343P and on a part of PHerc0139 that was not in its training,
+  missed the bar on PHerc0172 and Scroll 1, and two scrolls had too few crushed places. With its rays villa's own fit gained nothing on slices 5300–8300 of PHerc0139 (1 % fewer winding errors in crushed places), and our repair made 12 % fewer than the released unroll, under the bar of 15 %.
+  The second version (29 December, all places, at heights no model had read) made 30 % fewer errors on PHerc0172 (95 % range −36 to −23 %) and 16 % fewer on Scroll 1, where it had been trained at other heights. On PHerc0343P, which it had to pass too, nothing is shown: 72 → 40 errors, range −82 to +83 %.
+  So the tool keeps the team's v3; the second version was not tried inside the repair. [All numbers](winding_model.md), and [the places, to test any winding model on](../winding_test/).
 - Feeding the automatic traces to the fit on top of the winding model's rays.
 - Giving villa's own fit fewer rays where the sheets are pressed together, with the right number of windings: it still counts 32 where 35 are right
   (PHerc0139, slices 5300–8300, one fit). The same weighting repairs the count in our solve.

@@ -2,10 +2,10 @@
 
 The public unrolls we compare with are by GreenTomato5, ufsm, [AndreasHad04](https://github.com/AndreasHad04/pherc139-unrolled) and sheetwalk.
 
-**The team's own solver.** [vc_wgraph](https://github.com/ScrollPrize/villa/blob/main/vesuvius/docs/wgraph-quickstart.md) in villa solves one winding graph for the fibres of a whole scan: it reads millions of traced
-fibres, finds which run side by side and which cross, and gives every fibre a winding number (an L1 solve) and a place on the flat sheet. Its documentation shows one volume with 3.5 million fibres in about 69 minutes on a machine with 32 processor workers
-and a graphics card with 32 GB reserved. Ours is the same kind of solve, for a different start: a villa spiral fit that is already there. It needs no fibre tracing of the whole scan and no graphics card, and it writes the repaired sheets.
-We have not compared the two.
+**The team's own pipeline.** Since 29 December villa holds the team's whole [fibre winding pipeline](https://github.com/ScrollPrize/villa/blob/main/vesuvius/docs/wgraph-unwrap-pipeline.md), as used for Scroll 1. It traces millions of fibres through a scan,
+asks a classifier at every crossing how many windings lie between the two fibres (0, 1, 2, 3, or 4 and more), and solves one winding number for every fibre ([vc_wgraph](https://github.com/ScrollPrize/villa/blob/main/vesuvius/docs/wgraph-quickstart.md)).
+With it the team numbered all of Scroll 1 without any manual input. What is published ends with the numbers of the fibres and, as a look at them, the flattened fibres and short sections of the sheet; a full scroll it "does not yet unwrap". Tracing Scroll 1 took 82 hours with 112 workers, and one step of its small test needs about 260 GB of memory.
+Ours is the same kind of solve with another start and another end: it takes a villa spiral fit that is already there, needs no fibre tracing of the whole scan, runs on one PC, and writes the repaired sheets as flat segments. We have not compared the two.
 
 **Earlier work on the same idea.** [lattice-unroll](https://github.com/mrwatts88/lattice-unroll) by Matt Watts (November, MIT) solved whole winding
 numbers exactly before us: from the surface tracks alone, without a fit, and it writes one surface per winding.
@@ -37,8 +37,8 @@ repairs tifxyz segments, and [SheetSnap](https://github.com/Ranashubham19/vesuvi
 without letting it cross itself, the same kind of step as our snapping. [tifxyz-remesh](https://github.com/SCDO-MEL/tifxyz-remesh) by SCDO-MEL (26 December) gives a tifxyz segment an even grid with an as-rigid-as-possible layout. Our `flatten` does the same with the same known method, and theirs was out first.
 [REFINA](https://github.com/abrahambohorquez/refina-vesuvius) by Abraham Bohorquez (26 December) solves that step exactly, as one minimum cut, and tested it on two scrolls we have never worked on: the share of ATLAS-15k points within 2 voxels of the surface
 goes from 40.4 to 57.5 % on PHerc1203 and from 37.8 to 55.0 % on PHerc1218. It leaves the winding numbers as they are, takes any tifxyz and could therefore also run on repaired sheets; we have not tried that.
-Three more that work on surfaces: [sheetlock](https://github.com/Lishishui/sheetlock) by Lishishui (25 December) traces several neighbouring windings together so that they cannot cross, [scroll-logismos](https://github.com/bianhai-111/scroll-logismos) by bianhai-111 (27 December)
-mends holes, crossings and doubled windings of tifxyz segments, and [SheetFlow](https://github.com/James-Dunn/SheetFlow) by James-Dunn (26 December) grows a patch from one point and shows the second candidate beside it.
+Four more that work on surfaces: [sheetlock](https://github.com/Lishishui/sheetlock) by Lishishui (25 December) traces several neighbouring windings together so that they cannot cross, [scroll-logismos](https://github.com/bianhai-111/scroll-logismos) by bianhai-111 (27 December)
+mends holes, crossings and doubled windings of tifxyz segments, [SheetFlow](https://github.com/James-Dunn/SheetFlow) by James-Dunn (26 December) grows a patch from one point and shows the second candidate beside it, and [sheet-follower](https://github.com/mtom123/sheet-follower) by mtom123 (29 December) follows one sheet from a point through crushed places, guided by the team's DINOvol network, and writes points of the same winding for the fit.
 
 **Several counts joined into one.** [jury](https://github.com/RaduGoga/jury) by RaduGoga (26 December) lets published winding counts vote on the steps between neighbouring points: four counts of Scroll 1, and four of PHerc0139, **where our unroll is one of them**. On five slabs of Scroll 1 that had no part in its settings
 the joined count is right on 87.9 % of the pairs in rows that people counted and on 92.1 % on verified patches, each better than the best single count (85.3 and 85.4 %). On PHerc0139 the gain is less than a point. It also publishes how many turns to add at every point of our sheets, and
@@ -51,16 +51,20 @@ fit, ours after it. We have not tried them together. Its `follow_sheet.py` follo
 
 **Better settings and patches for villa's own fit.** [protonjls](https://github.com/protonjls/villa/tree/pherc0332-flow-resolution/wsm_v3/patch_snap) (26 December) fits PHerc0332 with a finer flow lattice (16 instead of 32) and moves the patches by at most 5 voxels onto the ridges of the winding model before the fit: 57 → 64 % of the points
 on 51 lines that people traced lie within a quarter winding, with two seeds. On a window of Scroll 1 the patch step brought no clear gain in winding accuracy, as the author says.
+[spiral-refine](https://github.com/ahs19/spiral-refine) by ahs19 (29 December) also repairs a finished villa fit, on the processor: it solves winding numbers for the surface tracks and shifts the fit smoothly towards them, without new weights.
+On PHerc0332 the points within a quarter turn on the same 51 lines go from 60.0 to 63.4 %, and there are less than half as many jumps. It is made for that one fit; ours takes any villa fit and writes the sheets as flat segments. We have not compared the two.
 
 Related work, different place in the pipeline: [vesuvius-windsync](https://github.com/mevlanayalcin/vesuvius-windsync) turns
 rays into a smooth winding field that is given **to** the fit; [cohomowind](https://github.com/ScrollPrize/villa/issues/3098) solves
 windings on surface-prediction sheetlets; [windcon](https://github.com/praysimanjuntak/windcon) and
 [wsm-v3-bridge](https://github.com/ToukoUrsin/wsm-v3-bridge) make the rays such a fit needs. [winding-bridges](https://github.com/NicholasWierenga/vesuvius-winding-bridges)
 by NicholasWierenga proposes pairs of points that belong on one winding; in 30 villa fits on two slabs of PHerc0139 they put 5.4 and 6.0 points more of the withheld trace length within a quarter turn than horizontal
-traces alone. [curlwind](https://github.com/Lishishui/curlwind) by Lishishui (25 December) makes such rays on the processor, without a neural model, from the surface prediction and the scan. In villa's fit of 256 slices of Scroll 1 (three seeds),
+traces alone. [gyre](https://github.com/conjfrnk/gyre) by conjfrnk (29 December) counts the turns between points without a winding model and writes them as relative windings; with them villa's fit of 5.5 mm of Scroll 1 gets 96 % of 286 marks that people set right, without them 71 %. [curlwind](https://github.com/Lishishui/curlwind) by Lishishui (25 December) makes such rays on the processor, without a neural model, from the surface prediction and the scan. In villa's fit of 256 slices of Scroll 1 (three seeds),
 its rays mixed half and half with the team's got 32.7 % of the winding steps that people counted exactly right, the team's alone 31.5 %. wsm-v3-bridge also read the winding direction of a scroll before any fit, four days before our `direction` command.
 It replaces the repair step of our October tool [winding-audit](https://github.com/TAUIL-Abd-Elilah/spiral-winding-audit), which moved
 single nodes onto the nearest predicted sheet without deciding which winding that sheet belongs to.
+
+**Numbered sheets to train on.** [KOLLEMA](https://github.com/AndreasHad04/kollema) by AndreasHad04 (25 and 26 December, MIT) numbers the sheets of 58,228 crops of 192 voxels from 40 papyri and of 100 cubes of 512 voxels from 29 papyri, starting from the team's winding model, and marks where the count may be one off. [Our six cubes](cubes.md) are cut out of two repaired whole scrolls.
 
 **Other tools that score a fit.** [spiralfiteval](https://github.com/jo-tud/spiralfiteval) by Johannes Pfeffer (October, MIT) scores finished spiral fits from their meshes: slips to a neighbouring winding on the winding chains that people marked on Paris 4,
 two windings on one sheet, and the distance to the team's evaluation fibres. Our scorer reads any unroll, also one made without a spiral fit, and measures along hand-traced fibres of any scroll that has them.
