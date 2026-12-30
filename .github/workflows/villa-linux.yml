@@ -1,0 +1,42 @@
+# "Repair your own villa fit" as the README says it, on a clean Linux machine: villa's environment built with villa's own instructions, our packages added to it,
+# then our tests and a published fit read with villa's code (on the processor, these machines have no graphics card). Started by hand.
+name: in villa's environment on Linux
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  villa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: System libraries (villa's spiral-fitting/README.md)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build pkg-config git \
+            libboost-dev libconcurrentqueue-dev nlohmann-json3-dev libsqlite3-dev \
+            libssl-dev libcurl4-openssl-dev zlib1g-dev libblosc-dev libblosc2-dev \
+            liblz4-dev libzstd-dev libopencv-dev libtiff-dev libpng-dev libjpeg-dev python3-dev
+          pipx install uv
+      - name: villa and its environment
+        run: |
+          git clone -q --depth 1 https://github.com/ScrollPrize/villa
+          git -C villa log -1 --format='villa %h of %cd'
+          cd villa/spiral-fitting
+          uv sync --no-group cuda
+      - name: Our packages added to it
+        run: |
+          source villa/spiral-fitting/.venv/bin/activate
+          uv pip install -r requirements.txt
+          python -c "import numpy, torch, ortools, google.protobuf as p; print('numpy', numpy.__version__, 'torch', torch.__version__, 'ortools', ortools.__version__, 'protobuf', p.__version__)"
+      - name: Our tests in it
+        run: |
+          source villa/spiral-fitting/.venv/bin/activate
+          python -m spiralrepair test
+      - name: A published fit read with villa's code
+        run: |
+          source villa/spiral-fitting/.venv/bin/activate
+          curl -sSfLO https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases/download/v1.2/PHerc1451_inputs_z09000.zip
+          unzip -q PHerc1451_inputs_z09000.zip -d data
+          python .github/villa/check.py
