@@ -171,6 +171,8 @@ fit it checks [which way the scroll is wound](#2-evidence-for-the-fit) and stops
 The short fit has 72 windings at the outside, the solve finds 75. Result: 101 segments, 394 cm². Of the length of the 136 hand-traced fibres in these slices, 26.0 % stays on one winding in the fit and 46.2 % after the repair. We had read
 these fibres before, so this shows that the script works; the [tests](test.md) are elsewhere.
 
+The same command again on 29 December, from a fresh clone of that day's code and with nothing else on the graphics card: 64 minutes in all, 38 of them for the winding model, 5 for the fit and 9 for the repair. 105 segments, 404 cm².
+
 It reads the surface prediction only once. villa's `extract_surface_tracks.py` reads every block of it about 20 times, which over the network took us 45 minutes for these 600 slices. With a copy on the disk and two processes it takes 3, and the
 tracks are the same to the last byte (compared on 48 slices). So also without this script: copy the slices first, or use link21215's pull request [villa#3151](https://github.com/ScrollPrize/villa/pull/3151) of the same day, with which villa's
 tool reads each block once by itself.
