@@ -103,6 +103,8 @@ python -m spiralrepair init checkpoint_fitted.ckpt tracks.dbm path/to/villa my_j
 python -m spiralrepair run my_job.json                    # solve, sheets, snapping, tifxyz
 ```
 
+Run in full on Windows. On Linux [villa's own environment with our packages in it](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/workflows/villa-linux.yml) passes our tests and reads a published fit as our PC does, to 0.001 of a winding (villa of 29 December).
+
 `init` reads the rest from the checkpoint. The fit must have used rays of the winding model ([step 2 of the path](path.md#2-evidence-for-the-fit), for example
 [LynnHenry's S4 recipe](https://huggingface.co/LynnHenry/s4-spiral-fit-PHerc0125)). Use it on automatic fits: hand-traced fibres and checked
 patches that went into a fit are not read, and what they brought [can get lost](test.md#scroll-1). If a result looks wrong, open an issue with the job file and what the tool

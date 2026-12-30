@@ -133,6 +133,8 @@ python -m spiralrepair init checkpoint_fitted.ckpt tracks.dbm path/to/villa my_j
 python -m spiralrepair run my_job.json                    # solve, sheets, snapping, tifxyz
 ```
 
+Run in full on Windows. On Linux [villa's own environment with our packages in it](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/actions/workflows/villa-linux.yml) passes our tests and reads a published fit as our PC does, to 0.001 of a winding (villa of 29 December).
+
 The fit must be an automatic one that used rays of the winding model, for example from [LynnHenry's S4 recipe](https://huggingface.co/LynnHenry/s4-spiral-fit-PHerc0125). A 3 cm window needs about 9 GB of memory and 20 minutes with a graphics card, plus the download of the scan (23 GB).
 If a result looks wrong, open an issue with the job file and what the tool printed. [All settings, memory and time](#run-it-on-a-whole-scroll)
 
