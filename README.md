@@ -123,7 +123,7 @@ It needs 2.4 GB of memory. Tested from an empty folder on Windows, Linux and a M
 
 ```
 source path/to/villa/spiral-fitting/.venv/bin/activate    # Windows: path\to\villa\spiral-fitting\.venv\Scripts\activate
-uv pip install -r requirements.txt                        # once
+uv pip install -r requirements.txt                        # once, and again after a later `uv sync` in villa, which removes them
 ```
 
 Then two commands:

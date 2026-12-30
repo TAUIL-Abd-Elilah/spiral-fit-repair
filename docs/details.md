@@ -93,7 +93,7 @@ onto the papyrus, because that step reads the scan.
 
 ```
 source path/to/villa/spiral-fitting/.venv/bin/activate    # Windows: path\to\villa\spiral-fitting\.venv\Scripts\activate
-uv pip install -r requirements.txt                        # once
+uv pip install -r requirements.txt                        # once, and again after a later `uv sync` in villa, which removes them
 ```
 
 Then two commands:

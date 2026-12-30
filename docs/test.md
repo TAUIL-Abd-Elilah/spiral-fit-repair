@@ -716,6 +716,8 @@ Compare unrolls only on the same fibres and the same slices. A fibre that was us
 
 ## Make the numbers again
 
+In the folder of this repository, with the villa checkout in it as `villa`, and in [villa's environment with our packages added](../README.md#two-ways-to-use-it):
+
 ```
 unzip PHerc1451_inputs_z09000.zip -d data          # from https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases/tag/v1.2
 python -m spiralrepair run jobs/PHerc1451_z09000.json
