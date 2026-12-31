@@ -185,6 +185,7 @@ The solution then moves the sheets of the fit, keeps them in order, and pulls th
 - **It can cut short pieces of writing.** On 4,000 strokes of ink in Scroll 1, 0.5 to 6 mm across, villa's fit keeps 59.3 % within a quarter of a winding, the repaired fit 56.0 %.
 - **One window on its own can still lose a winding.** Slices 5300–8300 of PHerc0139 alone count 34 windings where 35 are right. [Tied to the next window](docs/inputs.md#a-scroll-in-several-windows), as in our unroll, they count 35.
 - **No gain on two of five scrolls:** PHercMANB, which is pressed very flat, and PHerc0125.
+- **19 to 28 % of the fibre length was drawn by VC3D alone,** past the last point that a person set ([TurnLinks](https://github.com/marttibot/turnlinks/blob/main/docs/RESULTS.md) found this). The scorer counts it for every unroll alike. [Without these ends](docs/test.md#without-the-ends-that-nobody-set) every row goes up and the repair gains more: 39.8 → 47.3 % on most of PHerc1451, 34.9 → 44.9 % on most of PHerc0139.
 - Most fibre length is still not on one winding, and in the crushed core the repair does not help.
 
 [All limits](docs/details.md#limits) · [every test, also the failed ones](docs/test.md)

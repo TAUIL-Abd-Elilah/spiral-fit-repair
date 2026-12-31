@@ -1,6 +1,6 @@
 """How much of the length of hand-traced fibres does an unroll keep on one winding?
 
-python -m spiralrepair.score FIBRES UMBILICUS.json Z0 Z1 NAME=SHEETS [NAME=SHEETS ...] [--only LIST.json] [--unit 8.64] [--out RESULT.json]
+python -m spiralrepair.score FIBRES UMBILICUS.json Z0 Z1 NAME=SHEETS [NAME=SHEETS ...] [--only LIST.json] [--unit 8.64] [--set-points] [--out RESULT.json]
   FIBRES     the hosted store of hand-traced fibres (.vcobj, opened read-only), or an .npz with one array of x y z points per fibre, in voxels of
              the 2.4 um scan
   Z0 Z1      heights in fit voxels (9.6 um); only fibre length inside counts
@@ -10,6 +10,8 @@ python -m spiralrepair.score FIBRES UMBILICUS.json Z0 Z1 NAME=SHEETS [NAME=SHEET
              Coordinates in other voxels than those of the 2.4 um scan: put their size in um behind the folder, NAME=FOLDER@9.6
   --unit     working voxel in um: 8.64 for PHerc1451 and 9.362 for PHerc0139, the voxels of the scans in which the public unrolls of these scrolls
              were made, so that all unrolls are read with the same reach
+  --set-points  count a fibre only between the first and the last point that a person set. VC3D draws the line on by itself past them, 19 to 28 %
+             of the length in the hosted stores (found by TurnLinks). Needs the store; an .npz holds no set points
 
 A fibre runs in one sheet, so a perfect unroll keeps all of it on one winding. Every 77 um the fibre is read between the two sheets that enclose it
 (at most 27 working voxels away): winding = inner sheet + share of the gap. Kept = within 0.25 winding (also .1, .5 and 1) of the median of its fibre.
@@ -40,20 +42,23 @@ CELL = 16
 SCAN = 2.4  # um per voxel of the fibres
 
 
-def store_fibres(file):
-    """name and line points of every live fibre of a VC3D object store"""
+def store_fibres(file, name_of="line_points"):
+    """name and line points of every live fibre of a VC3D object store; or its control_points, the points that a person set"""
     c = sqlite3.connect(f"file:{file}?mode=ro", uri=True)
     get = lambda h: c.execute("select data from geometry_chunks where hash=?", (bytes.fromhex(h),)).fetchone()
     q = "select o.name, o.geometry_manifest from objects o join fibers f on f.object_id=o.id where o.kind='fiber' and o.state=0"
     for name, m in c.execute(q).fetchall():
-        a = json.loads(m)["arrays"].get("line_points") if m else None
+        a = json.loads(m)["arrays"].get(name_of) if m else None
         d = [get(h) for h in a["chunks"]] if a else [None]
         if all(d):
             yield name, np.frombuffer(b"".join(x[0] for x in d), a["dtype"]).reshape(a["shape"])
 
 
-def fibres(file, z0, z1, only=None):
+def fibres(file, z0, z1, only=None, set_points=False):
     F = []
+    if set_points and str(file).endswith(".npz"):
+        raise SystemExit("--set-points needs the store of the fibres (.vcobj): an .npz does not hold the points that a person set")
+    points = dict(store_fibres(file, "control_points")) if set_points else {}
     with np.load(file, allow_pickle=True) if str(file).endswith(".npz") else contextlib.nullcontext() as Z:
         for f, p in store_fibres(file) if Z is None else ((f, Z[f]) for f in Z.files):
             if only is not None and f not in only:
@@ -66,7 +71,11 @@ def fibres(file, z0, z1, only=None):
             u = np.arange(0, s[-1], 32.0)
             x = np.stack([np.interp(u, s[q], p[q, i]) for i in range(3)], 1)
             z = x[:, 2] / 4
-            x = x[(z > z0 + 20) & (z < z1 - 20)]
+            k = (z > z0 + 20) & (z < z1 - 20)
+            if set_points:
+                t = s[[np.argmin(((p - c) ** 2).sum(1)) for c in points[f]]]
+                k &= (u >= t.min() - 1) & (u <= t.max() + 1)
+            x = x[k]
             if len(x) >= 20:
                 F.append((f, x))
     return F
@@ -363,7 +372,7 @@ def main():
         print(__doc__)
         return
     only = set(json.load(open(opt("--only")))) if opt("--only") else None
-    F = fibres(a[0], float(a[2]), float(a[3]), only)
+    F = fibres(a[0], float(a[2]), float(a[3]), only, "--set-points" in a)
     print(f"{len(F)} fibres, {sum(len(x) for _, x in F)} samples", flush=True)
     res = read(F, umbilicus(a[1]), dict(q.split("=", 1) for q in a[4:] if "=" in q), float(opt("--unit", 8.64)))
     if opt("--out"):

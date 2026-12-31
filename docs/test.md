@@ -3,7 +3,7 @@
 **The measure.** A papyrus fibre runs in one sheet. So a correct unroll keeps a hand-traced fibre on one winding along its whole length.
 Every 77 µm the fibre is read between the two sheets that enclose it: winding = inner sheet + share of the gap. "Kept" is the length
 within a quarter of a winding of the fibre's median. Where an unroll has no sheet on both sides (within 0.23 mm), the length counts as not kept.
-Since version 1.2 the scorer also gives the distance in µm ([why](#the-same-in-micrometres)).
+Since version 1.2 the scorer also gives the distance in µm ([why](#the-same-in-micrometres)). VC3D draws the lines on past the last point that a person set; [without these ends](#without-the-ends-that-nobody-set) every row goes up and the repair gains more.
 `python -m spiralrepair.score` does this for any unroll, ours or a folder of tifxyz segments.
 
 **The fibres.** The team's hosted hand-traced fibres (`dl.ash2txt.org/other/annotators/fibers_db/`, `objects-hosted-v21.vcobj` of November 2026). In each test window about 30 % of them
@@ -408,6 +408,25 @@ Where an unroll loses a winding, two sheets share one number and a quarter of it
 | **fit + repair** | 30.1 | 56.8 | 76.6 | 86.4 |
 | fit + repair, version 1.1 | 30.4 | 57.5 | 77.3 | 86.2 |
 | sheetwalk, public | 29.3 | 60.2 | 79.5 | 85.9 |
+
+## Without the ends that nobody set
+
+VC3D draws the line of a hand-traced fibre on past the last point that a person set, up to 12 mm at either end. In the team's stores that is 26 to 28 % of the length on PHerc1451 and 19 % on PHerc0139.
+The annotators had these ends on the screen, but the computer drew them alone, and our scorer counts them, for every unroll alike. [TurnLinks](https://github.com/marttibot/turnlinks/blob/main/docs/RESULTS.md) found this on 28 December.
+So we counted the same readings once more on 31 December, only between the first and the last set point of each fibre. The rule was written down before. The readings are the old ones, only slices 9000–12000 of PHerc1451 were read again, with the released scorer. Pieces shorter than 1.5 mm are dropped as before.
+All numbers: share of the length within a quarter of a winding, all of the line → between the set points.
+
+| | fibre length left | fit | fit + repair | gain (95 % range) | AndreasHad04 |
+|---|---|---|---|---|---|
+| PHerc1451, most of the scroll | 19.7 of 27.2 m | 33.1 → 39.8 % | 38.4 → 47.3 % | +5.3 → +7.5 (+5.8 to +9.2) | 46.1 → 57.7 % |
+| PHerc0139, most of the scroll ★ | 27.5 of 34.9 m | 31.5 → 34.9 % | 39.6 → 44.9 % | +8.0 → +10.0 (+8.2 to +11.7) | 49.6 → 56.4 % |
+| PHerc1451, slices 9000–12000 (seed 1) | 2.2 of 3.0 m | 30.1 → 36.0 % | 35.9 → 44.5 % | +5.8 → +8.6 (+3.1 to +13.4) | 42.8 → 53.0 % |
+| PHerc0139, slices 8000–11000 (seed 1) | 3.0 of 3.6 m | 37.7 → 38.9 % | 51.3 → 53.9 % | +13.6 → +15.0 (+7.4 to +21.4) | 50.5 → 53.3 % |
+| PHerc0139, slices 5320–7980 | 7.2 of 8.6 m | 35.1 → 37.7 % | 48.4 → 52.2 % | +13.4 → +14.5 (+10.6 to +18.5) | 55.1 → 59.8 % |
+| PHerc0139, newest fibres (seed 1) | 2.0 of 2.5 m | 38.2 → 41.1 % | 50.1 → 53.3 % | +11.9 → +12.2 (+5.4 to +17.6) | 50.2 → 54.8 % |
+
+Every row goes up for every unroll, the order of the three stays, and the repair gains more, not less. The registered numbers stay as they are. The newest fibres of PHerc1451 are missing here, because the readings of the fit were not kept.
+`python -m spiralrepair.score ... --set-points` leaves the ends out for any unroll; it needs the store of the fibres. Every fibre of this table: [set_points.json](../results/set_points.json).
 
 ## villa's own fit with the solved numbers
 
