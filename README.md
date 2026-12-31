@@ -18,7 +18,7 @@ and writes one flat segment per winding for VC3D. Two commands, on the inputs yo
 | **Label the windings of a cube** | [Six ready cubes, 512³](docs/cubes.md), the sheets numbered through all slices, and one command for any other cube |
 | **Give villa's fit better input** | [Rays with corrected winding numbers](#better-input-for-villas-own-fit) for both scrolls, or one command for another scroll |
 | **Measure an unroll,** made with any tool | [The scorer](#two-ways-to-use-it), on hand-traced fibres |
-| **Test a winding model** | [34,412 places](winding_test/) on three scrolls, the number of windings taken from the team's segments, with a reader for any checkpoint and a scorer. [The team's v1, v2 and v3](winding_test/README.md#the-teams-three-versions) are compared there (v4 of 31 December not yet) |
+| **Test a winding model** | [34,412 places](winding_test/) on three scrolls, the number of windings taken from the team's segments, with a reader for the team's models v1 to v3 and a scorer. [The team's v1, v2 and v3](winding_test/README.md#the-teams-three-versions) are compared there (v4 of 31 December not yet) |
 | **Test a tracer** | [11,006 places](https://tauil-abd-elilah.github.io/spiral-fit-repair/places/all/) where two unrolls of a scroll go to different sheets |
 
 **Five other projects use these results.** [jury](https://github.com/RaduGoga/jury) by RaduGoga joins our PHerc0139 with three other unrolls into one winding count.
