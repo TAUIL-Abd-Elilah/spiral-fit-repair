@@ -30,7 +30,7 @@ So this tool goes on with the team's v3, and I do not publish the weights.
 
 ## Try another model on the same places
 
-[winding_test](../winding_test/) holds the places, the right numbers, a reader for any checkpoint of this kind and the scorer.  It works for the next version of the team's model, too.
+[winding_test](../winding_test/) holds the places, the right numbers, a reader for the team's models v1 to v3 and the scorer.  The places and the scorer work for any other model, too; v4 of 31 December needs a reader of its own.
 
 ## What it learned from
 

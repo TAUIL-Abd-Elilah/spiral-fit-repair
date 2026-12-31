@@ -1,6 +1,6 @@
 # A test for winding models
 
-Take two points of a scan.  How many windings lie between them?  This folder asks that 34,412 times on three scrolls, at places where the answer is known from the team's numbered segments, and counts the mistakes.  It works for any model that gives a winding phase, for example the next version of the team's winding surface model.
+Take two points of a scan.  How many windings lie between them?  This folder asks that 34,412 times on three scrolls, at places where the answer is known from the team's numbered segments, and counts the mistakes.  The places and the scorer work for any model that gives a winding phase; the reader here takes the team's winding surface models v1, v2 and v3.
 
 What the team's model v3 gets:
 
