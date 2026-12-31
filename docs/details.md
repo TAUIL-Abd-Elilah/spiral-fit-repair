@@ -120,7 +120,7 @@ python -m spiralrepair.score FIBRES.vcobj umbilicus.json 9000 12000 mine=path/to
 The fibres are the team's, [on the data server](https://dl.ash2txt.org/other/annotators/fibers_db/), the umbilicus files lie in [umbilicus/](../umbilicus). Try it on the result of the example:
 `python -m spiralrepair.score example/hand_fibres.npz umbilicus/PHerc1451.json 10200 10800 mine=example/work/segments`. [What you need and what the numbers mean](test.md#score-your-own-unroll).
 
-AndreasHad04 scores their unrolls of [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451#how-i-measured), [PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled/blob/main/NOTES.md#how-i-measured),
+AndreasHad04 scores their unrolls of [PHerc1451](https://github.com/AndreasHad04/voluta-pherc1451/blob/main/NOTES.md#how-i-measured), [PHerc0139](https://github.com/AndreasHad04/pherc139-unrolled/blob/main/NOTES.md#how-i-measured),
 [Paris 4](https://github.com/AndreasHad04/voluta-paris4/blob/main/NOTES.md#how-i-measured) and [PHercMANB](https://github.com/AndreasHad04/voluta-phercmanb#how-good-is-it) this way. They use the scorer, not the repair: the unrolls are their own work.
 [sheetwalk](https://github.com/musicowololo-source/sheetwalk#how-right-is-it) shows our measurements of its windings on its own page.
 
