@@ -1,5 +1,6 @@
 # "Repair your own villa fit" as the README says it, on a clean Linux machine: villa's environment built with villa's own instructions, our packages added to it,
 # then our tests and a published fit read with villa's code (on the processor, these machines have no graphics card). Started by hand.
+# Second job: "Use it" of the winding test, one layer read with the team's v3.
 name: in villa's environment on Linux
 on:
   workflow_dispatch:
@@ -40,3 +41,25 @@ jobs:
           curl -sSfLO https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/releases/download/v1.2/PHerc1451_inputs_z09000.zip
           unzip -q PHerc1451_inputs_z09000.zip -d data
           python .github/villa/check.py
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - name: villa and its environment (as winding_test/README.md says)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build pkg-config git \
+            libblosc-dev libblosc2-dev libboost-dev libconcurrentqueue-dev libzstd-dev liblz4-dev libsqlite3-dev \
+            nlohmann-json3-dev libcurl4-openssl-dev libssl-dev zlib1g-dev libtiff-dev libpng-dev libjpeg-dev libopencv-dev
+          pipx install uv
+          git clone -q --depth 1 https://github.com/ScrollPrize/villa
+          git -C villa log -1 --format='villa %h of %cd'
+          cd villa/vesuvius && uv sync --extra models --no-install-package volume-cartographer
+      - name: The team's model v3
+        run: curl -sSfL -o v3.pt https://huggingface.co/scrollprize/winding_surface_model_v3/resolve/main/winding_surface_model_v3.pt
+      - name: One layer read and compared
+        run: |
+          cd villa/vesuvius
+          .venv/bin/python ../../winding_test/read_model.py ../../v3.pt ../../counts.csv.gz --villa .. --scroll PHerc0343P --layer 3168
+          .venv/bin/python ../../.github/villa/reader.py ../../counts.csv.gz

@@ -40,6 +40,8 @@ python -m kfit.data PHerc1451 DATA
 python -m kfit.winding PHerc1451 WORK --data DATA --villa-wsm path/to/villa
 ```
 
+This needs villa as it was from 18 to 30 December 2026, for example `git checkout 521da2e` in a checkout of its own: on 31 December villa moved the code of its winding model. The [one-command run](#all-steps-with-one-command) fetches the older code by itself.
+
 **Which way the scroll is wound.** villa has to be told, in `inputs.json`: `spiral_outward_sense` is `CW` for PHerc1451 and `ACW` for PHerc0139 (there `z_direction_is_top_to_bottom: true` says the same). With the wrong word the fit still runs, but it is a mirror image and loses windings. The `inputs.json`
 that `kfit.data` writes says it. Until 26 December it had the wrong word for PHerc1451, so make that file again if yours is older.
 
@@ -153,7 +155,7 @@ fit it checks [which way the scroll is wound](#2-evidence-for-the-fit) and stops
 
 - **You need** a villa checkout of 18 December 2026 or later in whose `spiral-fitting` folder the fit runs ([villa's tutorial](https://scrollprize.org/tutorial_spiral)); start the script in [villa's environment with our packages in it](../README.md#two-ways-to-use-it). Also its import tool `vc_object_ingest`, git, a graphics card with 9 GB free and
   32 GB of memory (the winding model alone took 11 of them). A window of 600 slices left 5 GB on the disk; plan with 20 for 3,000 slices.
-  Our test used villa 3f7e0de5 for the tracks, the fit and the ink, and villa 4aedfb2 for the winding model (`--villa-wsm`).
+  Our test used villa 3f7e0de5 for the tracks, the fit and the ink, and villa 4aedfb2 for the winding model (`--villa-wsm`). Villa moved the winding model's code on 31 December; with a newer checkout the script fetches 4aedfb2 for this step by itself.
 - **Scrolls:** PHerc0139 and PHerc1451. PHercParis4 (Scroll 1) is set up but not tested yet. For another one, copy an entry of `scrolls.json` in [fibre-fit](https://github.com/TAUIL-Abd-Elilah/fibre-fit) and add its surface prediction at the
   top of the script.
 - **Tested** from an empty folder with a fresh clone, on Windows only, with the second command above. The graphics card did a fit and an ink map at the same time:

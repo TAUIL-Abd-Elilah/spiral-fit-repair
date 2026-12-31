@@ -33,6 +33,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FIBRE_FIT = ("https://github.com/TAUIL-Abd-Elilah/fibre-fit", "b729c46")
+VILLA_WSM = ("https://github.com/ScrollPrize/villa", "4aedfb25892acd8f2b662b6e6d50cc845df5335c")  # winding model v3 as we ran it
+MODEL_CODE = "vesuvius/src/vesuvius/neural_tracing"
 BUCKET = "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/"
 SCROLLS = {  # key in fibre-fit's scrolls.json, surface prediction (zarr level with 9.6 um voxels)
     "PHerc1451": (
@@ -64,12 +66,30 @@ class Run:
         if not s.kfit.exists():
             subprocess.run(["git", "clone", "-q", FIBRE_FIT[0], str(s.kfit)], check=True)
             subprocess.run(["git", "-C", str(s.kfit), "checkout", "-q", FIBRE_FIT[1]], check=True)
+        s.model_code()
         s.key, s.surface = SCROLLS[o.scroll]
         cfg = json.load(open(s.kfit / "scrolls.json"))
         cfg[s.key]["fit"].update(z_begin=o.z[0], z_end=o.z[1])
         s.info = cfg[s.key]
         s.scrolls = s.W / "scrolls.json"
         json.dump(cfg, open(s.scrolls, "w"), indent=1)
+
+    def model_code(s):
+        """villa moved the code of its winding model on 31 December 2026; for a newer checkout the older code is fetched into the work folder"""
+        old = MODEL_CODE + "/winding_models/atlas_surface/model.py"
+        if (s.wsm / old).exists():
+            return
+        s.wsm = s.W / "villa_wsm"
+        if not (s.wsm / old).exists():
+            s.wsm.mkdir(exist_ok=True)
+            for cmd in (
+                ("init", "-q"),
+                ("remote", "add", "origin", VILLA_WSM[0]),
+                ("sparse-checkout", "set", MODEL_CODE, "dinovol"),
+                ("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", VILLA_WSM[1]),
+                ("checkout", "-q", "FETCH_HEAD"),
+            ):
+                subprocess.run(["git", "-C", str(s.wsm), *cmd], check=True)
 
     def go(s, name, *cmd, path=(), env=None, cwd=None):
         """runs one program; what it says goes to logs/NAME.log"""
@@ -429,7 +449,7 @@ def main():
     a.add_argument("--work", required=True, help="work folder, about 20 GB for 3000 slices")
     a.add_argument(
         "--villa-wsm",
-        help="another villa checkout for the winding model (needs villa of 18 December 2026 or later); default --villa",
+        help="another villa checkout for the winding model (18 to 30 December 2026); default: --villa, or fetched when that is newer",
     )
     a.add_argument("--fibre-fit", help="checkout of fibre-fit; fetched when not given")
     a.add_argument("--winding-model", help="winding_surface_model_v3.pt; downloaded when not given")

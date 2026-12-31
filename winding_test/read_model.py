@@ -7,7 +7,8 @@ python read_model.py CHECKPOINT OUT.csv.gz --villa PATH [--scroll NAME] [--layer
 --voxel    voxel size in um the model was trained on: cubes of other scans are zoomed to it (the team's v3: leave it out)
 --cache    keep the fetched pieces of the scans here (about 90 GB for everything)
 
-Run it with the Python of villa's own environment (in villa/vesuvius: uv sync --extra models), the model needs villa's vc_reader.
+Run it with the Python of villa's own environment (in villa/vesuvius: uv sync --extra models --no-install-package volume-cartographer),
+the model needs villa's vc_reader.
 The scans are read from the public server.  Every layer is cut into cubes of 192 voxels, one every 144 voxels.  A line has 384
 samples, 9.596 um apart.  Each step from one sample to the next is taken inside one cube, the steps are added up, and the count
 of a stretch is the difference between its two ends.  Then: python score.py OUT.csv.gz
@@ -16,6 +17,7 @@ of a stretch is the difference between its two ends.  Then: python score.py OUT.
 import argparse
 import csv
 import gzip
+import importlib
 import itertools
 import json
 import os
@@ -95,7 +97,7 @@ class Scan:
 
 
 def load_model(path, villa):
-    """the team's winding surface model (atlas_surface); change this function and phase_of() for another kind of model"""
+    """the team's winding surface model v2 or v3; change this function and phase_of() for another kind of model"""
     import types
 
     import torch
@@ -106,21 +108,21 @@ def load_model(path, villa):
         module = types.ModuleType(name)
         module.__path__ = [os.path.join(src, *name.split("."))]
         sys.modules.setdefault(name, module)
-    from vesuvius.neural_tracing.winding_models.atlas_surface import model as atlas
+    where = "vesuvius.neural_tracing.winding_models."  # villa renamed the folder on 31 December 2026, both names work here
+    new = os.path.isdir(os.path.join(src, *where.split("."), "wsm"))
+    atlas = importlib.import_module(where + ("wsm" if new else "atlas_surface") + ".model")
 
     normalize = atlas.normalize_ct  # on the processor, so that a vc_reader built without CUDA works too
     atlas.normalize_ct = lambda ct, *args, **kw: normalize(ct.cpu(), *args, **kw).to(ct.device)
 
     saved = torch.load(path, map_location="cpu", weights_only=True)
     cfg = saved.get("cfg", {})
-    model = atlas.AtlasV9Model(
-        init_backbone="none",
-        pooled_phasor_grid=int(cfg.get("pooled_phasor_grid", 0)),
-        pooled_phasor_max_turns=float(cfg.get("pooled_phasor_max_turns", 0.55)),
-        vit_attention_mode=str(cfg.get("vit_attention_mode", "full")),
-        decoder_96_only=bool(cfg.get("decoder_96_only", False)),
-        ct_norm=str(cfg.get("ct_norm", "zscore")),
-    )
+    if cfg.get("coarse_pyramid_2x"):
+        sys.exit("This checkpoint (v4 or later) also needs a wider view of the scan around every cube; this reader does not give it one.")
+    kind = {k: v(cfg.get(k, d)) for k, v, d in (("pooled_phasor_grid", int, 0), ("pooled_phasor_max_turns", float, 0.55), ("ct_norm", str, "zscore"))}
+    if not new:
+        kind.update(vit_attention_mode=str(cfg.get("vit_attention_mode", "full")), decoder_96_only=bool(cfg.get("decoder_96_only", False)))
+    model = atlas.AtlasV9Model(init_backbone="none", **kind)
     weights = saved.get("ema_model") or saved.get("model", saved)
     model.load_state_dict({k.replace("_orig_mod.", "").replace("module.", ""): v for k, v in weights.items()})
     model = model.eval().to("cuda" if torch.cuda.is_available() else "cpu")

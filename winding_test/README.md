@@ -40,15 +40,17 @@ So across 4 to 8 windings the step from v1 to v2 brought a lot, and the step fro
 
 Before the reading I had guessed 0 to 15 % more errors for v2 and 30 to 100 % more for v1; neither came out.  Two things can help v3 here: the ends of a place had to lie where v3 sees a sheet, and a newer version may have seen more of these scrolls (by the settings in the files, v1 was trained on other patches than v2 and v3).  So v1 may look worse here than it is, but this cannot explain why v2 does as well as v3.  All three are read in the same way, at the resolution of the scans.  v1 is built differently; I took the phase of its winding head.
 
+[v4](https://huggingface.co/scrollprize/winding_surface_model_v4) came out on 31 December and is not measured here yet.  It also looks at a wider piece of the scan around every cube, which this reader does not give it.
+
 ## Use it
 
 ```
-git clone https://github.com/ScrollPrize/villa && cd villa/vesuvius && uv sync --extra models
+git clone https://github.com/ScrollPrize/villa && cd villa/vesuvius && uv sync --extra models --no-install-package volume-cartographer
 .venv/bin/python PATH/TO/winding_test/read_model.py CHECKPOINT counts.csv.gz --villa ..
 .venv/bin/python PATH/TO/winding_test/score.py counts.csv.gz
 ```
 
-The reader needs villa's environment, because the model class is villa's.  It fetches the cubes from the public scans, lets the model read them, and writes one count for every place.  `score.py` needs only numpy, compares the counts with the right numbers and with v3, and gives a 95 % range.  Everything together is 8,228 cubes; `--scroll` and `--layer` read a part.  On an RTX 3090 a cube took 1.4 to 2.2 seconds with the download, so everything takes 3 to 5 hours, and 6.5 GB of graphics memory is enough.  Checked on one layer of each scroll and on all extra crushed lines: the reader gives exactly the stored counts of v3.
+The reader needs villa's environment, because the model class is villa's.  [Villa's page](https://github.com/ScrollPrize/villa/blob/main/vesuvius/README.md) lists the system packages it wants on Linux.  Villa moved this class on 31 December 2026; the reader works with villa before and after that day (one layer read with v1, v2 and v3: exactly the same counts).  It fetches the cubes from the public scans, lets the model read them, and writes one count for every place.  `score.py` needs only numpy, compares the counts with the right numbers and with v3, and gives a 95 % range.  Everything together is 8,228 cubes; `--scroll` and `--layer` read a part.  On an RTX 3090 a cube took 1.4 to 2.2 seconds with the download, so everything takes 3 to 5 hours, and 6.5 GB of graphics memory is enough.  Checked on one layer of each scroll and on all extra crushed lines: the reader gives exactly the stored counts of v3.
 
 `python score.py` alone shows what is stored: v3 against [a version I trained further](../docs/winding_model.md), which did not pass on all scrolls.
 
