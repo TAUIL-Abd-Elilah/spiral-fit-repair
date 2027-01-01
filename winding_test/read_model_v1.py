@@ -45,7 +45,7 @@ def phase_of(model, cube, factor=1.0):
 
     x = torch.from_numpy(cube).to(next(model.parameters()).device)
     x = read_model.zoomed(x, factor) if factor != 1 else x
-    with torch.no_grad(), torch.autocast(x.device.type, torch.bfloat16):
+    with torch.no_grad(), torch.autocast(x.device.type, torch.bfloat16, enabled=x.is_cuda):
         phase = model.encode_cube(x[None])["phase"]
     return torch.nn.functional.avg_pool3d(phase.float(), 2)[0, 0].cpu().numpy().astype(np.float32)
 

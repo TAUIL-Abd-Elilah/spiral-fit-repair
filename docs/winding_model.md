@@ -30,7 +30,7 @@ So this tool goes on with the team's v3, and I do not publish the weights.
 
 ## Try another model on the same places
 
-[winding_test](../winding_test/) holds the places, the right numbers, a reader for the team's models v1 to v3 and the scorer.  The places and the scorer work for any other model, too; v4 of 31 December needs a reader of its own.
+[winding_test](../winding_test/) holds the places, the right numbers, readers for the team's models v1 to v4 and the scorer.  The places and the scorer work for any other model, too.  v4 of 31 December [counts better than v3 on PHerc0172](../winding_test/README.md#the-teams-four-versions); this tool has not been tried with it yet.
 
 ## What it learned from
 

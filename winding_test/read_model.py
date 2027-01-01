@@ -118,7 +118,7 @@ def load_model(path, villa):
     saved = torch.load(path, map_location="cpu", weights_only=True)
     cfg = saved.get("cfg", {})
     if cfg.get("coarse_pyramid_2x"):
-        sys.exit("This checkpoint (v4 or later) also needs a wider view of the scan around every cube; this reader does not give it one.")
+        sys.exit("This checkpoint (v4 or later) also needs a wider view of the scan around every cube: take read_model_v4.py")
     kind = {k: v(cfg.get(k, d)) for k, v, d in (("pooled_phasor_grid", int, 0), ("pooled_phasor_max_turns", float, 0.55), ("ct_norm", str, "zscore"))}
     if not new:
         kind.update(vit_attention_mode=str(cfg.get("vit_attention_mode", "full")), decoder_96_only=bool(cfg.get("decoder_96_only", False)))
@@ -150,7 +150,7 @@ def phase_of(model, cube, factor=1.0):
 
     x = torch.from_numpy(cube).to(next(model.parameters()).device)
     x = zoomed(x, factor) if factor != 1 else x
-    with torch.no_grad(), torch.autocast(x.device.type, torch.bfloat16):
+    with torch.no_grad(), torch.autocast(x.device.type, torch.bfloat16, enabled=x.is_cuda):  # most processors are slow with it
         out = model(x[None, None])
     return (out["base_96"].float() + out["phasor_delta_96"].float())[0, 0].cpu().numpy()
 

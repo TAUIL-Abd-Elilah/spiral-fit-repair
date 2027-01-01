@@ -61,5 +61,5 @@ jobs:
       - name: One layer read and compared
         run: |
           cd villa/vesuvius
-          .venv/bin/python ../../winding_test/read_model.py ../../v3.pt ../../counts.csv.gz --villa .. --scroll PHerc0343P --layer 3168
-          .venv/bin/python ../../.github/villa/reader.py ../../counts.csv.gz
+          .venv/bin/python ../../winding_test/read_model.py ../../v3.pt ../../counts.csv.gz --villa .. --scroll PHerc0343P --layer 3600
+          .venv/bin/python ../../.github/villa/reader.py ../../counts.csv.gz 8
