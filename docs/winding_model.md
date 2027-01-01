@@ -15,6 +15,18 @@ On PHerc0172 and Scroll 1 it makes fewer mistakes.  On PHerc0343P nearly all mis
 
 So this tool goes on with the team's v3, and I do not publish the weights.
 
+## Beside the team's v4
+
+The team's v4 came out on 31 December, after this training.  Both models have counted the same places, so they can be set side by side.  I looked at this afterwards, there was no rule for it.  By their phase:
+
+| | places | errors, team's v4 | errors, v3 trained further | v4 against it (95 % range) |
+|---|---|---|---|---|
+| PHerc0172 | 25,495 | 5,413 | 4,795 | +13 % (+4 % to +22 %) |
+| PHerc0343P | 1,156 | 21 | 40 | −48 % (−81 % to +10 %) |
+| PHercParis4 (Scroll 1) | 7,449 | 4,280 | 3,672 | +17 % (+8 % to +26 %) |
+
+On PHerc0172 and on Scroll 1 the older model with this training makes fewer mistakes than v4 without it (Scroll 1 was in this training at other heights).  On PHerc0343P it is the other way round, with too few mistakes to tell them apart: at the three spots named above v4 makes 2, 0 and 15 errors.  So the next thing to try is this training on top of v4.  I have not done that.
+
 ## How it was tested
 
 - The rule was written down before any test place was read: at least 15 % fewer errors, and the whole range below zero, on both scrolls this training never saw.  Scroll 1 may be at most 5 % worse.
